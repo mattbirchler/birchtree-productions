@@ -201,6 +201,75 @@
         }
     }
 
+    // ---------- Subtitle presets ----------
+    // Reflows one stretch of transcript the way each preset would: the line
+    // length and line count are the app's own (CueShaper.swift).
+    var PRESET_TEXT = 'We have 23 links to different home screens, and I figured, let\u2019s just start at the top and work our way down. How does that sound to you guys?';
+    var PRESETS = {
+        youtube: { chars: 42, lines: 2, note: '2 lines of up to 42 characters.' },
+        broadcast: { chars: 42, lines: 2, note: '2 lines of up to 42 characters, with a short gap between cues.' },
+        vertical: { chars: 22, lines: 1, note: '1 short line of up to 22 characters, for Reels, Shorts, and TikTok.' }
+    };
+
+    function shapeCues(text, chars, lines) {
+        var rows = [];
+        var row = '';
+        text.split(' ').forEach(function (word) {
+            if (row && (row + ' ' + word).length > chars) {
+                rows.push(row);
+                row = word;
+            } else {
+                row = row ? row + ' ' + word : word;
+            }
+        });
+        if (row) { rows.push(row); }
+        var cues = [];
+        for (var i = 0; i < rows.length; i += lines) {
+            cues.push(rows.slice(i, i + lines));
+        }
+        return cues;
+    }
+
+    function fillLines(el, rows) {
+        el.textContent = '';
+        rows.forEach(function (line, index) {
+            if (index) { el.appendChild(document.createElement('br')); }
+            el.appendChild(document.createTextNode(line));
+        });
+    }
+
+    function initPresets() {
+        var tile = document.querySelector('[data-demo="preset"]');
+        if (!tile) { return; }
+        var buttons = all(tile, '[data-preset]');
+        var view = tile.querySelector('[data-preset-view]');
+        var caption = tile.querySelector('[data-preset-caption]');
+        var list = tile.querySelector('[data-preset-cues]');
+        var note = tile.querySelector('[data-preset-note]');
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var name = btn.getAttribute('data-preset');
+                var preset = PRESETS[name];
+                var cues = shapeCues(PRESET_TEXT, preset.chars, preset.lines);
+                buttons.forEach(function (b) {
+                    b.setAttribute('aria-pressed', b === btn);
+                });
+                view.setAttribute('data-preset-view', name);
+                fillLines(caption, cues[0]);
+                list.textContent = '';
+                cues.slice(0, 5).forEach(function (rows) {
+                    var item = document.createElement('li');
+                    fillLines(item, rows);
+                    list.appendChild(item);
+                });
+                note.textContent = preset.note;
+            });
+        });
+        buttons[0].click();
+    }
+
+    initPresets();
     initHero();
     initStats();
     initFormats();
