@@ -102,9 +102,11 @@ headings) and has no gradients:
 - **Images**: resized WebP copies in `images/home/`, about 640px wide for
   phones. Phones come from each app's raw App Store captures (e.g.
   `~/Apps/<App>/scripts/listing-screenshots/shots/` or
-  `fastlane/screenshots_raw/`), not the captioned listing images, framed with
-  the `frames` CLI in Silver: `frames -c Silver -d "iPhone 17 Pro Max
-  Portrait" shot.png`.
+  `fastlane/screenshots_raw/`), not the captioned listing images, framed in
+  Silver. Newer shots (Quick Reviews 4) are framed with Facet on a
+  transparent ground: `facet frame shot.png -c fit -b none --shadow 0
+  --padding 0 --device "17 Pro Max" --color Silver`. Older ones used the
+  `frames` CLI: `frames -c Silver -d "iPhone 17 Pro Max Portrait" shot.png`.
 
 ## App Page Live Demos
 
