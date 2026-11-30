@@ -2,21 +2,106 @@
    Loaded only by apps/quick-reviews/index.html, on top of app.css. Every rule
    is scoped under .calm-app and every class is prefixed qv- so nothing here
    can collide with the shared calm components. The hero, tiles and stepped
-   demo runner come from app.css / app.js; this file styles the replicas
-   inside the stages.
+   demo runner come from app.css / app.js; this file styles what sits inside
+   the stages.
+
+   The page keeps the calm white tiles, but every stage is dark, like the app
+   since version 4: a near-black ground with a glow in the color of whatever
+   art is on it. Set the glow per stage with style="--qv-glow: #a8431a".
 
    The main replica is the review card the app exports. It is sized in em
    against its own width (container query units), so it scales like the
    image it stands in for. Its look is driven by custom properties
-   (--qv-bg, --qv-ink, --qv-score) and data-layout / data-font attributes
-   that quick-reviews.js sets. With no JS every demo rests in its "before"
-   state. */
+   (--qv-bg, --qv-ink, --qv-score, --qv-text-size) and data-layout /
+   data-font attributes that quick-reviews.js sets. With no JS every demo
+   rests in its "before" state. */
 
 body.calm-app {
-    --stage-tint: #f4f1f1;
-    --hero-wallpaper: linear-gradient(140deg, #f6d9d2 0%, #eda7a2 55%, #d9777c 100%);
-    --tile-dark-bg: #26304a;
-    --tile-dark-muted: #c3cbe0;
+    --qv-ground: #0b0b0d;
+    --stage-tint: var(--qv-ground);
+    --stage-muted: #a8a4ab;
+    --hero-wallpaper:
+        radial-gradient(120% 70% at 50% 0%, #b3491c 0%, rgba(122, 28, 18, 0.75) 35%, transparent 72%),
+        var(--qv-ground);
+    --tile-dark-bg: #131315;
+    --tile-dark-muted: #b9b6bd;
+}
+
+/* ---------- Dark stages ---------- */
+.calm-app .tile-stage {
+    background:
+        radial-gradient(120% 75% at 50% 0%, color-mix(in srgb, var(--qv-glow, #7a2a12) 80%, transparent) 0%, transparent 70%),
+        var(--qv-ground);
+    color: #fff;
+}
+
+.calm-app .app-hero-stage {
+    overflow: hidden;
+}
+
+.calm-app .tile-stage .demo-btn {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.calm-app .tile-stage .demo-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.calm-app .tile-stage .demo-btn.is-active {
+    background: #fff;
+    color: #111;
+}
+
+.calm-app .tile-stage .demo-note {
+    color: #b4fd8c;
+}
+
+/* ---------- Framed screenshots ---------- */
+.calm-app .qv-shots {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(0.6rem, 2.5vw, 2rem);
+    width: 100%;
+}
+
+.calm-app .qv-shots img {
+    flex: var(--w, 1) 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 17rem;
+    height: auto;
+    filter: drop-shadow(0 1.4rem 1.8rem rgba(0, 0, 0, 0.55));
+}
+
+/* An iPhone Duo beside an iPad: --w on each image sets its share of the row. */
+.calm-app .qv-shots-wide img {
+    max-width: calc(var(--w) * 22rem);
+}
+
+.calm-app .qv-hero-shots img {
+    max-width: 15.5rem;
+}
+
+.calm-app .qv-hero-shots img:last-child {
+    margin-top: 2.5rem;
+}
+
+/* The devices run off the bottom of the stage. */
+.calm-app .qv-stage-bleed {
+    justify-content: flex-start;
+    max-height: clamp(20rem, 40vw, 29rem);
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+/* A bleeding stage that takes its height from the tile beside it. */
+.calm-app .qv-stage-fill {
+    flex: 1 1 0;
+    min-height: 20rem;
+    max-height: none;
 }
 
 /* ---------- The review card ---------- */
@@ -25,14 +110,14 @@ body.calm-app {
     width: 100%;
     font-family: var(--font-system);
     text-align: left;
-    transition: width 0.45s var(--ease-out);
 }
 
 .calm-app .qv-card-in {
-    --qv-display: 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
+    --qv-display: 'Noto Sans', 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
+    --qv-poster-w: 7.6em;
     position: relative;
     display: grid;
-    grid-template-columns: 7.6em minmax(0, 1fr);
+    grid-template-columns: var(--qv-poster-w) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
         "poster head"
@@ -43,10 +128,12 @@ body.calm-app {
     border-radius: 1.1em;
     background: var(--qv-bg, #2b3650);
     color: var(--qv-ink, #fff);
+    font-family: var(--qv-display);
     font-size: clamp(9px, 3.4cqw, 18px);
+    font-stretch: 75%;
     overflow: hidden;
-    box-shadow: 0 1.4em 2.6em -1.6em rgba(40, 10, 20, 0.7);
-    transition: background-color 1.2s ease, color 0.3s ease;
+    box-shadow: 0 1.4em 2.6em -1.4em rgba(0, 0, 0, 0.9);
+    transition: background-color 0.6s ease, color 0.3s ease;
 }
 
 .calm-app .qv-poster {
@@ -59,9 +146,10 @@ body.calm-app {
     border-radius: 0.55em;
     overflow: hidden;
     color: #fff;
-    font-family: var(--qv-display);
+    font-family: 'Noto Sans', 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
     font-size: 0.78em;
-    font-weight: 800;
+    font-stretch: 75%;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -80,18 +168,33 @@ body.calm-app {
     min-width: 0;
 }
 
+/* The title and review on the editor card are buttons that jump to their
+   field. They look like the plain text they replace. */
+.calm-app .qv-jump {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-stretch: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .calm-app .qv-title {
     font-family: var(--qv-display);
     font-size: 1.4em;
     font-weight: 700;
     line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
 .calm-app .qv-meta {
-    font-family: var(--qv-display);
     font-size: 0.95em;
     font-weight: 600;
-    opacity: 0.72;
+    opacity: 0.78;
 }
 
 .calm-app .qv-badge {
@@ -103,7 +206,9 @@ body.calm-app {
     padding: 0.2em 0.6em 0.2em 0.3em;
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.16);
-    font-size: 0.62em;
+    font-family: var(--font-system);
+    font-size: 0.6em;
+    font-stretch: normal;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -126,8 +231,25 @@ body.calm-app {
     -webkit-line-clamp: 6;
     align-self: start;
     overflow: hidden;
-    font-size: 0.82em;
-    line-height: 1.5;
+    font-size: 0.95em;
+    line-height: 1.45;
+}
+
+/* On the editor card the review sits in a box of fixed height (the space
+   beside the poster) and quick-reviews.js sizes the words to fill it. */
+.calm-app .qv-text-box {
+    grid-area: text;
+    height: calc(var(--qv-poster-w) * 1.5 - 3.8em);
+    overflow: hidden;
+}
+
+.calm-app .qv-text-box .qv-text {
+    display: block;
+    overflow: visible;
+    font-size: calc(var(--qv-text-size, 1) * 1em);
+    line-height: 1.38;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .calm-app .qv-scores {
@@ -137,16 +259,12 @@ body.calm-app {
     margin-top: 0.4em;
     padding: 0.2em;
     border-radius: var(--radius-pill);
-    box-shadow: inset 0 0 0 0.12em rgba(0, 0, 0, 0.16);
+    box-shadow: inset 0 0 0 0.12em rgba(0, 0, 0, 0.2);
 }
 
 .calm-app .qv-score {
     padding: 0.35em 0.2em;
-    border: 0;
     border-radius: var(--radius-pill);
-    background: transparent;
-    color: inherit;
-    font-family: var(--qv-display);
     font-size: 0.85em;
     font-weight: 700;
     line-height: 1.3;
@@ -156,7 +274,7 @@ body.calm-app {
 }
 
 .calm-app .qv-score:not(.is-active) {
-    opacity: 0.6;
+    opacity: 0.7;
 }
 
 .calm-app .qv-score.is-active {
@@ -164,46 +282,33 @@ body.calm-app {
     color: #111;
 }
 
-.calm-app button.qv-score {
-    cursor: pointer;
+/* The blurred copy of the art that the Cinema layout sits on. */
+.calm-app .qv-backdrop {
+    display: none;
+    position: absolute;
+    inset: -20%;
+    filter: blur(1.8em) saturate(1.2);
 }
 
-.calm-app button.qv-score:hover {
-    opacity: 1;
-}
-
-/* Layout: Square. The same pieces in a 1:1 frame. */
-.calm-app .qv-card[data-layout="square"] {
-    width: 62%;
-}
-
-.calm-app .qv-card[data-layout="square"] .qv-card-in {
-    aspect-ratio: 1;
-    grid-template-columns: 5.4em minmax(0, 1fr);
-    grid-template-areas:
-        "poster head"
-        "text text"
-        "scores scores";
-    font-size: clamp(9px, 4.8cqw, 18px);
-}
-
-.calm-app .qv-card[data-layout="square"] .qv-head {
-    flex-direction: column;
-    gap: 0;
-}
-
-.calm-app .qv-card[data-layout="square"] .qv-text {
-    -webkit-line-clamp: 5;
+.calm-app .qv-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), var(--qv-bg, #000);
+    opacity: 0.55;
+    transition: background-color 0.6s ease;
 }
 
 /* Layout: Showcase. The artwork fills the card and the words sit on it. */
 .calm-app .qv-card[data-layout="showcase"] .qv-card-in {
     aspect-ratio: 40 / 21;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
         "head"
         "text";
     padding: 1.4em;
+    color: #fff;
 }
 
 .calm-app .qv-card[data-layout="showcase"] .qv-poster {
@@ -218,47 +323,68 @@ body.calm-app {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.6) 100%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.75) 100%);
 }
 
 .calm-app .qv-card[data-layout="showcase"] .qv-head,
-.calm-app .qv-card[data-layout="showcase"] .qv-text {
+.calm-app .qv-card[data-layout="showcase"] .qv-text-box {
     position: relative;
-    color: #fff;
-    text-shadow: 0 0.1em 0.5em rgba(0, 0, 0, 0.6);
+    text-shadow: 0 0.1em 0.5em rgba(0, 0, 0, 0.7);
 }
 
 .calm-app .qv-card[data-layout="showcase"] .qv-meta {
     opacity: 1;
 }
 
-.calm-app .qv-card[data-layout="showcase"] .qv-text {
+.calm-app .qv-card[data-layout="showcase"] .qv-text-box {
+    display: flex;
+    align-items: flex-end;
     align-self: end;
-    -webkit-line-clamp: 2;
-    font-size: 0.95em;
+    height: 6.5em;
 }
 
 .calm-app .qv-card[data-layout="showcase"] .qv-scores {
     display: none;
 }
 
-/* Fonts */
-.calm-app .qv-card[data-font="serif"] .qv-card-in,
-.calm-app .qv-font[data-qv-font="serif"] {
-    --qv-display: 'New York', ui-serif, Georgia, serif;
-    font-family: 'New York', ui-serif, Georgia, serif;
+/* Layout: Cinema. A bigger poster on a blurred, darkened copy of itself. */
+.calm-app .qv-card[data-layout="cinema"] .qv-card-in {
+    --qv-poster-w: 8.6em;
+    color: #fff;
 }
 
-.calm-app .qv-card[data-font="rounded"] .qv-card-in,
-.calm-app .qv-font[data-qv-font="rounded"] {
-    --qv-display: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', var(--font-system);
-    font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', var(--font-system);
+.calm-app .qv-card[data-layout="cinema"] .qv-backdrop {
+    display: block;
 }
 
-.calm-app .qv-card[data-font="marker"] .qv-card-in,
-.calm-app .qv-font[data-qv-font="marker"] {
-    --qv-display: 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', cursive;
-    font-family: 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', cursive;
+.calm-app .qv-card[data-layout="cinema"] .qv-poster {
+    box-shadow: 0 0.6em 1.4em rgba(0, 0, 0, 0.55);
+}
+
+.calm-app .qv-card[data-layout="cinema"] .qv-head,
+.calm-app .qv-card[data-layout="cinema"] .qv-text-box,
+.calm-app .qv-card[data-layout="cinema"] .qv-scores {
+    position: relative;
+}
+
+/* Fonts: the three the app offers. */
+.calm-app .qv-card[data-font="caveat"] .qv-card-in,
+.calm-app .qv-font[data-qv-font="caveat"] {
+    --qv-display: 'Caveat', 'Marker Felt', cursive;
+    font-family: 'Caveat', 'Marker Felt', cursive;
+    font-stretch: normal;
+}
+
+.calm-app .qv-card[data-font="ptserif"] .qv-card-in,
+.calm-app .qv-font[data-qv-font="ptserif"] {
+    --qv-display: 'PT Serif', Georgia, serif;
+    font-family: 'PT Serif', Georgia, serif;
+    font-stretch: normal;
+}
+
+.calm-app .qv-font[data-qv-font="noto"] {
+    font-family: 'Noto Sans', 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
+    font-stretch: 75%;
 }
 
 /* ---------- Painted stand-ins for poster art ---------- */
@@ -333,32 +459,121 @@ body.calm-app {
         #d8c9a8;
 }
 
-/* ---------- Hero: two real exported reviews ---------- */
-.calm-app .qv-hero-stack {
+.calm-app .qv-art-sinners {
+    background:
+        radial-gradient(circle at 50% 30%, #ffb52e 0 15%, #f0531c 30%, rgba(214, 48, 24, 0) 58%),
+        linear-gradient(180deg, #a81f12 0%, #5c0d0b 55%, #161a22 100%);
+}
+
+.calm-app .qv-art-music {
+    color: #1a1a1a;
+}
+
+/* Keep the painted titles readable where the art is bright behind them. */
+.calm-app .qv-art-game {
+    color: #1d0f2c;
+}
+
+.calm-app .qv-art-battle span,
+.calm-app .qv-art-marty span,
+.calm-app .qv-art-28 span {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Demo: Library ---------- */
+.calm-app .qv-lib {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 31rem;
+    gap: 0.85rem;
 }
 
-.calm-app .qv-hero-stack img {
-    width: 100%;
-    height: auto;
-    border-radius: 0.9rem;
-    box-shadow: 0 18px 40px -20px rgba(60, 10, 20, 0.55);
+.calm-app .qv-lib-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.calm-app .qv-hero-stack img:first-child {
-    transform: rotate(-1.4deg);
+.calm-app .qv-lib-title {
+    font-family: 'Noto Sans', 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
+    font-size: 1.7rem;
+    font-stretch: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
-.calm-app .qv-hero-stack img:last-child {
-    transform: rotate(1.2deg);
+.calm-app .qv-lib-count {
+    font-size: 0.8rem;
+    color: var(--stage-muted);
 }
 
-/* ---------- Demo: style ---------- */
-.calm-app .qv-style-stage {
+.calm-app .qv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.calm-app .qv-month[hidden],
+.calm-app .qv-wall-item[hidden] {
+    display: none;
+}
+
+.calm-app .qv-month-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stage-muted);
+}
+
+.calm-app .qv-month-head i {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.calm-app .qv-month-head b {
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.calm-app .qv-wall {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.calm-app .qv-wall .qv-poster {
+    border-radius: 0.45rem;
+    padding: 0.35rem;
+    font-size: 0.69rem;
+}
+
+.calm-app .qv-ticks {
+    display: flex;
+    gap: 0.16rem;
+    margin-top: 0.4rem;
+}
+
+.calm-app .qv-ticks i {
+    width: 0.62rem;
+    height: 0.16rem;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.calm-app .qv-ticks[data-score="4"] i,
+.calm-app .qv-ticks[data-score="3"] i:nth-child(-n+3) {
+    background: #fff;
+}
+
+/* ---------- Demo: the editor ---------- */
+.calm-app .qv-editor {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
@@ -370,73 +585,152 @@ body.calm-app {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    aspect-ratio: 100 / 64;
+    aspect-ratio: 100 / 60;
 }
 
-.calm-app .qv-style {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
+.calm-app .qv-panel {
+    min-height: 22.5rem;
     padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1.3rem;
+    background: rgba(18, 18, 20, 0.82);
 }
 
-.calm-app .qv-group-label {
-    margin-bottom: 0.4rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.calm-app .qv-seg {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.3rem;
-}
-
-.calm-app .qv-seg-btn {
+.calm-app .qv-tabs {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.calm-app .qv-tab {
+    display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
-    padding: 0.5rem 0.2rem;
+    gap: 0.35rem;
+    padding: 0.45rem 0.85rem;
     border: 0;
-    border-radius: 0.7rem;
-    background: transparent;
-    color: var(--stage-muted);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
     font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.calm-app .qv-seg-btn i {
-    font-size: 1.4rem;
+.calm-app .qv-tab i {
+    font-size: 1.05rem;
+}
+
+.calm-app .qv-tab.is-active {
+    background: #fff;
+    color: #111;
+}
+
+.calm-app .qv-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-top: 1.2rem;
+}
+
+.calm-app .qv-pane[hidden] {
+    display: none;
+}
+
+.calm-app .qv-field {
+    display: block;
+}
+
+.calm-app .qv-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stage-muted);
+}
+
+.calm-app .qv-input {
+    display: block;
+    width: 100%;
+    padding: 0 0 0.5rem;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0;
+    background: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.45;
+    resize: none;
+}
+
+.calm-app .qv-input:focus {
+    border-bottom-color: #fff;
+    outline: none;
+}
+
+.calm-app .qv-input-title {
+    font-family: 'Noto Sans', 'Avenir Next Condensed', 'Arial Narrow', var(--font-system);
+    font-size: 1.5rem;
+    font-stretch: 75%;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.calm-app .qv-seg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.calm-app .qv-seg-btn {
+    padding: 0.35rem 0.2rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .calm-app .qv-seg-btn.is-active {
-    background: color-mix(in srgb, var(--accent) 16%, #fff);
-    color: var(--accent-ink);
+    background: #e4e4e7;
+    color: #111;
 }
 
 .calm-app .qv-row-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+}
+
+.calm-app .qv-shades {
+    display: flex;
+    gap: 0.4rem;
+    margin-left: auto;
 }
 
 .calm-app .qv-shade {
-    flex: 1;
-    padding: 0.45rem 0.6rem;
+    padding: 0.45rem 0.8rem;
     border: 0;
-    border-radius: 0.5rem;
-    background: var(--accent);
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.12);
     color: #fff;
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.15s var(--ease-out), opacity 0.2s ease;
+    transition: transform 0.15s var(--ease-out), opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .calm-app .qv-shade:active {
@@ -448,20 +742,25 @@ body.calm-app {
     cursor: default;
 }
 
+.calm-app .qv-shade.is-active {
+    background: #fff;
+    color: #111;
+}
+
 .calm-app .qv-swatch {
     flex: none;
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 2.1rem;
+    height: 2.1rem;
     border: 0;
     border-radius: 50%;
     background: var(--qv-swatch);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
     cursor: pointer;
     transition: transform 0.15s var(--ease-out);
 }
 
 .calm-app .qv-swatch.is-active {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px #fff, 0 0 0 4px var(--accent);
+    box-shadow: 0 0 0 2px #151517, 0 0 0 4px #fff;
 }
 
 .calm-app .qv-swatch:active {
@@ -470,25 +769,75 @@ body.calm-app {
 
 .calm-app .qv-font {
     flex: 1;
-    padding: 0.3rem 0.4rem;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 0.6rem;
-    background: #fff;
-    color: var(--color-text);
-    font-size: 1.05rem;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.3rem;
     font-weight: 700;
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .calm-app .qv-font.is-active {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, #fff);
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.calm-app .qv-hint {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--stage-muted);
+}
+
+.calm-app .qv-layouts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.calm-app .qv-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.9rem 0.4rem;
+    border: 0;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.calm-app .qv-layout i {
+    font-size: 1.6rem;
+}
+
+.calm-app .qv-layout b {
+    font-size: 0.88rem;
+}
+
+.calm-app .qv-layout small {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    opacity: 0.75;
+}
+
+.calm-app .qv-layout.is-active {
+    background: #fff;
+    color: #111;
 }
 
 /* ---------- Demo: choose poster ---------- */
 .calm-app .qv-sheet {
     padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1.1rem;
+    background: rgba(18, 18, 20, 0.82);
 }
 
 .calm-app .qv-sheet-title {
@@ -509,17 +858,16 @@ body.calm-app {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--stage-muted);
-    font-family: inherit;
-    font-size: 0.68rem;
-    line-height: 1.35;
-    text-align: center;
     cursor: pointer;
 }
 
+/* The picker's buttons carry their own labels; the tiny painted titles
+   would only repeat the film's name four times. */
+.calm-app .qv-pick .qv-poster span {
+    display: none;
+}
+
 .calm-app .qv-pick .qv-poster {
-    margin-bottom: 0.35rem;
-    font-size: 0.5rem;
     transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
 }
 
@@ -528,147 +876,7 @@ body.calm-app {
 }
 
 .calm-app .qv-pick.is-active .qv-poster {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);
-}
-
-.calm-app .qv-pick small {
-    display: block;
-    font-size: 0.62rem;
-    opacity: 0.7;
-}
-
-/* ---------- Rows from the Reviews list ---------- */
-.calm-app .qv-row {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.75rem;
-    border-radius: 1rem;
-    background: var(--qv-bg, #26304a);
-    color: var(--qv-ink, #fff);
-    transition: background-color 0.3s ease;
-}
-
-.calm-app .qv-row .qv-poster {
-    flex: none;
-    width: 3.1rem;
-    padding: 0.25rem;
-    border-radius: 0.5rem;
-    font-size: 0.42rem;
-}
-
-.calm-app .qv-row .qv-poster.qv-art-music {
-    aspect-ratio: 1;
-    font-size: 0;
-}
-
-.calm-app .qv-row-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.calm-app .qv-row-title {
-    padding-right: 1.4rem;
-    overflow: hidden;
-    font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.3;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.calm-app .qv-row-meta,
-.calm-app .qv-row-text {
-    overflow: hidden;
-    font-size: 0.76rem;
-    line-height: 1.45;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.calm-app .qv-row-meta {
-    opacity: 0.72;
-}
-
-.calm-app .qv-row-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-    font-size: 0.72rem;
-}
-
-.calm-app .qv-row-foot span:last-child {
-    opacity: 0.7;
-    white-space: nowrap;
-}
-
-.calm-app .qv-pill {
-    padding: 0.1rem 0.6rem;
-    border-radius: var(--radius-pill);
-    background: var(--qv-score, #fff);
-    color: var(--qv-score-ink, #111);
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.calm-app .qv-row-kind {
-    position: absolute;
-    top: 0.7rem;
-    right: 0.75rem;
-    font-size: 1rem;
-    opacity: 0.7;
-}
-
-/* ---------- Demo: media types ---------- */
-.calm-app .qv-chips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.calm-app .qv-chips .demo-btn.is-active {
-    border-color: var(--color-text);
-    background: var(--color-text);
-    color: #fff;
-}
-
-.calm-app .qv-chips-more {
-    padding: 0 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--stage-muted);
-}
-
-/* The lone row in this tile is shown larger than in the list. */
-.calm-app .tile[data-demo="media"] .qv-row {
-    font-size: 1.15rem;
-    padding: 1rem;
-}
-
-.calm-app .tile[data-demo="media"] .qv-row .qv-poster {
-    width: 4.4rem;
-    font-size: 0.55rem;
-}
-
-.calm-app .tile[data-demo="media"] .qv-row-title {
-    font-size: 1.15rem;
-}
-
-.calm-app .tile[data-demo="media"] .qv-row-meta,
-.calm-app .tile[data-demo="media"] .qv-row-text {
-    font-size: 0.85rem;
-}
-
-.calm-app .tile[data-demo="media"] .qv-row-text {
-    white-space: normal;
-}
-
-.calm-app .tile[data-demo="media"] .qv-row-foot {
-    font-size: 0.8rem;
+    box-shadow: 0 0 0 2px #151517, 0 0 0 4px #fff;
 }
 
 /* ---------- Demo: Magic Mode ---------- */
@@ -680,6 +888,7 @@ body.calm-app {
     border-radius: var(--radius-pill);
     background: #fff;
     box-shadow: 0 10px 24px -16px rgba(120, 30, 40, 0.4);
+    color: #1d1d1f;
     font-size: 1rem;
     font-weight: 600;
 }
@@ -744,66 +953,6 @@ body.calm-app {
     opacity: 1;
 }
 
-/* ---------- Demo: copy review text ---------- */
-.calm-app .qv-alt {
-    padding: 0.7rem 0.9rem;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 0.9rem;
-    background: #fff;
-    font-size: 0.8rem;
-    line-height: 1.5;
-}
-
-.calm-app .qv-alt-label {
-    display: block;
-    font-size: 0.7rem;
-    color: var(--stage-muted);
-}
-
-.calm-app .qv-alt-value {
-    display: block;
-    min-height: 4.5em;
-}
-
-/* ---------- Demo: review history ---------- */
-.calm-app .qv-history {
-    padding: 0.9rem 0.7rem 0.2rem;
-}
-
-.calm-app .qv-history-title {
-    margin: 0 0.2rem 0.6rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-}
-
-.calm-app .qv-history .qv-row {
-    margin-bottom: 0.5rem;
-}
-
-.calm-app .tile[data-demo="history"] .tile-stage {
-    min-height: 27rem;
-}
-
-/* A new review opens a space at the top of the list. */
-.calm-app .qv-arrive {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 0.5s var(--ease-out), opacity 0.4s ease;
-}
-
-.calm-app .qv-arrive > div {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.calm-app .tile[data-step="1"] .qv-arrive {
-    grid-template-rows: 1fr;
-    opacity: 1;
-}
-
 /* ---------- Real examples ---------- */
 .calm-app .qv-examples {
     display: grid;
@@ -821,22 +970,22 @@ body.calm-app {
     min-height: 0;
 }
 
-/* ---------- Real app screenshots ---------- */
-.calm-app .qv-phones {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.5rem, 2vw, 1.5rem);
-}
-
-.calm-app .qv-phones img {
-    width: 100%;
-    height: auto;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-    .calm-app .qv-style-stage {
+    .calm-app .qv-editor {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .calm-app .qv-frame {
+        aspect-ratio: auto;
+    }
+
+    .calm-app .qv-panel {
+        min-height: 0;
+    }
+
+    .calm-app .qv-stage-bleed {
+        max-height: clamp(18rem, 62vw, 27rem);
     }
 }
 
@@ -845,11 +994,29 @@ body.calm-app {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .calm-app .qv-card[data-layout="square"] {
-        width: 72%;
+    .calm-app .qv-hero-shots img:last-child {
+        margin-top: 1.5rem;
     }
 
-    .calm-app .qv-frame {
-        aspect-ratio: 100 / 74;
+    .calm-app .qv-wall {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .calm-app .qv-seg-btn {
+        font-size: 0.7rem;
+    }
+
+    .calm-app .qv-stage-bleed {
+        min-height: 0;
+    }
+
+    .calm-app .qv-tab {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.8rem;
+    }
+
+    .calm-app .qv-tab i {
+        display: none;
     }
 }

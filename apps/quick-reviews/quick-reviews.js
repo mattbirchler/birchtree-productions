@@ -9,8 +9,6 @@
         return;
     }
 
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     function all(root, selector) {
         return Array.prototype.slice.call(root.querySelectorAll(selector));
     }
@@ -24,23 +22,127 @@
         });
     }
 
-    // ---------- Score bars ----------
-    function initScores() {
-        all(document, '[data-qv-scores]').forEach(function (bar) {
-            var buttons = all(bar, 'button');
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', function () { choose(buttons, btn); });
+    // ---------- Library: filter the poster wall by type ----------
+    function initLibrary() {
+        var tile = document.querySelector('[data-demo="library"]');
+        if (!tile) { return; }
+        var chips = all(tile, '[data-qv-kind]');
+        var months = all(tile, '[data-qv-month]');
+        var total = tile.querySelector('[data-qv-lib-total]');
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var kind = chip.getAttribute('data-qv-kind');
+                var shown = 0;
+                choose(chips, chip);
+                months.forEach(function (month) {
+                    var count = 0;
+                    all(month, '.qv-wall-item').forEach(function (item) {
+                        var match = kind === 'all' || item.getAttribute('data-kind') === kind;
+                        item.hidden = !match;
+                        if (match) { count++; }
+                    });
+                    month.hidden = count === 0;
+                    month.querySelector('[data-qv-month-count]').textContent = count;
+                    shown += count;
+                });
+                total.textContent = shown;
             });
         });
     }
 
-    // ---------- Style: layout, background, score colour, font ----------
-    function initStyle() {
-        var tile = document.querySelector('[data-demo="style"]');
+    // ---------- Editor: write and style one card on one screen ----------
+    function initEditor() {
+        var tile = document.querySelector('[data-demo="editor"]');
         if (!tile) { return; }
         var card = tile.querySelector('.qv-card');
         var inner = tile.querySelector('.qv-card-in');
-        var base = '#651519';
+        var cardTitle = tile.querySelector('.qv-title');
+        var cardText = tile.querySelector('.qv-text');
+        var textBox = tile.querySelector('.qv-text-box');
+        var titleInput = tile.querySelector('#qv-in-title');
+        var textInput = tile.querySelector('#qv-in-text');
+        var sizeNote = tile.querySelector('[data-qv-size-note]');
+        var autoBtn = tile.querySelector('[data-qv-size="auto"]');
+
+        var MIN_SIZE = 0.5;
+        var MAX_SIZE = 1.6;
+        var manualSize = null; // null means Auto
+        var fitted = 1;
+
+        // Auto: the largest size at which the review still fits its box.
+        function fit() {
+            var size = manualSize;
+            if (size === null) {
+                size = MAX_SIZE;
+                cardText.style.setProperty('--qv-text-size', size);
+                while (size > MIN_SIZE && cardText.scrollHeight > textBox.clientHeight) {
+                    size = Math.round((size - 0.04) * 100) / 100;
+                    cardText.style.setProperty('--qv-text-size', size);
+                }
+                fitted = size;
+            }
+            cardText.style.setProperty('--qv-text-size', size);
+        }
+
+        // Tabs
+        var tabs = all(tile, '[role="tab"]');
+
+        function selectTab(tab) {
+            tabs.forEach(function (other) {
+                var active = other === tab;
+                other.classList.toggle('is-active', active);
+                other.setAttribute('aria-selected', active);
+                other.tabIndex = active ? 0 : -1;
+                document.getElementById(other.getAttribute('aria-controls')).hidden = !active;
+            });
+        }
+
+        tabs.forEach(function (tab, index) {
+            tab.addEventListener('click', function () { selectTab(tab); });
+            tab.addEventListener('keydown', function (event) {
+                var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                if (!step) { return; }
+                var next = tabs[(index + step + tabs.length) % tabs.length];
+                selectTab(next);
+                next.focus();
+            });
+        });
+
+        // Write
+        titleInput.addEventListener('input', function () {
+            cardTitle.textContent = titleInput.value.trim() || 'Title';
+            fit();
+        });
+
+        textInput.addEventListener('input', function () {
+            cardText.textContent = textInput.value.trim() || 'Your review goes here.';
+            fit();
+        });
+
+        var scorePicks = all(tile, '[data-qv-pick-score]');
+        var cardScores = all(tile, '.qv-score');
+        scorePicks.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var picked = parseInt(btn.getAttribute('data-qv-pick-score'), 10);
+                choose(scorePicks, btn);
+                cardScores.forEach(function (score, index) {
+                    score.classList.toggle('is-active', index === picked);
+                });
+            });
+        });
+
+        // Tapping the title or review on the card jumps to its field.
+        all(tile, '[data-qv-jump]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var field = document.getElementById(btn.getAttribute('data-qv-jump'));
+                selectTab(tabs[0]);
+                field.focus();
+            });
+        });
+
+        // Colors
+        var base = '#8f2a14';
         var shade = 0;
         var MAX_SHADE = 2;
 
@@ -63,23 +165,14 @@
             buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     choose(buttons, btn);
-                    apply(btn.getAttribute(attr), btn);
+                    apply(btn.getAttribute(attr));
                 });
             });
         }
 
-        group('data-qv-layout', function (value) {
-            card.setAttribute('data-layout', value);
-        });
-
-        group('data-qv-font', function (value) {
-            card.setAttribute('data-font', value);
-        });
-
-        group('data-qv-bg', function (value, btn) {
+        group('data-qv-bg', function (value) {
             base = value;
             shade = 0;
-            inner.style.setProperty('--qv-ink', btn.getAttribute('data-qv-ink') || '#fff');
             paint();
         });
 
@@ -94,6 +187,47 @@
                 paint();
             });
         });
+
+        // Text
+        group('data-qv-font', function (value) {
+            card.setAttribute('data-font', value);
+            fit();
+        });
+
+        all(tile, '[data-qv-size]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var value = btn.getAttribute('data-qv-size');
+                if (value === 'auto') {
+                    manualSize = null;
+                } else {
+                    var from = manualSize === null ? fitted : manualSize;
+                    manualSize = Math.max(MIN_SIZE, Math.min(MAX_SIZE + 0.4, from + parseInt(value, 10) * 0.1));
+                }
+                autoBtn.classList.toggle('is-active', manualSize === null);
+                autoBtn.setAttribute('aria-pressed', manualSize === null);
+                sizeNote.textContent = manualSize === null
+                    ? 'Sized to fit automatically.'
+                    : 'Set by hand. Auto puts it back.';
+                fit();
+            });
+        });
+
+        // Layout
+        group('data-qv-layout', function (value) {
+            card.setAttribute('data-layout', value);
+            fit();
+        });
+
+        // The fit depends on the card's width and on the fonts being in.
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(fit, 120);
+        });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fit);
+        }
+        fit();
     }
 
     // ---------- Alternate posters ----------
@@ -111,80 +245,7 @@
         });
     }
 
-    // ---------- Media types ----------
-    var MEDIA = {
-        movies: {
-            art: 'qv-art-marty', icon: 'ph-film-strip', bg: '#17252a', score: '#ffffff',
-            title: 'Marty Supreme', meta: '2025 • Josh Safdie',
-            text: 'One of those movies that I can admire for its craft.',
-            pill: 'Liked It'
-        },
-        tv: {
-            art: 'qv-art-tv', icon: 'ph-television-simple', bg: '#1f4a5e', score: '#b4fd8c',
-            title: 'Severance', meta: '2022 • Dan Erickson',
-            text: 'Can’t stop thinking about it.',
-            pill: 'Loved It!'
-        },
-        games: {
-            art: 'qv-art-game', icon: 'ph-game-controller', bg: '#3a1f4d', score: '#ffd66b',
-            title: 'Hades II', meta: '2025 • Supergiant Games',
-            text: 'One more run. Okay, one more.',
-            pill: 'Loved It!'
-        },
-        books: {
-            art: 'qv-art-book', icon: 'ph-book-open-text', bg: '#14294a', score: '#ffffff',
-            title: 'Project Hail Mary', meta: '2021 • Andy Weir',
-            text: 'Read it in two sittings.',
-            pill: 'Liked It'
-        },
-        music: {
-            art: 'qv-art-music', icon: 'ph-music-notes', bg: '#5b4a2c', score: '#fdd9cd',
-            title: 'Rumours', meta: '1977 • Fleetwood Mac',
-            text: 'No skips.',
-            pill: 'Loved It!'
-        }
-    };
-
-    function initMedia() {
-        var tile = document.querySelector('[data-demo="media"]');
-        if (!tile) { return; }
-        var row = tile.querySelector('.qv-row');
-        var chips = all(tile, '[data-qv-media]');
-
-        chips.forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                var item = MEDIA[chip.getAttribute('data-qv-media')];
-                choose(chips, chip);
-                row.style.setProperty('--qv-bg', item.bg);
-                row.style.setProperty('--qv-score', item.score);
-                row.querySelector('.qv-poster').className = 'qv-poster ' + item.art;
-                row.querySelector('.qv-poster span').textContent = item.title;
-                row.querySelector('.qv-row-kind').className = 'ph ' + item.icon + ' qv-row-kind';
-                row.querySelector('.qv-row-title').textContent = item.title;
-                row.querySelector('.qv-row-meta').textContent = item.meta;
-                row.querySelector('.qv-row-text').textContent = item.text;
-                row.querySelector('.qv-pill').textContent = item.pill;
-            });
-        });
-    }
-
-    // ---------- Copy review text ----------
-    // Shows the copied text in a field. It never touches the real clipboard.
-    function initCopy() {
-        all(document, '[data-qv-copy]').forEach(function (btn) {
-            var target = document.getElementById(btn.getAttribute('aria-controls'));
-            var value = btn.getAttribute('data-qv-copy');
-            btn.addEventListener('click', function () {
-                var pasted = target.textContent !== '';
-                target.textContent = pasted ? '' : value;
-                btn.querySelector('span').textContent = pasted ? 'Copy review text' : 'Clear';
-            });
-        });
-    }
-
-    initScores();
-    initStyle();
+    initLibrary();
+    initEditor();
     initPosters();
-    initMedia();
-    initCopy();
 }());
