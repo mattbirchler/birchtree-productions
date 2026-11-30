@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="view-transition" content="same-origin">
     <title>Quick Subtitles - Fast, Private, On-Device Transcription</title>
-    <meta name="description" content="Transcribe videos and audio files instantly with on-device AI. No cloud uploads, no subscriptions. Fast, private transcription for iPhone, iPad, and Mac.">
+    <meta name="description" content="The fastest way to transcribe audio and video on Apple devices, all on your device. Translate subtitles into dozens of languages, play along with the transcript, and export the format your editor wants. For Mac, iPad, and iPhone.">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quick Subtitles - Fast, Private, On-Device Transcription">
-    <meta property="og:description" content="Transcribe videos and audio files instantly with on-device AI. No cloud uploads, no subscriptions.">
+    <meta property="og:description" content="The fastest way to transcribe audio and video on Apple devices, all on your device. Now with on-device translation.">
     <meta property="og:image" content="https://birchtree.me/images/quick subtitles.png">
     <meta property="og:url" content="https://birchtree.me/apps/quick-subtitles/">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Quick Subtitles - Fast, Private, On-Device Transcription">
-    <meta name="twitter:description" content="Transcribe videos and audio files instantly with on-device AI. No cloud uploads, no subscriptions.">
+    <meta name="twitter:description" content="The fastest way to transcribe audio and video on Apple devices, all on your device. Now with on-device translation.">
     <meta name="twitter:image" content="https://birchtree.me/images/quick subtitles.png">
 
     <link rel="canonical" href="https://birchtree.me/apps/quick-subtitles/">
@@ -28,7 +28,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./quick-subtitles.css?v=4a909131">
+    <link rel="stylesheet" href="./quick-subtitles.css?v=24e14658">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -37,7 +37,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Quick Subtitles",
-        "description": "Transcribe videos and audio files instantly with on-device AI. No cloud uploads, no subscriptions.",
+        "description": "The fastest way to transcribe audio and video on Apple devices, all on your device. Now with on-device translation.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "iOS, iPadOS, macOS",
         "offers": {
@@ -52,7 +52,7 @@
     }
     </script>
 </head>
-<body class="calm-app" style="--app-accent: #3f6fb0;">
+<body class="calm-app" style="--app-accent: #a16207;">
     <!-- Navigation -->
     <nav class="app-nav">
         <div class="app-nav-container">
@@ -76,63 +76,118 @@
         <header class="app-hero app-hero-split">
             <div class="app-hero-copy">
                 <img src="../../images/quick subtitles.png" alt="Quick Subtitles" class="app-hero-icon">
-                <h1 class="app-hero-title wipe">Transcribe your podcast. In one minute.</h1>
+                <h1 class="app-hero-title wipe">Transcription that&rsquo;s still effing fast.</h1>
                 <p class="app-hero-subtitle wipe">
-                    Quick Subtitles turns your audio and video into clean text and SRT subtitles, 100% on your device. No uploads, no waiting.
+                    Quick Subtitles is the fastest way to transcribe audio and video on Apple devices, and it all happens on your device. Version 4 is about what you can do after the transcript is created.
                 </p>
                 <div class="download-buttons">
                     <a href="https://apps.apple.com/us/app/quick-subtitles/id6747410609" target="_blank" rel="noopener noreferrer" class="btn-fill">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                        Download for iPhone, iPad & Mac
+                        Download for Mac, iPad &amp; iPhone
                     </a>
                 </div>
-                <p class="app-hero-note">100% local processing. 1 hour audio in ~1 minute.</p>
+                <p class="app-hero-note">1 hour of audio in about 1 minute. Free to try with 10 transcriptions.</p>
             </div>
 
-            <div class="app-hero-stage" role="img" aria-label="The Quick Subtitles window transcribing a podcast episode. The progress bar fills in about thirty seconds, then the file is marked complete.">
-                <div class="qs-window" aria-hidden="true" data-hero data-state="working">
-                    <div class="qs-titlebar">
-                        <span class="qs-lights"><i></i><i></i><i></i></span>
-                        <div class="qs-seg">
-                            <span class="is-active">Transcribe</span>
-                            <span>Batch</span>
-                        </div>
-                    </div>
-                    <div class="qs-body">
-                        <div class="qs-file">
-                            <div class="qs-file-icon"><i class="ph ph-file-audio"></i></div>
-                            <div class="qs-file-name">Cozy Zone 19 - We roast more of your home screens.mp3</div>
-                            <span class="qs-cancel"><i class="ph ph-x"></i> Cancel</span>
-                        </div>
-                        <div class="qs-status">
-                            <div class="qs-status-head">
-                                <div class="qs-ring"><i class="ph ph-waveform"></i></div>
-                                <div class="qs-status-body">
-                                    <div class="qs-status-title" data-hero-title>Transcribing</div>
-                                    <div class="qs-status-sub">Processing your file...</div>
-                                </div>
-                                <span class="qs-pct" data-hero-pct>65%</span>
-                            </div>
-                            <div class="qs-progress"><span data-hero-bar style="transform: scaleX(0.65)"></span></div>
-                            <span class="qs-time"><i class="ph ph-clock"></i> <span data-hero-time>21.1 sec</span></span>
-                        </div>
-                        <div class="qs-tip">
-                            <i class="ph ph-brain"></i>
-                            <div>
-                                <strong>Did you know?</strong>
-                                Speech models use attention mechanisms to focus on relevant audio segments
-                            </div>
-                        </div>
-                    </div>
+            <div class="app-hero-stage">
+                <div class="qs-shots qs-hero-shots">
+                    <img src="../../images/quick-subtitles-4-iphone-console.webp" alt="Quick Subtitles on iPhone, transcribing a file: a waveform meter at 64 percent, 9 seconds elapsed and 5 seconds left" width="720" height="1490">
+                    <img src="../../images/quick-subtitles-4-iphone-translate.webp" alt="Quick Subtitles on iPhone: a video with Spanish subtitles on the picture, above its transcript translated into Spanish" width="720" height="1490">
                 </div>
             </div>
         </header>
 
-        <!-- Features -->
+        <!-- New in version 4 -->
         <section id="features" class="section">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">Powered by Apple Intelligence</p>
-                <h2 class="section-title wipe">Ultra-fast, local transcriptions.</h2>
+                <p class="section-label wipe">New in Version 4</p>
+                <h2 class="section-title wipe">The transcript is just the start.</h2>
+                <p class="section-subtitle wipe">The core of the app hasn&rsquo;t changed. What&rsquo;s new is what you can do once the transcript exists.</p>
+            </div>
+
+            <div class="bento">
+                <!-- Translate -->
+                <article class="tile" style="--span: 12">
+                    <div class="tile-stage qs-dark qs-shot-stage">
+                        <img class="qs-shot" src="../../images/quick-subtitles-4-mac-translate.webp" alt="Quick Subtitles on a Mac: a transcript translated into Spanish, with the current word highlighted and the Spanish subtitles shown on the video beside it" loading="lazy" width="1800" height="1125">
+                    </div>
+                    <div class="tile-copy">
+                        <h3>Translate on device.</h3>
+                        <p>This is the one I&rsquo;m most excited about. Open a transcript, hit the globe button, and translate it into Spanish, German, Japanese, and dozens of other languages with Apple&rsquo;s Translation framework. The timing carries over, so you get a real subtitle file in each language, not just the translated text. There&rsquo;s also an Export All Languages button that saves every one at once, named so YouTube picks them up when you upload.</p>
+                    </div>
+                </article>
+
+                <!-- Watch along -->
+                <article class="tile" style="--span: 7">
+                    <div class="tile-stage qs-dark qs-stage-bleed">
+                        <div class="qs-shots">
+                            <img src="../../images/quick-subtitles-4-iphone-player.webp" alt="Quick Subtitles on iPhone: a video playing with subtitles on the picture and the current word highlighted in the transcript below" loading="lazy" width="720" height="1490">
+                            <img src="../../images/quick-subtitles-4-ipad-translate.webp" alt="Quick Subtitles on iPad: the transcript list in a sidebar beside a video and its transcript" loading="lazy" width="1100" height="1436" style="--w: 1.6;">
+                        </div>
+                    </div>
+                    <div class="tile-copy">
+                        <h3>Watch along.</h3>
+                        <p>Play the audio or video right next to the transcript. Click any word to jump to that spot, and the subtitles show up on the video as it plays, so you see exactly what your viewers will see before you export anything.</p>
+                    </div>
+                </article>
+
+                <!-- Multi-track -->
+                <article class="tile" style="--span: 5">
+                    <div class="tile-stage qs-dark qs-stage-bleed">
+                        <div class="qs-shots">
+                            <img src="../../images/quick-subtitles-4-iphone-episode.webp" alt="Quick Subtitles on iPhone: a podcast transcript with each paragraph labeled Daniel or Samantha" loading="lazy" width="720" height="1490">
+                            <img src="../../images/quick-subtitles-4-iphone-speakers.webp" alt="Quick Subtitles on iPhone: the Speakers sheet, where each speaker can be named, listened to, or merged" loading="lazy" width="720" height="1490">
+                        </div>
+                    </div>
+                    <div class="tile-copy">
+                        <h3>Multi-track audio.</h3>
+                        <p>Record a podcast with 1 file per host? Drop all the tracks in together and the transcript comes out labeled by name. To be clear, this isn&rsquo;t the app guessing who&rsquo;s talking from 1 mixed file. I tried that during the beta and it sucked, so I pulled it. Separate tracks are right every time.</p>
+                    </div>
+                </article>
+
+                <!-- Line length -->
+                <article class="tile" style="--span: 7" data-demo="preset">
+                    <div class="tile-stage qs-dark">
+                        <div class="qs-seg qs-seg-dark" role="group" aria-label="Subtitle preset">
+                            <button type="button" data-preset="youtube" aria-pressed="true">YouTube and Web</button>
+                            <button type="button" data-preset="broadcast" aria-pressed="false">Broadcast</button>
+                            <button type="button" data-preset="vertical" aria-pressed="false">Vertical Video</button>
+                        </div>
+                        <div class="qs-preset" data-preset-view="youtube">
+                            <div class="qs-frame" aria-hidden="true">
+                                <span class="qs-caption" data-preset-caption>We have 23 links to different home<br>screens, and I figured, let&rsquo;s just start</span>
+                            </div>
+                            <ol class="qs-cues" data-preset-cues aria-live="polite">
+                                <li>We have 23 links to different home<br>screens, and I figured, let&rsquo;s just start</li>
+                                <li>at the top and work our way down. How does<br>that sound to you guys?</li>
+                            </ol>
+                        </div>
+                        <div class="stage-foot">
+                            <span data-preset-note>2 lines of up to 42 characters.</span>
+                        </div>
+                    </div>
+                    <div class="tile-copy">
+                        <h3>Subtitles that fit where they&rsquo;re going.</h3>
+                        <p>The old version cut subtitles off at a fixed 120 characters. Now there are presets for YouTube, broadcast, and vertical video, or you can set your own line length. You can also split, join, and nudge the timing by hand, with keyboard shortcuts on the Mac. Try the presets above.</p>
+                    </div>
+                </article>
+
+                <!-- Burn in -->
+                <article class="tile tile-dark" style="--span: 5">
+                    <i class="ph ph-film-strip" aria-hidden="true"></i>
+                    <div>
+                    <h3>Subtitles right in the video.</h3>
+                    <p>You can render subtitles directly into a copy of your video, in any language you translated to.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Speed -->
+        <section class="section">
+            <div class="section-header scroll-reveal">
+                <p class="section-label wipe">The Core of the App</p>
+                <h2 class="section-title wipe">Fast, and all on your device.</h2>
             </div>
 
             <div class="bento">
@@ -161,7 +216,7 @@
                     </div>
                     <div class="tile-copy">
                         <h3>An hour-long podcast in less than a minute.</h3>
-                        <p>With Apple Intelligence built into the core experience, Quick Subtitles renders subtitles for an hour-long podcast in less than a minute on your iPhone. That's real-time transcription at 80x speed.</p>
+                        <p>Genuinely, I think this is the fastest high-quality transcription in any app on the Mac, iPad, and iPhone right now. An hour-long podcast takes less than a minute on an iPhone.</p>
                     </div>
                 </article>
 
@@ -170,7 +225,7 @@
                     <i class="ph ph-wifi-slash" aria-hidden="true"></i>
                     <div>
                     <h3>Your audio never touches the cloud.</h3>
-                    <p>Everything happens on-device. Your audio never gets uploaded to a server and is never shared with anyone: no servers, no cloud, no data collection. After the initial model download, you can transcribe anywhere with no internet at all.</p>
+                    <p>Transcription and translation run on your device, and your audio and video stay there. The optional AI tools are the 1 exception: they send the transcript text (never the audio) to the AI provider you pick.</p>
                     </div>
                 </article>
 
@@ -215,7 +270,7 @@
                     </div>
                     <div class="tile-copy">
                         <h3>Turn transcripts into show notes.</h3>
-                        <p>The analysis feature scans your subtitle files and extracts the good stuff: links you mentioned, products you talked about, and anything you said would be "linked in the description." Need something specific? Add custom commands to extract exactly what you're looking for from any transcript.</p>
+                        <p>The built-in AI tools <span class="badge-accent">Premium</span> fix transcription errors, write YouTube chapters, and pull out the good stuff with your own prompts: links you mentioned, products you talked about, anything you said would be &ldquo;linked in the description.&rdquo; Or bring your own key for Gemini, OpenAI, or a local Ollama server.</p>
                     </div>
                 </article>
 
@@ -239,8 +294,8 @@
                         </div>
                     </div>
                     <div class="tile-copy">
-                        <h3>Clean text or SRT subtitles.</h3>
-                        <p>Copy clean text or export SRT subtitles for any editor or platform.</p>
+                        <h3>Export what your editor wants.</h3>
+                        <p>Markdown, Word, and JSON join TXT, SRT, and VTT, and they all work in Shortcuts too.</p>
                     </div>
                 </article>
 
@@ -248,8 +303,8 @@
                 <article class="tile tile-split" style="--span: 12" data-demo="benchmark">
                     <div class="tile-copy">
                         <h3>Benchmark your device.</h3>
-                        <p>Curious how fast your iPhone, iPad, or Mac can transcribe? Benchmark mode tests your device's transcription performance with quick tests or extended runs, so you can see how much thermal throttling affects speed over time.</p>
-                        <p>It keeps a history log of all your benchmark runs, with downloadable data so you can share results or analyze performance yourself.</p>
+                        <p>Curious how fast your Mac, iPad, or iPhone can transcribe? Benchmark mode runs quick tests or extended ones, so you can see how much thermal throttling slows things down over time.</p>
+                        <p>It keeps a history of every run, and you can export the data to share it or dig in yourself.</p>
                     </div>
                     <div class="tile-stage">
                         <div class="demo-card qs-bench" aria-hidden="true">
@@ -299,43 +354,78 @@
             </div>
         </section>
 
-        <!-- How It Works -->
-        <section id="how-it-works" class="section">
+        <!-- The rest -->
+        <section class="section">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">Simple Workflow</p>
-                <h2 class="section-title wipe">How it works</h2>
+                <p class="section-label wipe">And a Bunch More</p>
+                <h2 class="section-title wipe">The small things.</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-cpu"></i></div>
+                    <h3 class="feature-card-title">4 speech engines</h3>
+                    <p class="feature-card-description">Apple&rsquo;s built-in engine, 2 flavors of NVIDIA Parakeet, and OpenAI Whisper. The extra ones are free downloads.</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-arrows-clockwise"></i></div>
+                    <h3 class="feature-card-title">Pick per file</h3>
+                    <p class="feature-card-description">Choose the language and engine for each file, and transcribe again with a different one any time.</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-magnifying-glass"></i></div>
+                    <h3 class="feature-card-title">Search everything</h3>
+                    <p class="feature-card-description">Search covers every transcript at once, and there&rsquo;s find and replace inside a transcript.</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-layout"></i></div>
+                    <h3 class="feature-card-title">A redesign</h3>
+                    <p class="feature-card-description">A cleaner reading view, a real toolbar, a floating player, and a much simpler Settings screen.</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-folder-open"></i></div>
+                    <h3 class="feature-card-title">Watch a folder</h3>
+                    <p class="feature-card-description">On the Mac, point it at a folder and new recordings get transcribed on their own. Or drop files on the Dock icon.</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-card-icon"><i class="ph ph-stack"></i></div>
+                    <h3 class="feature-card-title">Shortcuts</h3>
+                    <p class="feature-card-description">Shortcuts actions transcribe and export files in your own automations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLI -->
+        <section class="section">
+            <div class="section-header scroll-reveal">
+                <p class="section-label wipe">Command Line</p>
+                <h2 class="section-title wipe">The CLI got an update too.</h2>
+                <p class="section-subtitle wipe">If you&rsquo;d rather live in the terminal, <code>quicksubs</code> is the command line version of the app, and 1.7.0 has most of the same new stuff.</p>
             </div>
 
             <div class="bento">
                 <article class="tile" style="--span: 7">
-                    <ol class="qs-steps">
-                        <li>
-                            <i class="ph ph-upload-simple" aria-hidden="true"></i>
-                            <div>
-                                <h3>1. Drop your file</h3>
-                                <p>Audio or video, Quick Subtitles handles it.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="ph ph-cpu" aria-hidden="true"></i>
-                            <div>
-                                <h3>2. On-device transcription</h3>
-                                <p>Watch real-time progress. Nothing leaves your device.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="ph ph-share-network" aria-hidden="true"></i>
-                            <div>
-                                <h3>3. Export & share</h3>
-                                <p>Copy text or export SRT. Optionally generate show notes with AI.</p>
-                            </div>
-                        </li>
-                    </ol>
+                    <div class="tile-stage qs-dark">
+                        <pre class="qs-term"><code><span class="qs-term-note"># install it</span>
+<b>$</b> brew install mattbirchler/tap/quicksubs
+
+<span class="qs-term-note"># transcribe, translate, and burn in the Spanish</span>
+<b>$</b> quicksubs video.mp4 -f srt --translate es,de \
+    --burn-in --burn-in-language es</code></pre>
+                    </div>
+                    <div class="tile-copy">
+                        <h3>1 command, 3 subtitle files, and a video.</h3>
+                        <p>That transcribes a video, writes Spanish and German subtitles alongside the original, and saves a copy with the Spanish ones in the picture. It has the same YouTube, broadcast, and vertical presets, and it exports Markdown, Word, and JSON too.</p>
+                    </div>
                 </article>
 
-                <figure class="tile qs-shot" style="--span: 5">
-                    <img src="../../images/quick-subtitles-speed.jpg" alt="Quick Subtitles on iPhone showing transcription stats: 38 minutes of audio processed in 30.3 seconds">
-                </figure>
+                <article class="tile tile-dark" style="--span: 5">
+                    <i class="ph ph-terminal-window" aria-hidden="true"></i>
+                    <div>
+                    <h3>The CLI is still completely free.</h3>
+                    <p>You don&rsquo;t need the app to use it.</p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -343,8 +433,8 @@
         <section id="pricing" class="section">
             <div class="section-header scroll-reveal">
                 <p class="section-label wipe">Pricing</p>
-                <h2 class="section-title wipe">Try it free. Own it forever.</h2>
-                <p class="section-subtitle wipe">Get a few free transcriptions to try it out. Then unlock unlimited use with a single purchase.</p>
+                <h2 class="section-title wipe">Free to try. Buy it once.</h2>
+                <p class="section-subtitle wipe">Quick Subtitles is free to try with 10 transcriptions. A one-time $24.99 purchase unlocks unlimited transcriptions and the built-in AI tools.</p>
             </div>
             <div class="pricing-cards">
                 <div class="pricing-card">
@@ -354,17 +444,17 @@
                     <ul class="pricing-features">
                         <li>
                             <svg viewBox="0 0 14 14" fill="none" stroke="var(--accent)" stroke-width="1.5" width="14" height="14"><polyline points="2.5 7.5 5.5 10.5 11.5 4"/></svg>
-                            A few free transcriptions
+                            10 free transcriptions
                         </li>
                         <li>
                             <svg viewBox="0 0 14 14" fill="none" stroke="var(--accent)" stroke-width="1.5" width="14" height="14"><polyline points="2.5 7.5 5.5 10.5 11.5 4"/></svg>
-                            Full access to all features
+                            Translation, playback, and every export format
                         </li>
                     </ul>
                 </div>
                 <div class="pricing-card pricing-card-featured">
-                    <div class="pricing-card-badge">Full Access</div>
-                    <div class="pricing-card-price">$19.99</div>
+                    <div class="pricing-card-badge">Premium</div>
+                    <div class="pricing-card-price">$24.99</div>
                     <div class="pricing-card-period">One-time purchase</div>
                     <ul class="pricing-features">
                         <li>
@@ -373,7 +463,10 @@
                         </li>
                         <li>
                             <svg viewBox="0 0 14 14" fill="none" stroke="var(--accent)" stroke-width="1.5" width="14" height="14"><polyline points="2.5 7.5 5.5 10.5 11.5 4"/></svg>
-                            Own it forever, no subscriptions
+                            Built-in AI cleanup, chapters, and analysis</li>
+                        <li>
+                            <svg viewBox="0 0 14 14" fill="none" stroke="var(--accent)" stroke-width="1.5" width="14" height="14"><polyline points="2.5 7.5 5.5 10.5 11.5 4"/></svg>
+                            No subscription
                         </li>
                     </ul>
                 </div>
@@ -383,14 +476,14 @@
         <!-- Final CTA -->
         <section class="section">
             <div class="cta">
-                <h2 class="section-title">Transcribe faster.<br>Keep it private.</h2>
+                <h2 class="section-title">Check it out!</h2>
                 <p class="cta-copy">
-                    Available for iPhone, iPad, and Mac.
+                    Quick Subtitles 4 is out now for Mac, iPad, and iPhone.
                 </p>
                 <div class="download-buttons">
                     <a href="https://apps.apple.com/us/app/quick-subtitles/id6747410609" target="_blank" rel="noopener noreferrer" class="btn-fill">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                        Download for iPhone, iPad & Mac
+                        Download for Mac, iPad &amp; iPhone
                     </a>
                 </div>
                 <p class="cta-copy">Requires iOS 26, iPadOS 26, or macOS 26</p>
@@ -414,6 +507,6 @@
     </footer>
 
     <script src="../../app.js?v=a4bbf3cd" defer></script>
-    <script src="./quick-subtitles.js?v=e1847531" defer></script>
+    <script src="./quick-subtitles.js?v=0d087e65" defer></script>
 </body>
 </html>
