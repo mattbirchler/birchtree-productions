@@ -753,3 +753,136 @@ body.calm-app {
         font-size: 1rem;
     }
 }
+
+/* ---------- Real screenshots (version 3) ---------- */
+/* Mac window captures already have their rounded corners; they only need a
+   shadow. In the hero the window is wider than the stage and runs off the
+   right edge, so the sidebar and chapter list stay readable. */
+.calm-app .cp-hero-stage {
+    place-items: center start;
+    padding-right: 0;
+    overflow: hidden;
+}
+
+.calm-app .cp-hero-stage img {
+    width: 165%;
+    max-width: none;
+    height: auto;
+    filter: drop-shadow(0 1.6rem 2.2rem rgba(10, 25, 60, 0.45));
+}
+
+.calm-app .cp-shot-stage {
+    align-items: center;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.calm-app .cp-shot {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1.2rem 1.6rem rgba(10, 25, 60, 0.28));
+}
+
+/* Zoomed in: the window is wider than its stage and runs off the right. */
+.calm-app .cp-shot-crop {
+    align-items: flex-start;
+    padding-right: 0;
+    overflow: hidden;
+}
+
+.calm-app .cp-shot-crop .cp-shot {
+    width: 150%;
+    max-width: none;
+}
+
+/* Framed iPhone, iPad and Duo in a row; --w is each one's share. */
+.calm-app .cp-shots {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(0.6rem, 2.5vw, 2rem);
+    width: 100%;
+}
+
+.calm-app .cp-shots img {
+    flex: var(--w, 1) 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: calc(var(--w, 1) * 21rem);
+    height: auto;
+    filter: drop-shadow(0 1.2rem 1.6rem rgba(10, 25, 60, 0.3));
+}
+
+.calm-app .cp-stage-bleed {
+    justify-content: flex-start;
+    max-height: clamp(18rem, 36vw, 27rem);
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+/* ---------- Keyboard keys ---------- */
+.calm-app .cp-keys {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.4rem, 1.2vw, 0.8rem);
+}
+
+.calm-app .cp-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    width: clamp(3.4rem, 7vw, 4.6rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--cp-line);
+    border-bottom-width: 4px;
+    border-radius: 0.9rem;
+    background: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.calm-app .cp-key small {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--stage-muted);
+}
+
+.calm-app .cp-key-accent {
+    border-color: var(--cp-blue);
+    color: var(--cp-blue);
+}
+
+/* ---------- Terminal ---------- */
+.calm-app .cp-term {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1rem;
+    background: #14181f;
+    color: #e8ecf1;
+    font-family: var(--cp-mono);
+    font-size: clamp(0.72rem, 1.25vw, 0.85rem);
+    line-height: 1.7;
+    overflow-x: auto;
+}
+
+.calm-app .cp-term b {
+    color: #6cb6ff;
+    font-weight: 400;
+}
+
+.calm-app .cp-term-note {
+    color: #8b95a3;
+}
+
+.calm-app .tile code {
+    font-family: var(--cp-mono);
+    font-size: 0.9em;
+}
+
+@media (max-width: 900px) {
+    .calm-app .cp-hero-stage img {
+        width: 140%;
+    }
+}
