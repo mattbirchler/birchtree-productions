@@ -155,6 +155,18 @@ body.calm-app {
     text-transform: uppercase;
 }
 
+/* The painted title sits on its own dark chip, so it reads on any art. */
+.calm-app .qv-poster span {
+    padding: 0.15em 0.4em;
+    border-radius: 0.3em;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+}
+
+.calm-app .qv-card[data-layout="showcase"] .qv-poster span {
+    display: none;
+}
+
 .calm-app .qv-head {
     grid-area: head;
     display: flex;
@@ -467,17 +479,6 @@ body.calm-app {
 
 .calm-app .qv-art-music {
     color: #1a1a1a;
-}
-
-/* Keep the painted titles readable where the art is bright behind them. */
-.calm-app .qv-art-game {
-    color: #1d0f2c;
-}
-
-.calm-app .qv-art-battle span,
-.calm-app .qv-art-marty span,
-.calm-app .qv-art-28 span {
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- Demo: Library ---------- */
