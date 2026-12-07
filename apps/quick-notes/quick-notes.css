@@ -455,6 +455,27 @@ body.calm-app {
     object-position: 60% 50%;
 }
 
+/* ---------- The App Store screenshots: a row that scrolls sideways ---------- */
+.calm-app .qn-gallery {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 1rem 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    scrollbar-width: thin;
+}
+
+.calm-app .qn-gallery img {
+    flex: none;
+    width: clamp(11rem, 26vw, 15rem);
+    height: auto;
+    border-radius: 1.25rem;
+    scroll-snap-align: start;
+    box-shadow: 0 1.2rem 2rem -1.2rem rgba(60, 30, 90, 0.45);
+}
+
 /* ---------- Demo: Lifetime Stats ---------- */
 .calm-app .qn-stats {
     padding: 0.9rem;
