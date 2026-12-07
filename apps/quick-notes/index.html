@@ -28,7 +28,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./quick-notes.css?v=82013f57">
+    <link rel="stylesheet" href="./quick-notes.css?v=a657b654">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -89,80 +89,10 @@
                 <p class="app-hero-note">Free to use. Requires iOS 26 or iPadOS 26.</p>
             </div>
 
-            <div class="app-hero-stage" role="img" aria-label="Quick Notes on an iPhone. A short voice recording finishes and appears at the top of the My Notes list as text.">
-                <div class="qn-phone" aria-hidden="true" data-qn-hero>
-                    <div class="qn-screen">
-                        <div class="qn-status">
-                            <span>6:12</span>
-                            <span class="qn-island"></span>
-                            <span class="qn-status-icons"><i class="ph ph-cell-signal-high"></i><i class="ph ph-wifi-high"></i><i class="ph ph-battery-full"></i></span>
-                        </div>
-                        <div class="qn-toolbar">
-                            <span class="qn-pill">Edit</span>
-                            <span class="qn-round"><i class="ph ph-gear-six"></i></span>
-                        </div>
-                        <p class="qn-large-title">My Notes</p>
-                        <div class="qn-list">
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Exploring New Test Ideas</div>
-                                    <div class="qn-row-preview">This is a test note where I'm trying something new</div>
-                                    <div class="qn-row-meta">Jan 6 at 5:47 AM &bull; 0:03</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Local Stat Tracking For Year-In-Review</div>
-                                    <div class="qn-row-preview">I'd like to add some local stat tracking to this</div>
-                                    <div class="qn-row-meta">Jan 6 at 5:29 AM &bull; 0:59</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Disappointing Story Progression</div>
-                                    <div class="qn-row-preview">Yeah, this is exactly, I think, what I'm feeling</div>
-                                    <div class="qn-row-meta">Jan 4 at 3:28 PM &bull; 0:22</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Annoyance Over Repeated Conflict</div>
-                                    <div class="qn-row-preview">I'm mostly annoyed, they introduced a cool idea</div>
-                                    <div class="qn-row-meta">Jan 4 at 3:27 PM &bull; 0:15</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Movie Experience Reflects</div>
-                                    <div class="qn-row-preview">I loved the spectacle of it. And I really did enjoy it</div>
-                                    <div class="qn-row-meta">Jan 4 at 3:26 PM &bull; 0:16</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                            <div class="qn-row">
-                                <div class="qn-row-body">
-                                    <div class="qn-row-title">Movie Theaters: Surviving and Thriving</div>
-                                    <div class="qn-row-preview">I personally don't think movie theaters are at risk</div>
-                                    <div class="qn-row-meta">Jan 4 at 11:03 AM &bull; 9:24</div>
-                                </div>
-                                <i class="ph ph-caret-right"></i>
-                            </div>
-                        </div>
-                        <div class="qn-fabs">
-                            <span class="qn-fab-chat"><i class="ph ph-chat-circle"></i></span>
-                            <span class="qn-fab-record"><i class="ph ph-microphone"></i> Record</span>
-                        </div>
-                        <div class="qn-rec">
-                            <div class="qn-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                            <p class="qn-rec-label">Recording...</p>
-                            <p class="qn-rec-time" data-qn-time>00:01</p>
-                            <p class="qn-rec-mic"><i class="ph ph-microphone"></i> Matt's AirPods #2</p>
-                        </div>
-                    </div>
+            <div class="app-hero-stage">
+                <div class="qn-phones qn-hero-phones">
+                    <img src="../../images/quick-notes-4-phone-recording.webp" alt="Quick Notes on iPhone: recording, with the words appearing on screen as you talk" width="720" height="1469">
+                    <img src="../../images/quick-notes-4-phone-home.webp" alt="Quick Notes on iPhone: the notes list, grouped by day, with the Record button at the bottom" width="720" height="1469">
                 </div>
             </div>
         </header>
@@ -195,35 +125,11 @@
             </div>
 
             <div class="bento">
-                <!-- Cleanup: Processed / Original -->
-                <article class="tile" style="--span: 7" data-qn-demo="cleanup">
-                    <div class="tile-stage">
-                        <div class="demo-card qn-note">
-                            <p class="qn-note-title">Chapter Two Opening</p>
-                            <p class="qn-note-date"><i class="ph ph-calendar-blank" aria-hidden="true"></i> January 14, 2026 at 8:14 PM</p>
-                            <div class="qn-seg" role="group" aria-label="Version of the note">
-                                <button type="button" class="qn-seg-btn" data-qn-version="processed" aria-pressed="false">Processed</button>
-                                <button type="button" class="qn-seg-btn is-active" data-qn-version="original" aria-pressed="true">Original</button>
-                            </div>
-                            <div class="qn-note-body">
-                                <div class="qn-pane is-active" data-qn-pane="original">
-                                    <p>I think chapter two should open at the train station, not the apartment. That's where Maya first sees the letter and it lets us skip the hole morning routine. Two things to fix first, the timeline and Maya's reason for leaving.</p>
-                                </div>
-                                <div class="qn-pane" data-qn-pane="processed">
-                                    <p class="qn-pane-heading">Chapter Two Opening</p>
-                                    <p>I think chapter two should open at the train station, not the apartment. That's where Maya first sees the letter, and it lets us skip the whole morning routine.</p>
-                                    <p>Two things to fix first:</p>
-                                    <ol>
-                                        <li>The timeline</li>
-                                        <li>Maya's reason for leaving</li>
-                                    </ol>
-                                </div>
-                            </div>
-                            <button type="button" class="qn-copy" data-qn-copy aria-label="Copy this note to the clipboard"><i class="ph ph-copy" aria-hidden="true"></i></button>
-                        </div>
-                        <div class="stage-foot">
-                            <span>Switch between Processed and Original.</span>
-                            <span class="demo-note" role="status" data-qn-copied></span>
+                <!-- Cleanup: Original / Cleaned -->
+                <article class="tile" style="--span: 7">
+                    <div class="tile-stage qn-phone-stage">
+                        <div class="qn-phones">
+                            <img src="../../images/quick-notes-4-phone-cleaned.webp" alt="A note in Quick Notes after Clean Up, with an Original and Cleaned switch above the text" loading="lazy" width="720" height="1469">
                         </div>
                     </div>
                     <div class="tile-copy">
@@ -253,50 +159,15 @@
 
             <div class="bento">
                 <!-- Record a note -->
-                <article class="tile" style="--span: 5" data-qn-demo="record">
-                    <div class="tile-stage">
-                        <div class="demo-card qn-recorder">
-                            <div class="qn-list" data-qn-list aria-hidden="true">
-                                <div class="qn-row">
-                                    <div class="qn-row-body">
-                                        <div class="qn-row-title">Disappointing Story Progression</div>
-                                        <div class="qn-row-preview">Yeah, this is exactly, I think, what I'm feeling</div>
-                                        <div class="qn-row-meta">Jan 4 at 3:28 PM &bull; 0:22</div>
-                                    </div>
-                                    <i class="ph ph-caret-right"></i>
-                                </div>
-                                <div class="qn-row">
-                                    <div class="qn-row-body">
-                                        <div class="qn-row-title">Movie Experience Reflects</div>
-                                        <div class="qn-row-preview">I loved the spectacle of it. And I really did enjoy it</div>
-                                        <div class="qn-row-meta">Jan 4 at 3:26 PM &bull; 0:16</div>
-                                    </div>
-                                    <i class="ph ph-caret-right"></i>
-                                </div>
-                                <div class="qn-row">
-                                    <div class="qn-row-body">
-                                        <div class="qn-row-title">Movie Theaters: Surviving and Thriving</div>
-                                        <div class="qn-row-preview">I personally don't think movie theaters are at risk</div>
-                                        <div class="qn-row-meta">Jan 4 at 11:03 AM &bull; 9:24</div>
-                                    </div>
-                                    <i class="ph ph-caret-right"></i>
-                                </div>
-                            </div>
-                            <div class="qn-rec" aria-hidden="true">
-                                <div class="qn-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                                <p class="qn-rec-label">Recording...</p>
-                                <p class="qn-rec-time" data-qn-time>00:00</p>
-                                <p class="qn-rec-mic"><i class="ph ph-microphone"></i> iPhone Microphone</p>
-                            </div>
-                        </div>
-                        <div class="stage-foot">
-                            <span role="status" data-qn-status>Press Record. This demo never uses your microphone.</span>
-                            <button type="button" class="qn-record-btn" data-qn-record aria-pressed="false"><i class="ph ph-microphone" aria-hidden="true"></i> <span>Record</span></button>
+                <article class="tile" style="--span: 5">
+                    <div class="tile-stage qn-phone-stage">
+                        <div class="qn-phones">
+                            <img src="../../images/quick-notes-4-phone-done.webp" alt="Quick Notes after you stop recording: the finished text, Clean Up, Turn Into, and Share, and a big Copy button" loading="lazy" width="720" height="1469">
                         </div>
                     </div>
                     <div class="tile-copy">
                         <h3>Talk, and it becomes a note.</h3>
-                        <p>Quick Notes turns what you say into text and keeps it in your list for later.</p>
+                        <p>Your words show up as you say them. Stop, and one big Copy button puts them on your clipboard.</p>
                     </div>
                 </article>
 
@@ -472,6 +343,5 @@
     </footer>
 
     <script src="../../app.js?v=a4bbf3cd" defer></script>
-    <script src="./quick-notes.js?v=62706b33" defer></script>
 </body>
 </html>
