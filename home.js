@@ -1,62 +1,52 @@
-/* Birchtree Productions homepage behavior.
-   Loaded only by index.html. The page is fully readable without this file:
-   reveals are armed by the `js` class set in <head>, and every revealed
-   element falls back to visible if the observer never fires. */
-(function () {
+/* All apps and links are available without JavaScript. */
+(() => {
     'use strict';
 
-    var root = document.documentElement;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    // Footer year
-    var year = document.getElementById('current-year');
-    if (year) { year.textContent = new Date().getFullYear(); }
+    const filters = document.querySelector('.filters');
+    const buttons = filters.querySelectorAll('button');
+    const gallery = document.querySelector('.gallery');
+    const tiles = gallery.querySelectorAll('.app-tile');
+    const status = document.getElementById('filter-status');
 
-    // Nav picks up a shadow once the page scrolls under it
-    var nav = document.querySelector('.navbar');
-    function onScroll() {
-        if (nav) { nav.classList.toggle('scrolled', window.scrollY > 24); }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Scroll reveals. Tiles in the same row get a small stagger.
-    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('in-view'); });
-    } else {
-        var fired = false;
-        var observer = new IntersectionObserver(function (entries) {
-            fired = true;
-            var batch = entries.filter(function (e) { return e.isIntersecting; });
-            batch.forEach(function (entry, n) {
-                entry.target.style.setProperty('--delay', (Math.min(n, 3) * 70) + 'ms');
-                entry.target.classList.add('in-view');
-                observer.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-        items.forEach(function (el) { observer.observe(el); });
-
-        // Fail-safe: if the observer never reports at all, show everything.
-        window.setTimeout(function () {
-            if (fired) { return; }
-            items.forEach(function (el) { el.classList.add('in-view'); });
-        }, 4000);
-    }
-
-    // Return to the same spot after visiting an app page
-    try {
-        var saved = sessionStorage.getItem('homeScrollPosition');
-        if (saved) {
-            window.scrollTo(0, parseInt(saved, 10));
-            sessionStorage.removeItem('homeScrollPosition');
+    function filterApps(selected) {
+        const platform = selected.dataset.platform;
+        let count = 0;
+        for (const button of buttons) {
+            button.setAttribute('aria-pressed', button === selected);
         }
-        document.querySelectorAll('a[href^="apps/"]').forEach(function (link) {
-            link.addEventListener('click', function () {
-                sessionStorage.setItem('homeScrollPosition', window.scrollY);
-            });
-        });
-    } catch (e) { /* storage unavailable */ }
+        for (const tile of tiles) {
+            tile.hidden = !!platform && !tile.dataset.platforms.split(' ').includes(platform);
+            if (!tile.hidden) count++;
+        }
+        gallery.dataset.remainder = platform ? count % 3 : '';
+        status.textContent = platform ? `${count} apps for ${platform}` : `All ${count} apps`;
+    }
 
-    root.classList.add('home-ready');
+    for (const button of buttons) {
+        button.addEventListener('click', () => filterApps(button));
+    }
+    filters.hidden = false;
+
+    // Restore the same gallery when returning via an app's homepage link.
+    try {
+        const saved = JSON.parse(sessionStorage.getItem('homeScrollPosition'));
+        sessionStorage.removeItem('homeScrollPosition');
+        if (saved && (!location.hash || location.hash === '#apps')) {
+            const selected = Array.from(buttons).find(button => button.dataset.platform === saved.platform);
+            if (selected) filterApps(selected);
+            if (!location.hash) window.scrollTo({ top: saved.top ?? saved, behavior: 'instant' });
+        }
+    } catch { /* Storage may be unavailable. */ }
+
+    document.querySelectorAll('a[href^="apps/"]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            try {
+                const { platform } = filters.querySelector('[aria-pressed=true]').dataset;
+                sessionStorage.setItem('homeScrollPosition', JSON.stringify({ top: window.scrollY, platform }));
+            } catch { /* Storage may be unavailable. */ }
+        });
+    });
 })();
