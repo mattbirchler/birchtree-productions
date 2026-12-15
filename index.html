@@ -22,12 +22,8 @@
 
     <link rel="canonical" href="https://birchtree.me/">
     <link rel="icon" type="image/png" href="images/birchtree-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="preload" href="fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="home.css?v=f2d60d24">
-    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="home.css?v=8d027bcc">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -44,9 +40,9 @@
     </script>
 </head>
 <body class="calm">
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
-            <a href="#" class="nav-logo" aria-label="Birchtree Productions home"><img src="images/birchtree-icon.png" alt="" class="nav-logo-icon"><span>Birchtree Productions</span></a>
+            <a href="#" class="nav-logo" aria-label="Birchtree Productions home"><img src="images/home/icons/birchtree-icon.webp" alt="" class="nav-logo-icon" width="48" height="48"><span>Birchtree Productions</span></a>
             <ul class="nav-links">
                 <li><a href="#apps">Apps</a></li>
                 <li><a href="#creative">Creative</a></li>
@@ -58,38 +54,37 @@
 
     <main>
         <header class="hero">
+            <picture class="scenery">
+                <source media="(max-width: 700px)" srcset="images/home/birch-lake-portrait.webp">
+                <img src="images/home/birch-lake.webp" alt="" fetchpriority="high">
+            </picture>
             <div class="hero-copy">
-                <h1 class="hero-title rise">Birchtree Productions</h1>
-                <p class="hero-tagline rise">Indie apps and content for people who believe technology should serve us, not the other way around.</p>
+                <img class="hero-heart" src="images/home/icons/birchtree-icon.webp" alt="">
+                <h1 class="hero-title">Birchtree Productions</h1>
+                <p class="hero-tagline">Indie apps and content for people who believe technology should serve us, not the other way around.</p>
             </div>
 
-            <!-- A home screen of every app around the Birchtree mark. The
-                 icons are decorative; each app is named in the bento below. -->
-            <div class="hero-stage">
-                <div class="springboard">
-                    <img src="images/birchtree-icon.png" alt="Birchtree Productions" class="springboard-mark">
-                    <img src="images/quick-reviews.png" alt="" class="springboard-icon" style="--i: 0;">
-                    <img src="images/quick-reads-icon.svg" alt="" class="springboard-icon" style="--i: 1;">
-                    <img src="images/birchfeed-icon.png" alt="" class="springboard-icon" style="--i: 2;">
-                    <img src="images/pastry.png" alt="" class="springboard-icon" style="--i: 3;">
-                    <img src="images/nonogame.png" alt="" class="springboard-icon" style="--i: 4;">
-                    <img src="images/chapterpod.png" alt="" class="springboard-icon" style="--i: 5;">
-                    <img src="images/yearly run goals.png" alt="" class="springboard-icon" style="--i: 6;">
-                    <img src="images/quick subtitles.png" alt="" class="springboard-icon" style="--i: 7;">
-                    <img src="images/quick notes.png" alt="" class="springboard-icon" style="--i: 8;">
-                    <img src="images/typefully-icon.png" alt="" class="springboard-icon" style="--i: 9;">
-                    <img src="images/best-o-masto.png" alt="" class="springboard-icon" style="--i: 10;">
-                    <img src="images/workbench.png" alt="" class="springboard-icon" style="--i: 11;">
-                    <img src="images/dict.png" alt="" class="springboard-icon" style="--i: 12;">
-                    <img src="images/birchcast.png" alt="" class="springboard-icon" style="--i: 13;">
-                    <span class="springboard-slot" style="--i: 14;" aria-hidden="true"></span>
-                    <span class="springboard-slot" style="--i: 15;" aria-hidden="true"></span>
-                </div>
-            </div>
+            <nav class="dock" aria-label="App shortcuts">
+                <a href="apps/quick-reviews/" data-label="Quick Reviews"><img src="images/home/icons/quick-reviews.webp" alt="Quick Reviews"></a>
+                <a href="apps/quick-reads/" data-label="Quick Reads"><img src="images/quick-reads-icon.svg" alt="Quick Reads"></a>
+                <a href="apps/workbench/" data-label="Workbench"><img src="images/home/icons/workbench.webp" alt="Workbench"></a>
+                <a href="apps/birchfeed/" data-label="Birchfeed"><img src="images/home/icons/birchfeed-icon.webp" alt="Birchfeed"></a>
+                <a href="apps/pastry/" data-label="Pastry"><img src="images/home/icons/pastry.webp" alt="Pastry"></a>
+                <a href="apps/nonogame/" data-label="nonogame"><img src="images/home/icons/nonogame.webp" alt="nonogame"></a>
+                <a href="apps/dict/" data-label="Dict"><img src="images/home/icons/dict.webp" alt="Dict"></a>
+                <a href="apps/chapterpod/" data-label="Chapterize"><img src="images/home/icons/chapterpod.webp" alt="Chapterize"></a>
+                <a href="apps/yearly-run-goals/" data-label="Yearly Run Goals"><img src="images/home/icons/yearly-run-goals.webp" alt="Yearly Run Goals"></a>
+                <a href="apps/quick-subtitles/" data-label="Quick Subtitles"><img src="images/home/icons/quick-subtitles.webp" alt="Quick Subtitles"></a>
+                <a href="apps/quick-notes/" data-label="Quick Notes"><img src="images/home/icons/quick-notes.webp" alt="Quick Notes"></a>
+                <a href="apps/weave/" data-label="Weave"><img src="images/home/icons/typefully-icon.webp" alt="Weave"></a>
+                <a href="apps/best-o-masto/" data-label="Best-o-Masto"><img src="images/home/icons/best-o-masto.webp" alt="Best-o-Masto"></a>
+                <!-- Birchcast has an icon but no product page yet. -->
+                <span data-label="Birchcast" tabindex="0"><img src="images/birchcast.png" alt="Birchcast"></span>
+            </nav>
         </header>
 
         <section id="apps" class="section">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <div>
                     <h2 class="section-label">Apps</h2>
                     <p class="section-title">I make the apps I want to use.</p>
@@ -97,199 +92,183 @@
                 <p class="section-subtitle">Apps designed for people who need their computers to work for them, not to suck them in with the sole purpose of "driving stakeholder value".</p>
             </div>
 
-            <div class="bento">
-                <article class="app-tile reveal" style="--span: 7; --tint: #e5484d;">
+            <div class="filters" role="group" aria-label="Filter apps by platform" hidden>
+                <button type="button" aria-pressed="true">All apps</button>
+                <button type="button" aria-pressed="false" data-platform="iPhone">iPhone</button>
+                <button type="button" aria-pressed="false" data-platform="iPad">iPad</button>
+                <button type="button" aria-pressed="false" data-platform="Mac">Mac</button>
+                <button type="button" aria-pressed="false" data-platform="Web">Web</button>
+            </div>
+            <p class="visually-hidden" role="status" id="filter-status"></p>
+
+            <div class="gallery">
+                <article class="app-tile quick-reviews" data-platforms="iPhone iPad">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/quick-reviews.webp" alt="Quick Reviews icon" class="app-icon" style="view-transition-name: quick-reviews-icon;">
+                        <h3 class="app-name">Quick Reviews</h3>
+                        <p class="app-award"><a href="https://www.macstories.net/stories/macstories-selects-2025-recognizing-the-best-apps-of-the-year/#best-new-app" target="_blank" rel="noopener noreferrer">MacStories Best New App of 2025 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p>
+                        <p class="app-copy">Write a quick review of a movie, show, game, book, or album and get an image worth sharing.</p>
+                        <a href="apps/quick-reviews/" class="app-tile-link" aria-label="Learn more about Quick Reviews">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-pair">
                         <img src="images/home/quick-reviews-wrapped.webp" alt="" class="shot-back" loading="lazy">
                         <img src="images/home/quick-reviews-list.webp" alt="" class="shot-front" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/quick-reviews.png" alt="Quick Reviews icon" class="app-icon" style="view-transition-name: quick-reviews-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Quick Reviews</h3>
-                            <p class="app-award"><a href="https://www.macstories.net/stories/macstories-selects-2025-recognizing-the-best-apps-of-the-year/#best-new-app" target="_blank" rel="noopener noreferrer">MacStories Best New App of 2025 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p>
-                            <p class="app-copy">Write a quick review of a movie, show, game, book, or album and get an image worth sharing.</p>
-                        </div>
-                        <a href="apps/quick-reviews/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 5; --tint: #8b5cf6;">
+                <article class="app-tile quick-reads" data-platforms="iPhone iPad Web">
+                    <div class="app-tile-body">
+                        <img src="images/quick-reads-icon.svg" alt="Quick Reads icon" class="app-icon" style="view-transition-name: quick-reads-icon;">
+                        <h3 class="app-name">Quick Reads</h3>
+                        <p class="app-copy">A read-later service for the articles you actually want to read. Save from anywhere, highlight the good parts, and sync them to Obsidian.</p>
+                        <a href="apps/quick-reads/" class="app-tile-link" aria-label="Learn more about Quick Reads">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-pair">
                         <img src="images/home/quick-reads-queue.webp" alt="" class="shot-back" loading="lazy">
                         <img src="images/home/quick-reads-reader.webp" alt="" class="shot-front" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/quick-reads-icon.svg" alt="Quick Reads icon" class="app-icon" style="view-transition-name: quick-reads-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Quick Reads</h3>
-                            <p class="app-copy">A read-later service for the articles you actually want to read. Save from anywhere, highlight the good parts, and sync them to Obsidian.</p>
-                        </div>
-                        <a href="apps/quick-reads/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile app-tile-wide reveal" style="--span: 12; --tint: #d97757;">
+                <article class="app-tile workbench" data-platforms="Mac iPhone iPad">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/workbench.webp" alt="Workbench icon" class="app-icon" style="view-transition-name: workbench-icon;">
+                        <h3 class="app-name">Workbench</h3>
+                        <p class="app-copy">A home for your Claude Code sessions. Run Claude in tabs, watch every change as it lands, and keep tabs on it all from your iPhone. Free for Mac, in beta.</p>
+                        <a href="apps/workbench/" class="app-tile-link" aria-label="Learn more about Workbench">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-mac-phone">
                         <img src="images/home/workbench-mac.webp" alt="" class="shot-mac" loading="lazy">
                         <img src="images/home/workbench-phone.webp" alt="" class="shot-front" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/workbench.png" alt="Workbench icon" class="app-icon" style="view-transition-name: workbench-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Workbench</h3>
-                            <p class="app-copy">A home for your Claude Code sessions. Run Claude in tabs, watch every change as it lands, and keep tabs on it all from your iPhone. Free for Mac, in beta.</p>
-                        </div>
-                        <a href="apps/workbench/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 4; --tint: #2f3238;">
-                    <div class="app-tile-stage stage-window stage-window-flush">
+                <article class="app-tile birchfeed" data-platforms="Web">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/birchfeed-icon.webp" alt="Birchfeed icon" class="app-icon" style="view-transition-name: birchfeed-icon;">
+                        <h3 class="app-name">Birchfeed</h3>
+                        <p class="app-copy">Rock solid RSS syncing that works in the reader app you already use, plus a live News Stream and daily email roundups.</p>
+                        <a href="apps/birchfeed/" class="app-tile-link" aria-label="Learn more about Birchfeed">Learn more</a>
+                    </div>
+                    <div class="app-tile-stage stage-window">
                         <img src="images/home/birchfeed-app.webp" alt="" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/birchfeed-icon.png" alt="Birchfeed icon" class="app-icon" style="view-transition-name: birchfeed-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Birchfeed</h3>
-                            <p class="app-copy">Rock solid RSS syncing that works in the reader app you already use, plus a live News Stream and daily email roundups.</p>
-                        </div>
-                        <a href="apps/birchfeed/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 4; --tint: #c2567a;">
-                    <div class="app-tile-stage stage-cover stage-cover-top">
+                <article class="app-tile pastry" data-platforms="Mac">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/pastry.webp" alt="Pastry icon" class="app-icon" style="view-transition-name: pastry-icon;">
+                        <h3 class="app-name">Pastry</h3>
+                        <p class="app-copy">A lean, fast clipboard manager for Mac that keeps what you copy to yourself. Free to download.</p>
+                        <a href="apps/pastry/" class="app-tile-link" aria-label="Learn more about Pastry">Learn more</a>
+                    </div>
+                    <div class="app-tile-stage stage-cover">
                         <img src="images/home/pastry-history.webp" alt="" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/pastry.png" alt="Pastry icon" class="app-icon" style="view-transition-name: pastry-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Pastry</h3>
-                            <p class="app-copy">A lean, fast clipboard manager for Mac that keeps what you copy to yourself. Free to download.</p>
-                        </div>
-                        <a href="apps/pastry/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 4; --tint: #c8401f;">
+                <article class="app-tile nonogame" data-platforms="Web">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/nonogame.webp" alt="nonogame icon" class="app-icon" style="view-transition-name: nonogame-icon;">
+                        <h3 class="app-name">nonogame</h3>
+                        <p class="app-copy">3 fresh nonogram puzzles every day, right in your browser. Nothing to install and no account needed.</p>
+                        <a href="apps/nonogame/" class="app-tile-link" aria-label="Learn more about nonogame">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-phone">
                         <img src="images/home/nonogame-today.webp" alt="" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/nonogame.png" alt="nonogame icon" class="app-icon" style="view-transition-name: nonogame-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">nonogame</h3>
-                            <p class="app-copy">3 fresh nonogram puzzles every day, right in your browser. Nothing to install and no account needed.</p>
-                        </div>
-                        <a href="apps/nonogame/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile app-tile-wide reveal" style="--span: 12; --tint: #f2602a;">
+                <article class="app-tile dict" data-platforms="Mac">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/dict.webp" alt="Dict icon" class="app-icon" style="view-transition-name: dict-icon;">
+                        <h3 class="app-name">Dict</h3>
+                        <p class="app-copy">Private dictation for the Mac. Hold a key, talk, and let go: your words land wherever your cursor is, transcribed entirely on your Mac.</p>
+                        <a href="apps/dict/" class="app-tile-link" aria-label="Learn more about Dict">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-cover">
-                        <picture><source media="(min-width: 861px)" srcset="images/home/dict-panel-wide.webp"><img src="images/home/dict-panel.webp" alt="" loading="lazy"></picture>
-                    </div>
-                    <div class="app-tile-body">
-                        <img src="images/dict.png" alt="Dict icon" class="app-icon" style="view-transition-name: dict-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Dict</h3>
-                            <p class="app-copy">Private dictation for the Mac. Hold a key, talk, and let go: your words land wherever your cursor is, transcribed entirely on your Mac.</p>
-                        </div>
-                        <a href="apps/dict/" class="btn-dot app-tile-link">Learn more</a>
+                        <img src="images/home/dict-panel.webp" alt="" loading="lazy">
                     </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 6; --tint: #2f96d8;">
+                <article class="app-tile chapterpod" data-platforms="Mac iPhone iPad">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/chapterpod.webp" alt="Chapterize icon" class="app-icon" style="view-transition-name: chapterpod-icon;">
+                        <h3 class="app-name">Chapterize</h3>
+                        <p class="app-copy">Add chapters to your podcast with titles, images, and links while you listen. Free and open source for Mac, iPhone, and iPad.</p>
+                        <a href="apps/chapterpod/" class="app-tile-link" aria-label="Learn more about Chapterize">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-mac-phone">
                         <img src="images/home/chapterize-mac.webp" alt="" class="shot-mac" loading="lazy">
                         <img src="images/home/chapterize-shows.webp" alt="" class="shot-front" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/chapterpod.png" alt="Chapterize icon" class="app-icon" style="view-transition-name: chapterpod-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Chapterize</h3>
-                            <p class="app-copy">Add chapters to your podcast with titles, images, and links while you listen. Free and open source for Mac, iPhone, and iPad.</p>
-                        </div>
-                        <a href="apps/chapterpod/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 6; --tint: #16a34a;">
+                <article class="app-tile yearly-run-goals" data-platforms="iPhone">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/yearly-run-goals.webp" alt="Yearly Run Goals icon" class="app-icon" style="view-transition-name: yearly-run-goals-icon;">
+                        <h3 class="app-name">Yearly Run Goals</h3>
+                        <p class="app-copy">Pick a distance for the year and see if you're on pace. It works for running, walking, cycling, or swimming.</p>
+                        <a href="apps/yearly-run-goals/" class="app-tile-link" aria-label="Learn more about Yearly Run Goals">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-pair">
                         <img src="images/home/yearly-run-goals-insights.webp" alt="" class="shot-back" loading="lazy">
                         <img src="images/home/yearly-run-goals-progress.webp" alt="" class="shot-front" loading="lazy">
                     </div>
+                </article>
+
+                <article class="app-tile quick-subtitles" data-platforms="Mac iPhone iPad">
                     <div class="app-tile-body">
-                        <img src="images/yearly run goals.png" alt="Yearly Run Goals icon" class="app-icon" style="view-transition-name: yearly-run-goals-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Yearly Run Goals</h3>
-                            <p class="app-copy">Pick a distance for the year and see if you're on pace. It works for running, walking, cycling, or swimming.</p>
-                        </div>
-                        <a href="apps/yearly-run-goals/" class="btn-dot app-tile-link">Learn more</a>
+                        <img src="images/home/icons/quick-subtitles.webp" alt="Quick Subtitles icon" class="app-icon" style="view-transition-name: quick-subtitles-icon;">
+                        <h3 class="app-name">Quick Subtitles</h3>
+                        <p class="app-copy">The fastest way to transcribe audio and video on Apple devices, all on your device. It translates now too.</p>
+                        <a href="apps/quick-subtitles/" class="app-tile-link" aria-label="Learn more about Quick Subtitles">Learn more</a>
+                    </div>
+                    <div class="app-tile-stage stage-pair">
+                        <img src="images/quick-subtitles-4-iphone-player.webp" alt="" class="shot-back" loading="lazy">
+                        <img src="images/quick-subtitles-4-iphone-translate.webp" alt="" class="shot-front" loading="lazy">
                     </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 4; --tint: #a16207;">
-                    <div class="app-tile-stage stage-phone">
-                        <img src="images/home/quick-subtitles-console.webp" alt="" loading="lazy">
-                    </div>
+                <article class="app-tile quick-notes" data-platforms="iPhone iPad">
                     <div class="app-tile-body">
-                        <img src="images/quick subtitles.png" alt="Quick Subtitles icon" class="app-icon" style="view-transition-name: quick-subtitles-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Quick Subtitles</h3>
-                            <p class="app-copy">The fastest way to transcribe audio and video on Apple devices, all on your device. It translates now too.</p>
-                        </div>
-                        <a href="apps/quick-subtitles/" class="btn-dot app-tile-link">Learn more</a>
+                        <img src="images/home/icons/quick-notes.webp" alt="Quick Notes icon" class="app-icon" style="view-transition-name: quick-notes-icon;">
+                        <h3 class="app-name">Quick Notes</h3>
+                        <p class="app-copy">Talk, and it turns into a clean note, all on your iPhone with Apple's on-device models.</p>
+                        <a href="apps/quick-notes/" class="app-tile-link" aria-label="Learn more about Quick Notes">Learn more</a>
                     </div>
-                </article>
-
-                <article class="app-tile reveal" style="--span: 4; --tint: #ea580c;">
                     <div class="app-tile-stage stage-phone">
                         <img src="images/home/quick-notes-recording.webp" alt="" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/quick notes.png" alt="Quick Notes icon" class="app-icon" style="view-transition-name: quick-notes-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Quick Notes</h3>
-                            <p class="app-copy">Talk, and it turns into a clean note, all on your iPhone with Apple's on-device models.</p>
-                        </div>
-                        <a href="apps/quick-notes/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile reveal" style="--span: 4; --tint: #65a30d;">
+                <article class="app-tile weave" data-platforms="iPhone iPad">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/typefully-icon.webp" alt="Weave icon" class="app-icon" style="view-transition-name: weave-icon;">
+                        <h3 class="app-name">Weave</h3>
+                        <p class="app-copy">A native iOS app for Typefully. Write threads, schedule posts, and publish everywhere.</p>
+                        <a href="apps/weave/" class="app-tile-link" aria-label="Learn more about Weave">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-phone">
                         <img src="images/home/weave-compose.webp" alt="" loading="lazy">
                     </div>
-                    <div class="app-tile-body">
-                        <img src="images/typefully-icon.png" alt="Weave icon" class="app-icon" style="view-transition-name: weave-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Weave</h3>
-                            <p class="app-copy">A native iOS app for Typefully. Write threads, schedule posts, and publish everywhere.</p>
-                        </div>
-                        <a href="apps/weave/" class="btn-dot app-tile-link">Learn more</a>
-                    </div>
                 </article>
 
-                <article class="app-tile app-tile-wide reveal" style="--span: 12; --tint: #9333ea;">
+                <article class="app-tile best-o-masto" data-platforms="iPhone">
+                    <div class="app-tile-body">
+                        <img src="images/home/icons/best-o-masto.webp" alt="Best-o-Masto icon" class="app-icon" style="view-transition-name: best-o-masto-icon;">
+                        <h3 class="app-name">Best-o-Masto</h3>
+                        <p class="app-copy">Catch up without getting sucked in. Mastodon, efficiently.</p>
+                        <a href="apps/best-o-masto/" class="app-tile-link" aria-label="Learn more about Best-o-Masto">Learn more</a>
+                    </div>
                     <div class="app-tile-stage stage-phone">
                         <img src="images/home/best-o-masto.webp" alt="" loading="lazy">
-                    </div>
-                    <div class="app-tile-body">
-                        <img src="images/best-o-masto.png" alt="Best-o-Masto icon" class="app-icon" style="view-transition-name: best-o-masto-icon;">
-                        <div class="app-tile-text">
-                            <h3 class="app-name">Best-o-Masto</h3>
-                            <p class="app-copy">Catch up without getting sucked in. Mastodon, efficiently.</p>
-                        </div>
-                        <a href="apps/best-o-masto/" class="btn-dot app-tile-link">Learn more</a>
                     </div>
                 </article>
             </div>
         </section>
 
         <section id="creative" class="section">
-            <div class="section-header reveal">
+            <div class="section-header">
                 <div>
                     <h2 class="section-label">Creative</h2>
                     <p class="section-title">I write and make videos too.</p>
@@ -297,8 +276,8 @@
                 <p class="section-subtitle">Mostly about tech, and always what I actually think.</p>
             </div>
 
-            <div class="bento">
-                <article class="creative-tile reveal" style="--span: 6;">
+            <div class="creative-grid">
+                <article class="creative-tile">
                     <div class="creative-stage creative-stage-cover">
                         <img src="images/home/a-better-computer.webp" alt="A Better Computer YouTube channel" loading="lazy">
                     </div>
@@ -306,26 +285,26 @@
                         <span class="content-label">YouTube</span>
                         <h3 class="content-title">A Better Computer</h3>
                         <p class="creative-copy">Software tutorials, and, well, as the name implies, just a bunch of ways I think you can make yourself a better computer.</p>
-                        <a href="https://www.youtube.com/@ABetterComputer" target="_blank" rel="noopener noreferrer" class="btn-dot creative-link">Visit Channel</a>
+                        <a href="https://www.youtube.com/@ABetterComputer" target="_blank" rel="noopener noreferrer" class="creative-link">Visit Channel</a>
                     </div>
                 </article>
 
-                <article class="creative-tile reveal" style="--span: 6;">
+                <article class="creative-tile">
                     <div class="creative-stage creative-stage-mark">
-                        <img src="images/birchtree-icon.png" alt="Birchtree blog" loading="lazy">
+                        <img src="images/home/icons/birchtree-icon.webp" alt="Birchtree blog" loading="lazy">
                     </div>
                     <div class="creative-body">
                         <span class="content-label">Blog</span>
                         <h3 class="content-title">Birchtree</h3>
                         <p class="creative-copy">My personal blog about tech, Apple, and generally whatever else I want to talk about. Running since 2010.</p>
-                        <a href="https://birchtree.me" target="_blank" rel="noopener noreferrer" class="btn-dot creative-link">Read Blog</a>
+                        <a href="https://birchtree.me" target="_blank" rel="noopener noreferrer" class="creative-link">Read Blog</a>
                     </div>
                 </article>
             </div>
         </section>
 
         <section id="about" class="section">
-            <div class="about reveal">
+            <div class="about">
                 <div class="about-photo">
                     <img src="images/home/matt.webp" alt="Matt Birchler" loading="lazy">
                 </div>
@@ -346,7 +325,7 @@
         </section>
 
         <section id="contact" class="section">
-            <div class="contact reveal">
+            <div class="contact">
                 <h2 class="section-label">Contact</h2>
                 <p class="contact-title">Get in touch.</p>
                 <p class="contact-subtitle">Have a question, feedback, or just want to say hello? I'd love to hear from you.</p>
@@ -371,7 +350,7 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <span class="footer-logo">Birchtree Productions, LLC</span>
+            <span class="footer-logo"><img src="images/home/icons/birchtree-icon.webp" alt="">Birchtree Productions, LLC</span>
             <div class="footer-links">
                 <a href="#apps">Apps</a>
                 <a href="#creative">Creative</a>
@@ -382,6 +361,6 @@
         <p class="footer-bottom">&copy; <span id="current-year"></span> Birchtree Productions, LLC. All rights reserved.</p>
     </footer>
 
-    <script src="home.js?v=9d981712" defer></script>
+    <script src="home.js?v=d358f2c0" defer></script>
 </body>
 </html>
