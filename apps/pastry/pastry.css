@@ -846,7 +846,7 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
     font-size: 0.82rem;
 }
 
-/* The clipboard sits between two pastries. Keep the text on clear paper. */
+/* Hero and closing section */
 .calm-app .pz-hero,
 .calm-app .pz-closing {
     position: relative;
@@ -912,8 +912,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
 .calm-app .pz-chip { font-weight: 800; color: var(--pz-cocoa); }
 
 .calm-app .app-hero-stage {
-    position: relative;
-    isolation: isolate;
     width: 100%;
     min-height: 0;
     padding: 0;
@@ -921,26 +919,7 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
 }
 .calm-app .pz-panel {
     width: 83%;
-    z-index: 2;
     box-shadow: 0 35px 60px -23px #8d264f66, 0 6px 16px #7c3a411a, inset 0 0 0 1px #fff;
-}
-.calm-app .pz-donut {
-    position: absolute;
-    pointer-events: none;
-    filter: drop-shadow(0 1.3rem .8rem rgb(119 40 47 / 20%));
-}
-.calm-app .pz-hero .pz-chocolate {
-    width: 41%;
-    right: -10%;
-    bottom: -15.5%;
-    z-index: 1;
-}
-.calm-app .pz-hero .pz-strawberry {
-    width: 39%;
-    top: -13%;
-    left: -6%;
-    z-index: -1;
-    transform: rotate(-20deg);
 }
 
 .calm-app .btn-dot,
@@ -1192,12 +1171,7 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
     html:has(.pz-hero) { scroll-behavior: smooth; }
-    .calm-app .pz-hero .pz-donut { animation: pz-arrive .8s var(--ease-out) backwards; }
-    .calm-app .pz-hero .pz-chocolate { animation-delay: .14s; }
     .calm-app .download-buttons a:active { transform: translateY(3px); box-shadow: 0 1px var(--pz-cocoa); }
-}
-@keyframes pz-arrive {
-    from { opacity: 0; translate: 0 2rem; rotate: -12deg; }
 }
 
 @media (max-width: 1050px) {
@@ -1208,8 +1182,8 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
 }
 @media (max-width: 900px) {
     .calm-app .pz-hero {
-        gap: 5rem;
-        padding-block: 3rem 7rem;
+        gap: 3rem;
+        padding-block: 3rem 5rem;
     }
     .calm-app .app-hero-copy { align-items: center; text-align: center; }
     .calm-app .app-hero-split .app-hero-title { font-size: clamp(2.8rem, 12.5vw, 4.5rem); }
@@ -1219,8 +1193,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
         mask-image: linear-gradient(transparent 45%, #000 65%), linear-gradient(to right, #000, transparent 15% 85%, #000);
     }
     .calm-app .app-hero-stage { max-width: 34rem; margin-inline: auto; }
-    .calm-app .pz-hero .pz-strawberry { top: -10%; left: -7%; }
-    .calm-app .pz-hero .pz-chocolate { right: -9%; bottom: -12%; width: 36%; }
     .calm-app .pz-box { grid-template-columns: 1fr; }
     .calm-app .pz-box-includes { border: 0; padding: 0; }
     .calm-app .tile-split { flex-direction: column-reverse; }
@@ -1244,8 +1216,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
     .calm-app .btn-fill,
     .calm-app .btn-dot { font-size: .92rem; padding: .78rem 1rem; gap: .4rem; }
     .calm-app .pz-panel { width: 100%; }
-    .calm-app .pz-hero .pz-strawberry { top: -11%; left: -13%; }
-    .calm-app .pz-hero .pz-chocolate { right: -10%; width: 38%; bottom: -15%; }
     .calm-app .pz-plans { grid-template-columns: 1fr; }
     .calm-app .app-footer-sep { display: none; }
     .calm-app .app-footer-links { flex-direction: column; gap: .45rem; }
