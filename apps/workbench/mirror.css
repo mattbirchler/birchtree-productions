@@ -1,0 +1,8 @@
+/* Accommodate narrow phones and distinguish the link back to Birchtree. */
+.site-footer .legal a { text-decoration: underline; text-underline-offset: .18em; }
+
+@media (max-width: 360px) {
+    .hero-title { font-size: 9.6vw; }
+    .hero-cta { flex-wrap: wrap; }
+    .hero-cta .btn { padding-inline: 8px; }
+}
