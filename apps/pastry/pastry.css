@@ -1186,9 +1186,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
 .calm-app .pz-cta { max-width: 30rem; margin-inline: auto; }
 .calm-app .pz-cta p { margin: 1rem auto 1.75rem; font-size: 1.125rem; text-wrap: balance; }
 .calm-app .pz-cta .pz-cta-small { margin: 1.6rem auto 0; font-size: .9rem; }
-.calm-app .pz-cta .pz-donut { width: min(24vw, 23rem); z-index: -1; }
-.calm-app .pz-cta .pz-chocolate { left: 4%; top: 25%; transform: rotate(-35deg); }
-.calm-app .pz-cta .pz-strawberry { right: 5%; bottom: 17%; transform: rotate(22deg); }
 .calm-app .app-footer { background: transparent; margin: 0; padding-inline: var(--pz-gutter); }
 .calm-app .app-footer-container { max-width: none; }
 .calm-app .app-footer-links { justify-content: center; }
@@ -1226,9 +1223,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
     .calm-app .pz-hero .pz-chocolate { right: -9%; bottom: -12%; width: 36%; }
     .calm-app .pz-box { grid-template-columns: 1fr; }
     .calm-app .pz-box-includes { border: 0; padding: 0; }
-    .calm-app .pz-cta .pz-donut { width: 23vw; }
-    .calm-app .pz-cta .pz-chocolate { left: -6%; }
-    .calm-app .pz-cta .pz-strawberry { right: -6%; }
     .calm-app .tile-split { flex-direction: column-reverse; }
     .calm-app .tile-split .tile-copy { padding: 0; }
     .calm-app .pz-sync .tile + .tile { margin-top: 1.75rem; }
@@ -1239,7 +1233,6 @@ html:has(.pz-hero) { scroll-padding-top: 4.5rem; }
     .calm-app .app-footer-brand { margin: 0; }
     .calm-app .app-nav-back span { display: none; }
     .calm-app .pz-closing { padding-block: 5rem 3rem; }
-    .calm-app .pz-closing .pz-donut { display: none; }
 }
 @media (max-width: 560px) {
     .calm-app .app-nav-brand { font-size: 1.55rem; gap: .4rem; }
