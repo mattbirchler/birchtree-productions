@@ -88,7 +88,7 @@ headings) and has no gradients:
 
 - **Hero**: title and tagline beside `.springboard`, a home screen of every
   app icon around the Birchtree mark. Add a new app's icon there. The grid is
-  5x5 with the mark in the middle 3x3, leaving 16 spots; 13 hold apps (Dict is
+  5x5 with the mark in the middle 3x3, leaving 16 spots; 14 hold apps (Birchcast is
   the latest) and the rest are dashed `.springboard-slot`s. Replace a slot with
   the next app's icon.
 - **Apps bento** (`.bento` > `.app-tile`, width via `style="--span: 4"` out of
