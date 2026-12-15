@@ -54,8 +54,8 @@
                 '<div class="pz-row-body">' +
                     '<div class="pz-row-title">' + item.title + '</div>' +
                     '<div class="pz-row-meta"><span class="pz-app" style="--pz-app: ' + item.color + '"></span>' +
-                    item.app + ' <i class="ph ph-timer"></i> deletes in <span data-countdown>' +
-                    formatCountdown(item.secs) + '</span></div>' +
+                    item.app + ' <span class="pz-expiry"><i class="ph ph-timer"></i> deletes in <span data-countdown>' +
+                    formatCountdown(item.secs) + '</span></span></div>' +
                 '</div>' +
                 '<span class="pz-row-key"></span>';
             return row;
