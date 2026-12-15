@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,11 +24,12 @@
     <link rel="icon" href="../../images/dict.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./dict.css?v=8a19a8b4">
+    <link rel="stylesheet" href="../shared/product.css?v=ac66eb99">
+    <link rel="stylesheet" href="./dict.css?v=85d6ffd8">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -53,22 +54,22 @@
     }
     </script>
 </head>
-<body class="calm-app" style="--app-accent: #f2602a;">
+<body class="calm-app">
     <!-- Navigation -->
     <nav class="app-nav">
         <div class="app-nav-container">
-            <a href="../../" class="app-nav-back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Birchtree Productions</span>
-            </a>
             <div class="app-nav-brand">
-                <img src="../../images/dict.png" alt="Dict" style="view-transition-name: dict-icon;">
+                <img src="../../images/home/icons/dict.webp" alt="" style="view-transition-name: dict-icon;">
                 <span>Dict</span>
             </div>
             <ul class="app-nav-links">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#download">Download</a></li>
             </ul>
+            <a href="../../" class="app-nav-back" aria-label="Birchtree Productions">
+                <img src="../../images/home/icons/birchtree-icon.webp" alt="">
+                <span>Birchtree Productions</span>
+            </a>
         </div>
     </nav>
 
@@ -76,8 +77,7 @@
         <!-- Hero -->
         <header class="app-hero app-hero-split">
             <div class="app-hero-copy">
-                <img src="../../images/dict.png" alt="Dict" class="app-hero-icon">
-                <h1 class="app-hero-title wipe">Local dictation that's fast and feels great</h1>
+                <h1 class="app-hero-title wipe">Local dictation that's <span>fast and feels great</span></h1>
                 <p class="app-hero-subtitle wipe">
                     Dict is private dictation for the Mac. Say what you want to type and the words land wherever your cursor is, transcribed entirely on your Mac.
                 </p>
@@ -91,7 +91,7 @@
                 <p class="app-hero-note"><span class="badge-accent">14 days free</span> Then $9.99 once, with no subscription and no account. For Macs with Apple silicon running macOS 26 or later.</p>
             </div>
 
-            <div class="app-hero-stage dc-hero" data-steps="900,2600,1000,1800" role="img" aria-label="A message being written in a Mac app. Holding the Right Command key brings up Dict's recording panel with a glowing spectrum, and when the key is let go the spoken sentence is typed into the message.">
+            <div class="app-hero-stage dc-hero" data-steps="900,2600,1000,1800" role="group" aria-label="A message being written in a Mac app. Holding the Right Command key brings up Dict's recording panel with a glowing spectrum, and when the key is let go the spoken sentence is typed into the message.">
                 <div class="dc-desk" aria-hidden="true">
                     <div class="dc-mail">
                         <div class="dc-mail-bar">
@@ -429,7 +429,7 @@
     <footer class="app-footer">
         <div class="app-footer-container">
             <a href="../../" class="app-footer-brand">
-                <img src="../../images/dict.png" alt="Dict">
+                <img src="../../images/home/icons/dict.webp" alt="">
                 <span>Dict</span>
             </a>
             <div class="app-footer-links">

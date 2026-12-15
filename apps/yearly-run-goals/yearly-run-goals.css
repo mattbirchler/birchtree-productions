@@ -10,14 +10,21 @@
    its finished state instead of an empty one. */
 
 body.calm-app {
+    --color-ground: #f5f8ee;
+    --color-text: #103c2d;
+    --color-text-secondary: #415b51;
+    --color-border: #ccdbce;
+    --accent: #10623c;
+    --button-hover: #c4ed65;
+    --yr-grass: #124e37;
+    --yr-lime: #e1fa80;
+    --yr-muted: #606064;
+    --stage-tint: #deeddc;
     --yr-green: #2fbe4d;
     --yr-green-ink: #15803d;
     --yr-blue: #0a7aff;
     --yr-orange: #ff7a1a;
     --yr-card: #ebebec;
-    --yr-muted: #7c7c80;
-    --stage-tint: #eef6f0;
-    --hero-wallpaper: linear-gradient(160deg, #d3efd9 0%, #a5dcb2 55%, #8fd0c0 100%);
 }
 
 /* Visually hidden live region for the log demo. */
@@ -85,7 +92,7 @@ body.calm-app {
 
 .calm-app .yr-card-sub {
     font-size: 0.75rem;
-    color: #a2a2a7;
+    color: #67676a;
 }
 
 .calm-app .yr-pct {
@@ -139,9 +146,9 @@ body.calm-app {
 }
 
 .calm-app .yr-stat-pace .yr-badge { background: var(--yr-orange); }
-.calm-app .yr-stat-pace b { color: var(--yr-orange); transition: color 0.3s ease; }
+.calm-app .yr-stat-pace b { color: #ab4800; transition: color 0.3s ease; }
 .calm-app .yr-stat-last .yr-badge { background: var(--yr-blue); }
-.calm-app .yr-stat-last b { color: var(--yr-blue); }
+.calm-app .yr-stat-last b { color: #075cbe; }
 
 .calm-app .yr-stat-pace.is-ahead .yr-badge { background: var(--yr-green); }
 .calm-app .yr-stat-pace.is-ahead b { color: var(--yr-green-ink); }
@@ -267,7 +274,7 @@ body.calm-app {
 }
 
 .calm-app .yr-day.is-run {
-    background: var(--yr-green);
+    background: var(--yr-green-ink);
     color: #fff;
 }
 
@@ -290,7 +297,7 @@ body.calm-app {
 }
 
 .calm-app .yr-day.is-future {
-    color: #b9b9be;
+    color: #68686c;
 }
 
 .calm-app .yr-day.is-pop {
@@ -307,7 +314,7 @@ body.calm-app {
     padding: 0.7rem 1rem;
     border: 0;
     border-radius: 1rem;
-    background: var(--yr-green);
+    background: var(--yr-green-ink);
     color: #fff;
     font-family: inherit;
     font-size: 0.95rem;
@@ -716,7 +723,7 @@ body.calm-app {
 }
 
 .calm-app .yr-mini-days .is-run {
-    background: var(--yr-green);
+    background: var(--yr-green-ink);
     color: #fff;
 }
 
@@ -791,4 +798,62 @@ body.calm-app {
 /* Stacked split tiles centre their children; keep the stage full width. */
 .calm-app .tile-split .tile-stage {
     align-self: stretch;
+}
+
+/* Track lanes and race lettering frame the live progress chart. */
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("../../fonts/barlow-condensed-extrabold-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+}
+
+.calm-app .app-hero {
+    background: var(--yr-grass);
+    isolation: isolate;
+    padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.calm-app .app-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 48%;
+    background: url("track.svg") center / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 24%);
+}
+
+.calm-app .app-hero-copy, .calm-app .cta {
+    color: white;
+    --color-text-secondary: #e2f3dc;
+}
+
+.calm-app .app-hero-split .app-hero-title, .calm-app .section-title {
+    font: italic 800 clamp(2.7rem, 5vw, 4.8rem)/.98 "Barlow Condensed", Impact, sans-serif;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+}
+
+.calm-app .app-hero-split .app-hero-title { font-size: min(6.2vw, 5.5rem); }
+.calm-app .app-hero-title span { color: var(--yr-lime); }
+.calm-app .app-hero-note { margin-top: -.65rem; }
+.calm-app .btn-fill { color: #103c2d; background: var(--yr-lime); }
+.calm-app .yr-phone { transform: rotate(5deg); box-shadow: 0 2rem 3rem #07271c66; color: #202321; }
+.calm-app .section-label { font-style: italic; font-weight: 900; }
+.calm-app .tile:not(.tile-dark) { border: 1px solid var(--color-border); }
+.calm-app .cta { background: var(--yr-grass); }
+.calm-app .cta .download-buttons { margin-top: 1.8rem; }
+.calm-app .cta-copy { margin-bottom: 0; font-size: .9rem; }
+.calm-app #pricing { padding-bottom: 0; }
+
+@media (max-width: 900px) {
+    .calm-app .app-hero { padding-bottom: 3.5rem; }
+    .calm-app .app-hero::before {
+        inset: auto 0 0;
+        height: 42rem;
+        mask-image: linear-gradient(transparent, black 20%);
+    }
+    .calm-app .app-hero-split .app-hero-title { font-size: min(10.5vw, 5rem); }
+    .calm-app .yr-phone { transform: rotate(2deg); }
 }

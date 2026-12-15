@@ -2,6 +2,16 @@
    Every rule is scoped under .calm-app and prefixed dc-. */
 
 body.calm-app {
+    --color-ground: #151117;
+    --color-text: #fff9f0;
+    --color-text-secondary: #cfc4ca;
+    --color-card: #231e25;
+    --color-border: #493e46;
+    --accent: #ff8653;
+    --button-hover: #ffa078;
+    --accent-ink: var(--accent);
+    --stage-muted: #625763;
+    --dc-lights: radial-gradient(ellipse at 50% 105%, #702837 0%, transparent 70%);
     --dc-ink: #f4eee9;
     --dc-muted: #a99fae;
     --dc-peach: #ffb066;
@@ -706,7 +716,9 @@ body.calm-app {
         --dot: 3px;
     }
 
+    .calm-app .dc-hud-idle .dc-hud-label,
     .calm-app .dc-hud-live .dc-hud-label {
+        white-space: normal;
         letter-spacing: 0.06em;
     }
 
@@ -740,4 +752,70 @@ body.calm-app {
 .calm-app .pricing-cta {
     display: grid;
     gap: 0.6rem;
+}
+
+/* Dict's recording meter expands out from the live message demo. */
+.calm-app .app-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: clamp(3rem, 4.6vw, 4.5rem);
+    background: var(--dc-lights);
+}
+
+.calm-app .app-hero-copy { text-align: center; align-items: center; gap: 1.3rem; }
+.calm-app .app-hero-split .app-hero-title { font-size: clamp(2.35rem, 5.6vw, 5.5rem); }
+.calm-app .app-hero-title span { display: block; color: var(--accent); }
+.calm-app .app-hero-subtitle { max-width: 39rem; text-wrap: balance; }
+.calm-app .app-hero-note { max-width: 35rem; text-wrap: balance; }
+.calm-app .app-hero-split .download-buttons { justify-content: center; }
+.calm-app .btn-fill { color: #211014; }
+.calm-app .btn-dot:hover { border-color: var(--accent); }
+
+.calm-app .app-hero-stage.dc-hero {
+    background: none;
+    position: relative;
+    isolation: isolate;
+    text-align: left;
+}
+
+.calm-app .dc-hero::before, .calm-app .dc-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 14%;
+    width: min(42vw, 40rem);
+    aspect-ratio: 16 / 9;
+    background: url("meter.svg") center / 100% 100%;
+    opacity: .76;
+}
+
+.calm-app .dc-hero::before { right: calc(50% + 10rem); }
+.calm-app .dc-hero::after { left: calc(50% + 10rem); transform: scaleX(-1); }
+.calm-app .dc-hero-replay { right: calc(50% - 14rem); bottom: .5rem; }
+.calm-app .section-label, .calm-app .pricing-card-badge { font-family: var(--dc-led); }
+.calm-app .tile { border: 1px solid #ffffff0e; }
+.calm-app .tile-stage {
+    --color-text: #261a24;
+    --color-text-secondary: #594e59;
+    --accent-ink: #a7360e;
+    --stage-tint: #f3eaed;
+}
+.calm-app .cta { background: var(--dc-backdrop); border: 1px solid var(--color-border); }
+
+@media (max-width: 900px) {
+    .calm-app .dc-hero-replay { margin: 1rem auto 0; }
+    .calm-app .dc-hero::before { right: calc(50% + 7rem); }
+    .calm-app .dc-hero::after { left: calc(50% + 7rem); }
+}
+
+@media (max-width: 600px) {
+    .calm-app .app-hero-split .app-hero-title { font-size: 9vw; }
+    .calm-app .download-buttons a { font-size: .86rem; padding: .8rem .9rem; }
+    .calm-app .app-hero { gap: 2rem; }
+    .calm-app .dc-hero::before, .calm-app .dc-hero::after { bottom: 0; }
+}
+
+@media (max-width: 365px) {
+    .calm-app .dc-seg button { padding-inline: .55rem; }
+    .calm-app .dc-hud { padding-inline: .6rem; }
 }
