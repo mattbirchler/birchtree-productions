@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,13 +22,11 @@
 
     <link rel="canonical" href="https://birchtree.productions/apps/pastry/">
     <link rel="icon" href="../../images/pastry.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="../../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./pastry.css?v=9e99061e">
+    <link rel="stylesheet" href="./pastry.css?v=37d55135">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -50,32 +48,30 @@
     }
     </script>
 </head>
-<body class="calm-app" style="--app-accent: #c2567a;">
+<body class="calm-app">
     <!-- Navigation -->
     <nav class="app-nav">
         <div class="app-nav-container">
-            <a href="../../" class="app-nav-back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Birchtree Productions</span>
-            </a>
-            <div class="app-nav-brand">
-                <img src="../../images/pastry.png" alt="Pastry" style="view-transition-name: pastry-icon;">
+            <a href="#" class="app-nav-brand" aria-label="Pastry home">
+                <img src="../../images/pastry.png" alt="" style="view-transition-name: pastry-icon;">
                 <span>Pastry</span>
-            </div>
+            </a>
             <ul class="app-nav-links">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#pricing">Pricing</a></li>
             </ul>
+            <a href="../../" class="app-nav-back" aria-label="Birchtree Productions">
+                <img src="../../images/home/icons/birchtree-icon.webp" alt="">
+                <span>Birchtree Productions</span>
+            </a>
         </div>
     </nav>
 
     <main>
         <!-- Hero -->
         <header class="app-hero app-hero-split pz-hero">
-            <div class="pz-sprinkles" aria-hidden="true"></div>
             <div class="app-hero-copy">
-                <img src="../../images/pastry.png" alt="Pastry" class="app-hero-icon">
-                <h1 class="app-hero-title wipe">Okay then, <span class="pz-glaze-word">keep your secrets</span>.</h1>
+                <h1 class="app-hero-title wipe">Okay then, <br>keep your <span class="pz-glaze-word">secrets.</span></h1>
                 <p class="app-hero-subtitle wipe">
                     Card numbers and codes mask themselves. Images shrink and forget where they were taken. Links lose their trackers. And Pastry disappears when you share your screen. It all happens on your Mac, with collections for what you paste most and a free iPhone app to take it with you.
                 </p>
@@ -90,6 +86,8 @@
             </div>
 
             <div class="app-hero-stage" role="img" aria-label="Pastry shows search, collections, clipboard history and keyboard shortcuts in one Mac window. A one-time code at the top of the list deletes itself when the timer runs out.">
+                <img class="pz-donut pz-chocolate" src="./figures/chocolate.webp" alt="">
+                <img class="pz-donut pz-strawberry" src="./figures/strawberry.webp" alt="">
                 <div class="pz-panel pz-glass" aria-hidden="true">
                     <div class="pz-search">
                         <i class="ph ph-magnifying-glass"></i>
@@ -174,7 +172,7 @@
         <!-- What makes Pastry different -->
         <section id="features" class="section">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">Only in Pastry</p>
+                <p class="pz-label wipe">Only in Pastry</p>
                 <h2 class="section-title wipe">It looks after what you copy, so you don't have to.</h2>
                 <p class="section-subtitle wipe">A clipboard manager sees everything you copy. Pastry tidies it up as it arrives, and every one of these is on from the first launch.</p>
             </div>
@@ -251,7 +249,7 @@
                 </article>
 
                 <!-- Images: smaller and stripped -->
-                <article class="tile" style="--span: 7" data-demo="photo" data-steps="1000,700,500">
+                <article class="tile" style="--span: 6" data-demo="photo" data-steps="1000,700,500">
                     <div class="tile-stage">
                         <div class="pz-photo-row" aria-hidden="true">
                             <div class="pz-photo"></div>
@@ -275,7 +273,7 @@
                 </article>
 
                 <!-- Clean links -->
-                <article class="tile" style="--span: 5" data-demo="link" data-steps="1100,900,450">
+                <article class="tile" style="--span: 6" data-demo="link" data-steps="1100,900,450">
                     <div class="tile-stage">
                         <div class="demo-card" aria-hidden="true">
                             <div class="pz-row pz-row-tall">
@@ -349,9 +347,9 @@
         </section>
 
         <!-- Collections and iPhone -->
-        <section class="section">
+        <section class="section pz-sync">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">Keep it close</p>
+                <p class="pz-label wipe">Keep it close</p>
                 <h2 class="section-title wipe">The things you paste most, on your Mac and your iPhone.</h2>
                 <p class="section-subtitle wipe">History moves on. Collections hold on to what you'll need again, and Pastry for iPhone brings all of it with you.</p>
             </div>
@@ -455,9 +453,9 @@
         </section>
 
         <!-- The rest -->
-        <section class="section">
+        <section class="section pz-tools">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">And the rest</p>
+                <p class="pz-label wipe">And the rest</p>
                 <h2 class="section-title wipe">Also a very good clipboard manager.</h2>
                 <p class="section-subtitle wipe">Press Command, Shift and V, type a few letters, press Return. Pastry opens at once and pastes right where you were.</p>
             </div>
@@ -562,7 +560,7 @@
         <!-- Pricing -->
         <section id="pricing" class="section">
             <div class="section-header scroll-reveal">
-                <p class="section-label wipe">Pricing</p>
+                <p class="pz-label wipe">Pricing</p>
                 <h2 class="section-title wipe">One price. Yours for good.</h2>
                 <p class="section-subtitle wipe">Try Pastry free for as long as you like. When you want your whole history, unlock it once for $29.99. No subscription.</p>
             </div>
@@ -596,10 +594,10 @@
         </section>
 
         <!-- Final CTA -->
-        <section class="section">
+        <section class="section pz-closing">
             <div class="pz-cta scroll-reveal">
-                <div class="pz-sprinkles pz-sprinkles-dark" aria-hidden="true"></div>
-                <img src="../../images/pastry.png" alt="" class="pz-cta-icon">
+                <img class="pz-donut pz-chocolate" src="./figures/chocolate.webp" alt="">
+                <img class="pz-donut pz-strawberry" src="./figures/strawberry.webp" alt="">
                 <h2>Copy freely.<br>Keep it private.</h2>
                 <p>Free to try, $29.99 once to unlock everything. Pastry for iPhone is free and syncs with your Mac.</p>
                 <div class="download-buttons">
@@ -618,7 +616,7 @@
     <footer class="app-footer">
         <div class="app-footer-container">
             <a href="../../" class="app-footer-brand">
-                <img src="../../images/pastry.png" alt="Pastry">
+                <img src="../../images/pastry.png" alt="">
                 <span>Pastry</span>
             </a>
             <div class="app-footer-links">
