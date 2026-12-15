@@ -1,30 +1,92 @@
-/* Quick Reviews - page-local styles for the live feature demos.
-   Loaded only by apps/quick-reviews/index.html, on top of app.css. Every rule
-   is scoped under .calm-app and every class is prefixed qv- so nothing here
-   can collide with the shared calm components. The hero, tiles and stepped
-   demo runner come from app.css / app.js; this file styles what sits inside
-   the stages.
-
-   The page keeps the calm white tiles, but every stage is dark, like the app
-   since version 4: a near-black ground with a glow in the color of whatever
-   art is on it. Set the glow per stage with style="--qv-glow: #a8431a".
-
-   The main replica is the review card the app exports. It is sized in em
-   against its own width (container query units), so it scales like the
-   image it stands in for. Its look is driven by custom properties
-   (--qv-bg, --qv-ink, --qv-score, --qv-text-size) and data-layout /
-   data-font attributes that quick-reviews.js sets. With no JS every demo
-   rests in its "before" state. */
+/* Quick Reviews. Poster lettering and light from the featured artwork. */
+@font-face {
+    font-family: Anton;
+    src: url("../../fonts/anton.woff2") format("woff2");
+    font-display: swap;
+}
 
 body.calm-app {
+    --font-display: Anton, Impact, sans-serif;
+    --color-ground: #0c0b0e;
+    --color-text: #fff9ef;
+    --color-text-secondary: #c8c2c4;
+    --color-border: #40393e;
+    --color-card: #1b191e;
+    --accent: #ff765a;
+    --button-hover: #ff9b7a;
     --qv-ground: #0b0b0d;
     --stage-tint: var(--qv-ground);
-    --stage-muted: #a8a4ab;
-    --hero-wallpaper:
-        radial-gradient(120% 70% at 50% 0%, #b3491c 0%, rgba(122, 28, 18, 0.75) 35%, transparent 72%),
-        var(--qv-ground);
-    --tile-dark-bg: #131315;
-    --tile-dark-muted: #b9b6bd;
+    --stage-muted: #b8b5bb;
+    --tile-dark-bg: #302023;
+    --tile-dark-muted: #eacac7;
+    color-scheme: dark;
+}
+
+.calm-app .app-hero {
+    background:
+        radial-gradient(ellipse 39% 68% at 72% 39%, #c34219 0%, #792014 39%, transparent 91%),
+        radial-gradient(ellipse 55% 60% at 65% 32%, #641325, transparent);
+}
+
+.calm-app .app-hero-split .app-hero-title,
+.calm-app .section-title {
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: min(5.85vw, 5.1rem);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    text-wrap: initial;
+}
+
+.calm-app .app-hero-title span { color: var(--accent); }
+.calm-app .app-hero-note { margin-top: -.8rem; font-size: .87rem; }
+.calm-app .btn-fill { color: #1f0e0b; }
+.calm-app .btn-dot { background: #ffffff08; border-color: #ffffff55; }
+.calm-app .btn-dot:hover { border-color: var(--color-text); }
+
+.calm-app .section-title {
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    text-wrap: balance;
+}
+
+.calm-app .section-header { text-align: left; margin-inline: auto; max-width: 74rem; }
+.calm-app .section-subtitle { margin-left: 0; max-width: 46rem; }
+
+.calm-app .tile:not(.tile-dark) {
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #ffffff16;
+}
+
+.calm-app .tile-stage { border-radius: 0; }
+.calm-app .tile-copy { padding: clamp(1.35rem, 2.5vw, 2.25rem); }
+.calm-app .tile-copy h3, .calm-app .tile-dark h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    letter-spacing: -.035em;
+    line-height: 1.12;
+}
+
+.calm-app .feature-description a { color: var(--accent); }
+.calm-app .pricing-card-featured { background: linear-gradient(#421d1c, var(--color-card) 80%); }
+.calm-app .pricing-cards { align-items: stretch; }
+.calm-app .section:has(.pricing-cards, .feature-description) .section-header { text-align: center; }
+.calm-app .section:has(.pricing-cards, .feature-description) .section-subtitle { margin-inline: auto; }
+.calm-app .cta { background: radial-gradient(ellipse at 50% -25%, #9b2911, #211218 80%); }
+
+@media (max-width: 900px) {
+    .calm-app .app-hero { background: radial-gradient(ellipse 76% 45% at 50% 71%, #ba381b, transparent); }
+    .calm-app .app-hero-split .app-hero-title { font-size: min(11.8vw, 5rem); }
+    .calm-app .app-hero-stage { width: min(94%, 35rem); margin: auto; }
+}
+
+@media (max-width: 768px) {
+    .calm-app .pricing-cards { align-items: center; }
+}
+
+@media (max-width: 490px), (min-width: 901px) and (max-width: 1040px) {
+    .calm-app .download-buttons { gap: .5rem; }
+    .calm-app .download-buttons a { font-size: .89rem; padding: .85rem; gap: .35rem; }
 }
 
 /* ---------- Dark stages ---------- */
@@ -33,10 +95,6 @@ body.calm-app {
         radial-gradient(120% 75% at 50% 0%, color-mix(in srgb, var(--qv-glow, #7a2a12) 80%, transparent) 0%, transparent 70%),
         var(--qv-ground);
     color: #fff;
-}
-
-.calm-app .app-hero-stage {
-    overflow: hidden;
 }
 
 .calm-app .tile-stage .demo-btn {
@@ -81,11 +139,15 @@ body.calm-app {
     max-width: calc(var(--w) * 22rem);
 }
 
-.calm-app .qv-hero-shots img {
-    max-width: 15.5rem;
+.calm-app .qv-hero-shots { gap: 0; width: 92%; }
+.calm-app .qv-hero-shots img { max-width: 17rem; }
+.calm-app .qv-hero-shots img:first-child {
+    transform: rotate(-7deg);
+    z-index: 1;
 }
 
 .calm-app .qv-hero-shots img:last-child {
+    transform: rotate(7deg);
     margin-top: 2.5rem;
 }
 
@@ -683,7 +745,7 @@ body.calm-app {
 
 .calm-app .qv-seg {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
     padding: 0.2rem;
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.1);
@@ -698,7 +760,6 @@ body.calm-app {
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 600;
-    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -932,7 +993,7 @@ body.calm-app {
 
 .calm-app .qv-text-blank {
     font-style: italic;
-    opacity: 0.55;
+    opacity: 0.68;
 }
 
 .calm-app .tile[data-step="4"] .qv-slot-1,
@@ -988,6 +1049,11 @@ body.calm-app {
     .calm-app .qv-stage-bleed {
         max-height: clamp(18rem, 62vw, 27rem);
     }
+}
+
+@media (max-width: 375px) {
+    .calm-app .download-buttons a { padding-inline: .55rem; font-size: .8rem; }
+    .calm-app .qv-seg { grid-template-columns: repeat(2, 1fr); border-radius: 1rem; }
 }
 
 @media (max-width: 640px) {

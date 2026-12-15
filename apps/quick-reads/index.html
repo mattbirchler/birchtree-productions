@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,14 +21,12 @@
     <meta name="twitter:image" content="https://quickreads.app/images/quick-reads.png">
 
     <link rel="canonical" href="https://quickreads.app">
-    <link rel="icon" href="../../images/quick-reads-icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="../../images/home/icons/quick-reads.webp" type="image/webp">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./quick-reads.css?v=454fe025">
+    <link rel="stylesheet" href="../shared/quick-pages.css?v=0aab417d">
+    <link rel="stylesheet" href="./quick-reads.css?v=b596f147">
     <script defer data-domain="quickreads.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -58,22 +56,22 @@
     }
     </script>
 </head>
-<body class="calm-app" style="--app-accent: #8b5cf6;">
+<body class="calm-app">
     <!-- Navigation -->
     <nav class="app-nav">
         <div class="app-nav-container">
-            <a href="../../" class="app-nav-back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Birchtree Productions</span>
-            </a>
             <div class="app-nav-brand">
-                <img src="../../images/quick-reads-icon.svg" alt="Quick Reads" style="view-transition-name: quick-reads-icon;">
+                <img src="../../images/home/icons/quick-reads.webp" alt="" style="view-transition-name: quick-reads-icon;">
                 <span>Quick Reads</span>
             </div>
             <ul class="app-nav-links">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#pricing">Pricing</a></li>
             </ul>
+            <a href="../../" class="app-nav-back" aria-label="Birchtree Productions">
+                <img src="../../images/home/icons/birchtree-icon.webp" alt="">
+                <span>Birchtree Productions</span>
+            </a>
         </div>
     </nav>
 
@@ -81,11 +79,10 @@
         <!-- Hero -->
         <header class="app-hero app-hero-split">
             <div class="app-hero-copy">
-                <img src="../../images/quick-reads-icon.svg" alt="Quick Reads" class="app-hero-icon">
                 <h1 class="app-hero-title wipe">
                     Save articles.<br>
                     Read them later.<br>
-                    Simple as that.
+                    <em>Simple as that.</em>
                 </h1>
                 <p class="app-hero-subtitle wipe">
                     A distraction-free place for the articles you actually want to read. Save from anywhere, highlight the good parts, and keep them all in one library.
@@ -98,8 +95,8 @@
                 </div>
             </div>
 
-            <div class="app-hero-stage" role="img" aria-label="The Quick Reads queue: a list of saved articles, each with its author, source and reading time. Newly saved articles arrive at the top.">
-                <div class="qr-window" aria-hidden="true">
+            <div class="app-hero-stage">
+                <div class="qr-window" role="img" aria-label="The Quick Reads queue: a list of saved articles, each with its author, source and reading time. Newly saved articles arrive at the top.">
                     <div class="qr-window-bar">
                         <span class="qr-window-title">Queue</span>
                         <span class="qr-add"><i class="ph ph-plus-circle"></i> Add</span>
@@ -147,6 +144,7 @@
                         </div>
                     </div>
                 </div>
+                <img class="qr-reader-phone" src="../../images/home/quick-reads-reader.webp" width="640" height="1306" alt="An article with a highlighted passage in the Quick Reads iPhone reader">
             </div>
         </header>
 
@@ -462,7 +460,7 @@
     <footer class="app-footer">
         <div class="app-footer-container">
             <a href="../../" class="app-footer-brand">
-                <img src="../../images/quick-reads-icon.svg" alt="Quick Reads">
+                <img src="../../images/home/icons/quick-reads.webp" alt="">
                 <span>Quick Reads</span>
             </a>
             <div class="app-footer-links">
