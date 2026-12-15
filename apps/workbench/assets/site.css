@@ -1,0 +1,352 @@
+/* Shared by every page: colors, type, the header, buttons, the footer, and
+   the Sunset sky behind the title of every page but the landing page.
+   The colors are Workbench's Northern Lights theme: its background,
+   foreground, cursor, selection, and bright ANSI colors from
+   BuiltInThemes.swift. */
+
+:root {
+  --bg: #111522;
+  --fg: #D8E0F0;
+  --accent: #7CF0C0;
+  --sel: #283050;
+  --muted: #5D6783;
+  --red: #FF90A6;
+  --green: #98F0BE;
+  --yellow: #F4E098;
+  --blue: #98BAFF;
+  --magenta: #C8A6FF;
+  --cyan: #8CE4F4;
+  --on-accent: #08090c;
+
+  --surface: color-mix(in oklab, var(--fg) 4%, var(--bg));
+  --surface-2: color-mix(in oklab, var(--fg) 8%, var(--bg));
+  --line: color-mix(in oklab, var(--fg) 13%, var(--bg));
+  --line-strong: color-mix(in oklab, var(--fg) 22%, var(--bg));
+  --text-2: color-mix(in oklab, var(--fg) 72%, var(--bg));
+  --text-3: color-mix(in oklab, var(--fg) 52%, var(--bg));
+  --glow: color-mix(in oklab, var(--accent) 22%, transparent);
+
+  --night: #040c22;
+
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --page: 1200px;
+  --header-height: 88px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --theme-ease: 420ms cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 17px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--theme-ease), color var(--theme-ease);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+::selection { background: var(--sel); color: var(--fg); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--accent); color: var(--on-accent);
+  padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Mark ---------- */
+
+.mark { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; }
+.mark .chev { stroke: var(--fg); }
+.mark .star { fill: var(--accent); }
+
+.spark { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; fill: var(--accent); flex: none; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms, background-color 200ms;
+}
+/* Clear over the sky at the top of a page, solid once it scrolls. */
+.site-header.scrolled {
+  background: #0d1224f2;
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.site-header .wrap {
+  display: flex; align-items: center; gap: 24px;
+  height: var(--header-height);
+  color: white;
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font: 600 15px/1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.brand img { width: 30px; height: 30px; }
+.site-header .brand { font-size: 24px; font-weight: 700; letter-spacing: -.05em; }
+.site-header .brand img { width: 42px; height: 42px; }
+
+.nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: 4px; }
+.nav a {
+  text-decoration: none; color: #f3f5ff; font-weight: 500;
+  font-size: 15px; padding: 8px 12px; border-radius: 8px;
+  transition: color 150ms, background-color 150ms;
+}
+.nav a:first-child { margin-left: auto; }
+.nav a:hover { color: var(--fg); background: var(--surface-2); }
+.nav a[aria-current="page"] { background: rgb(255 255 255 / 10%); }
+.nav .nav-gh {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-left: auto;
+  border-radius: 12px;
+  background: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 6%));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%), inset 0 1px 0 rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 30%);
+  padding: 9px 16px;
+  transition: transform 180ms ease-out, background 120ms ease-out;
+}
+.nav .nav-gh:hover { background: linear-gradient(rgb(255 255 255 / 18%), rgb(255 255 255 / 11%)); }
+.nav .nav-gh:active { transform: scale(.97); transition-duration: 60ms; }
+.gh-mark { width: 18px; height: 18px; flex: none; }
+.nav a.btn-primary { color: var(--on-accent); margin-left: 6px; }
+.nav a.btn-primary:hover { background: linear-gradient(color-mix(in oklab, var(--fill), white 14%), color-mix(in oklab, var(--fill), black 6%)); }
+
+@media (min-width: 881px) and (max-height: 800px) {
+  :root { --header-height: 72px; }
+}
+
+@media (max-width: 880px) {
+  :root { --header-height: 72px; }
+  .site-header .brand { font-size: 20px; }
+  .site-header .brand img { width: 34px; height: 34px; }
+  .nav .nav-hide { display: none; }
+  .nav { justify-content: flex-end; }
+  .nav .nav-gh { margin-left: 0; }
+  .nav .nav-gh span { display: none; }
+}
+
+@media (max-width: 640px) {
+  .site-header .wrap { gap: 12px; }
+  .brand span { display: none; }
+  .nav .nav-gh { padding: 10px; }
+}
+
+/* ---------- Buttons ---------- */
+
+/* The Mac app's shaped buttons (BenchButtonStyle): a rounded rectangle,
+   shaded a little from top to bottom, with a lit top edge and a small
+   shadow so it reads as raised. Brighter under the pointer, dimmed and
+   sunk a little while pressed. */
+.btn {
+  --fill: var(--accent);
+  --ink: var(--on-accent);
+  --edge: rgb(255 255 255 / 50%);
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 16px/1 var(--font-body);
+  text-decoration: none;
+  padding: 15px 22px;
+  border-radius: 14px;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms ease-out, opacity 180ms ease-out, filter 120ms ease-out, background 120ms ease-out, box-shadow 200ms;
+}
+/* The lit edge: a 1px border that fades out by the middle. */
+.btn::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(var(--edge), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.btn:active { transform: scale(.97); opacity: .8; transition-duration: 60ms; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+.btn-primary {
+  color: var(--ink);
+  background: linear-gradient(color-mix(in oklab, var(--fill), white 14%), color-mix(in oklab, var(--fill), black 6%));
+  box-shadow: 0 2px 5px rgb(0 0 0 / 28%), 0 14px 32px -14px var(--glow);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+
+.btn-small { padding: 9px 14px; font-size: 14px; border-radius: 9px; }
+
+/* Anything beside the main action: a faint fill, a hairline and a shadow
+   only outside the button. */
+.btn-ghost {
+  --edge: rgb(255 255 255 / 10%);
+  color: var(--fg);
+  background: linear-gradient(rgb(255 255 255 / 9%), rgb(255 255 255 / 4%));
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 30%);
+}
+.btn-ghost:hover { background: linear-gradient(rgb(255 255 255 / 14%), rgb(255 255 255 / 9%)); }
+
+/* ---------- Type ---------- */
+
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  font-weight: 500;
+}
+
+h2.display {
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+h3 { font: 600 19px/1.35 var(--font-body); letter-spacing: -0.01em; }
+
+p { margin: 0 0 1em; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--text-2); max-width: 36em; }
+
+code, kbd, pre { font-family: var(--font-code); }
+code { font-size: 0.9em; }
+
+kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.9em; padding: 0.15em 0.5em;
+  font-size: 0.82em; font-weight: 500; line-height: 1.4;
+  color: var(--fg);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  --text-3: #9da6bc;
+  background: var(--night);
+  border-top: 1px solid var(--line);
+  padding: 24px 0 56px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+.site-footer .wrap { display: grid; gap: 24px; grid-template-columns: 1fr auto; align-items: start; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.site-footer a { color: var(--text-2); text-decoration: none; }
+.site-footer a:hover { color: var(--fg); }
+.site-footer .legal { grid-column: 1 / -1; max-width: 64em; line-height: 1.55; }
+.site-footer .brand { color: var(--fg); }
+@media (max-width: 640px) { .site-footer .wrap { grid-template-columns: 1fr; } }
+
+/* ---------- Every page but the landing page ---------- */
+
+/* The page darkens into the footer's night, as the landing page does. */
+.page {
+  padding-bottom: 120px;
+  background: linear-gradient(transparent calc(100% - 420px), var(--night));
+}
+
+/* The top of the landing page's Sunset, behind the header and the title. */
+.page-head {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-height));
+  padding: calc(var(--header-height) + clamp(36px, 6vw, 76px)) 0 clamp(96px, 11vw, 156px);
+  text-align: center;
+  color: #fff;
+}
+.page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 420px 120px at 50% 50%, #050d2999, transparent),
+    linear-gradient(transparent 30%, var(--bg)),
+    url(img/sunset.webp) center top / max(100%, 1100px) auto no-repeat #050d29;
+}
+.page-head h1 {
+  font-size: clamp(40px, 5.4vw, 68px);
+  font-weight: 650;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.page-head p {
+  margin: 18px auto 0;
+  max-width: 34em;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  color: #e1e7fc;
+  text-shadow: 0 1px 5px #101737;
+  text-wrap: balance;
+}
+
+.prose { max-width: 42em; font-size: 17px; }
+article.prose { margin-inline: auto; }
+article.prose > :first-child { margin-top: 0; }
+.prose [id] { scroll-margin-top: calc(var(--header-height) + 16px); }
+.prose h2 {
+  font: 600 24px/1.25 var(--font-display);
+  letter-spacing: -0.035em;
+  margin: 2.2em 0 0.6em;
+}
+.prose h3 { margin: 1.6em 0 0.4em; font-size: 18px; }
+.prose p, .prose li { color: var(--text-2); }
+.prose strong { color: var(--fg); font-weight: 600; }
+.prose a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+.prose li { margin: 0.35em 0; }
+.prose li::marker { color: var(--text-3); }
+.prose code {
+  background: var(--surface-2); border: 1px solid var(--line);
+  padding: 0.08em 0.38em; border-radius: 5px; color: var(--fg);
+}
+.prose .short {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin: 0 0 1em;
+}
+.prose .short p:last-child { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

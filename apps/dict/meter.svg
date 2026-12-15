@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="leds" x2="0" y2="1">
+      <stop stop-color="#ff367a"/>
+      <stop offset="1" stop-color="#ff872e"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="5" fill="white"/>
+    </pattern>
+    <mask id="meter"><rect width="512" height="288" fill="url(#dots)"/></mask>
+  </defs>
+  <path mask="url(#meter)" fill="url(#leds)" d="M0 288 V144 h16 V80 h16 V96 h16 V176 h16 V192 h16 V128 h16 V64 h16 V16 h16 V80 h16 V160 h16 V144 h16 V176 h16 V208 h16 V176 h16 V144 h16 V112 h16 V160 h16 V208 h16 V224 h16 V208 h16 V176 h16 V128 h16 V96 h16 V112 h16 V160 h16 V192 h16 V224 h16 V240 h16 V224 h16 V240 h16 V256 h16 V272 h16 V288 Z"/>
+</svg>

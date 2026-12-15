@@ -11,14 +11,22 @@
    lives here. With no JS the demos rest in their "before" state. */
 
 body.calm-app {
+    --font-display: Newsreader, Georgia, serif;
+    --color-ground: #fbfaf5;
+    --color-text: #1d211d;
+    --color-text-secondary: #50534e;
+    --color-border: #d4d5cb;
+    --accent: #b8440a;
+    --button-hover: #973407;
+    --radius-card: 1rem;
+    --stage-tint: #efeee8;
+    --stage-muted: #62655e;
+    --bf-rings: repeating-radial-gradient(circle at 100% 100%, #f16c2f 0 3.5rem, #ff8346 3.5rem 6rem);
     --bf-ink: #17181b;
     --bf-line: #e6e7ea;
     --bf-wash: #f5f5f6;
-    --stage-muted: #74767d;
-    --stage-tint: #eef0f3;
     --accent-ink: #2f3238;
     --tile-dark-bg: #17181b;
-    --hero-wallpaper: linear-gradient(135deg, #eceef2 0%, #d5d9e0 55%, #c2c7d1 100%);
 }
 
 /* A feed's favicon: a plain coloured square, never a real logo. */
@@ -787,4 +795,67 @@ body.calm-app {
     .calm-app .bf-stream-bar {
         letter-spacing: 0.06em;
     }
+}
+
+/* Birchfeed uses newspaper type and the expanding arcs of an RSS feed. */
+@font-face {
+    font-family: Newsreader;
+    src: url("../../fonts/newsreader-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: Newsreader;
+    src: url("../../fonts/newsreader-italic.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+.calm-app .app-nav { border-color: var(--color-text); }
+.calm-app .app-hero {
+    background: var(--color-ground);
+    isolation: isolate;
+    border-bottom: 4px double var(--color-text);
+    padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.calm-app .app-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 54%;
+    border-top-left-radius: 100% 100%;
+    background: var(--bf-rings);
+}
+
+.calm-app .app-hero-split .app-hero-title {
+    font-size: min(5.65vw, 4.95rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.045em;
+    text-wrap: initial;
+}
+
+.calm-app .app-hero-title em { color: var(--accent); font-weight: 500; }
+.calm-app .app-hero-subtitle { max-width: 25rem; }
+.calm-app .btn-fill { background: var(--color-text); border-radius: .55rem; }
+.calm-app .btn-fill:hover { background: var(--accent); }
+.calm-app .app-hero-stage .bf-reader {
+    max-width: 37rem;
+    border-radius: .85rem;
+    box-shadow: 0 2rem 3rem -1.25rem #56230055, 0 0 0 1px #27150020;
+}
+
+.calm-app .section-title { font-weight: 550; line-height: 1.04; }
+.calm-app .section-label { font-weight: 800; }
+.calm-app .tile { border: 1px solid var(--color-border); }
+.calm-app .tile-copy h3 { font-size: clamp(1.55rem, 2.25vw, 2rem); font-weight: 600; }
+.calm-app .pricing-card-featured { border-top: .45rem solid var(--accent); }
+.calm-app .cta { border-block: 4px double; border-radius: 0; background: transparent; }
+
+@media (max-width: 900px) {
+    .calm-app .app-hero { padding-block: 3.25rem; }
+    .calm-app .app-hero::before { inset: 52% 0 0 10%; }
+    .calm-app .app-hero-split .app-hero-title { font-size: min(11vw, 4.3rem); max-width: 14ch; }
 }

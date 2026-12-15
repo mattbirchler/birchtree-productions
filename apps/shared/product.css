@@ -1,4 +1,4 @@
-/* Navigation, page margins and shared controls on Quick Reads and Quick Reviews. */
+/* Shared product page layout. Each app supplies its own typography, artwork and palette. */
 @font-face {
     font-family: "DM Sans";
     src: url("../../fonts/dm-sans.woff2") format("woff2");
@@ -12,6 +12,8 @@
 
 body.calm-app {
     --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --stage-muted: #65616a;
     --gutter: max(5vw, (100vw - 78rem) / 2);
     --radius-card: 1.5rem;
     --gap-section: clamp(2.5rem, 5vw, 4.75rem);
@@ -67,6 +69,15 @@ body.calm-app {
     overflow: clip;
 }
 
+.calm-app .app-hero-split .app-hero-title {
+    font-size: clamp(2.9rem, 5.2vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.03;
+}
+
+.calm-app .app-hero-note { font-size: .9rem; }
+.calm-app .app-hero-note a { text-decoration: underline; text-underline-offset: .15em; }
 .calm-app .app-hero-copy { padding: 0; gap: 1.6rem; }
 .calm-app .app-hero-subtitle { max-width: 29rem; text-wrap: pretty; line-height: 1.5; }
 .calm-app .app-hero-stage { min-height: 0; padding: 0; background: none; }
@@ -91,10 +102,19 @@ body.calm-app {
 
 .calm-app .section-header { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); max-width: 62rem; }
 .calm-app .section-label { letter-spacing: .14em; margin-bottom: .9rem; }
-.calm-app .section-title { text-wrap: balance; }
+.calm-app .section-title {
+    font-size: clamp(2.15rem, 4vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.calm-app .tile-copy h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.15; }
+.calm-app .tile-dark h3 { font-size: clamp(1.65rem, 2.5vw, 2.25rem); }
 .calm-app .section-subtitle { text-wrap: pretty; }
 .calm-app .bento, .calm-app .features-grid { max-width: 74rem; }
 .calm-app .pricing-card { max-width: 23rem; }
+.calm-app .pricing-toggle-btn { font-family: inherit; }
 
 .calm-app .cta {
     max-width: none;
@@ -115,6 +135,8 @@ body.calm-app {
 
 @media (max-width: 900px) {
     .calm-app .app-hero { padding-top: 3rem; gap: 2.5rem; }
+    .calm-app .app-hero-split .app-hero-title { font-size: clamp(2.35rem, 9vw, 4rem); }
+    .calm-app .app-hero-note { text-wrap: balance; }
     .calm-app .app-hero-copy { align-items: center; text-align: center; gap: 1.25rem; }
     .calm-app .app-hero-split .download-buttons { justify-content: center; }
     .calm-app .app-hero-subtitle { text-wrap: balance; }

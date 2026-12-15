@@ -10,13 +10,21 @@
    Stepped demos rest in their "before" state with no JS. */
 
 body.calm-app {
-    --stage-muted: #8a8377;
+    --font-display: Fredoka, var(--font-sans);
+    --color-ground: #fffbef;
+    --color-text: #312620;
+    --color-text-secondary: #63534b;
+    --color-border: #dbcbb3;
+    --accent: #bd3816;
+    --button-hover: #97290c;
+    --stage-muted: #675e51;
+    --ng-grid-paper: linear-gradient(#9d77441a 1px, transparent 1px) center / 32px 32px,
+                     linear-gradient(90deg, #9d77441a 1px, transparent 1px) center / 32px 32px;
     --stage-tint: #f3efe7;
     --accent-ink: #a53317;
     --tile-dark-bg: #23211d;
     --tile-dark-ink: #f3ede0;
     --tile-dark-muted: #b9b1a0;
-    --hero-wallpaper: radial-gradient(rgba(60, 50, 30, 0.07) 1px, transparent 1.2px) 0 0 / 7px 7px, #efe9dd;
 }
 
 /* Three tiers rather than the usual two, so the row needs a little more
@@ -321,7 +329,7 @@ body.calm-app {
 }
 
 .calm-app .ng-mode .ng-tool {
-    color: #8a8377;
+    color: #60584c;
 }
 
 .calm-app .ng-mode .ng-tool[aria-pressed="true"] {
@@ -415,6 +423,7 @@ body.calm-app {
 }
 
 .calm-app .ng-size {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -441,7 +450,7 @@ body.calm-app {
 
 /* An empty grid, drawn with two sets of hairlines. */
 .calm-app .ng-size-grid {
-    --ng-u: clamp(0.28rem, 1.3vw, 0.5rem);
+    --ng-u: min(4.9cqi, .5rem);
     width: calc(var(--ng-s) * var(--ng-u));
     height: calc(var(--ng-s) * var(--ng-u));
     margin-bottom: 0.6rem;
@@ -463,13 +472,13 @@ body.calm-app {
 }
 
 .calm-app .ng-size-meta {
+    text-align: center;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
     max-width: 100%;
     font-size: 0.75rem;
     color: var(--stage-muted);
-    white-space: nowrap;
 }
 
 .calm-app .ng-dot {
@@ -627,6 +636,7 @@ body.calm-app {
 
 /* ---------- Demo: hint, and day and night ---------- */
 .calm-app .ng-sheet {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -638,8 +648,8 @@ body.calm-app {
 }
 
 .calm-app .ng-sheet .ng-board {
-    --ng-cell: clamp(1.2rem, 5.2vw, 1.75rem);
-    --ng-clue-size: clamp(0.62rem, 2.6vw, 0.78rem);
+    --ng-cell: min(8cqi, 1.75rem);
+    --ng-clue-size: min(3.5cqi, .78rem);
 }
 
 .calm-app .ng-sheet .ng-clue-row {
@@ -834,4 +844,67 @@ body.calm-app {
     .calm-app .ng-tool {
         padding: 0.4rem 0.6rem;
     }
+}
+
+/* Printed grid and rounded lettering, with a playable puzzle on top. */
+@font-face {
+    font-family: Fredoka;
+    src: url("../../fonts/fredoka.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+.calm-app .app-hero {
+    background: linear-gradient(90deg, #fffbef 4%, #fffbefcc 34%, transparent 73%), var(--ng-grid-paper), #f9eccf;
+    padding-block: clamp(2.7rem, 4.5vw, 4.5rem);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.calm-app .app-nav-brand { font-family: var(--font-display); }
+.calm-app .app-hero-split .app-hero-title {
+    font-size: min(5.8vw, 5.1rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: .99;
+}
+
+.calm-app .app-hero-title span { display: block; color: var(--accent); }
+.calm-app .app-hero-note { max-width: 27rem; }
+.calm-app .app-hero-stage { padding: 0; }
+.calm-app .ng-howto {
+    background: #fffdf7;
+    border: 2px solid var(--color-text);
+    box-shadow: 7px 7px 0 var(--color-text);
+}
+
+.calm-app .ng-howto-title { font: 600 1.45rem/1.2 var(--font-display); }
+.calm-app .ng-howto .ng-clue { color: #796e60; }
+.calm-app .ng-howto .ng-clue.is-active { color: var(--accent); }
+.calm-app .ng-howto .ng-grid { background: #ccbfab; }
+.calm-app .btn-fill, .calm-app .btn-dot {
+    border-radius: .9rem;
+    border: 2px solid var(--color-text);
+    box-shadow: 0 4px var(--color-text);
+}
+.calm-app .btn-fill:active, .calm-app .btn-dot:active { transform: translateY(3px); box-shadow: 0 1px var(--color-text); }
+.calm-app .section-title, .calm-app .tile-copy h3 { letter-spacing: -.025em; font-weight: 600; }
+.calm-app .tile:not(.tile-dark) { border: 1px solid var(--color-border); }
+.calm-app .pricing-cards { max-width: 74rem; }
+.calm-app .pricing-card-featured { box-shadow: 5px 5px var(--accent); }
+.calm-app .cta { background: var(--ng-grid-paper), #f9eccf; border: 2px solid; }
+
+@media (min-width: 1000px) {
+    .calm-app .pricing-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .calm-app .pricing-card { max-width: none; }
+}
+
+@media (max-width: 900px) {
+    .calm-app .app-hero { background: linear-gradient(#fffbef 10%, transparent 80%), var(--ng-grid-paper), #f9eccf; }
+    .calm-app .app-hero-split .app-hero-title { font-size: min(10.6vw, 4rem); max-width: 13ch; }
+}
+
+.calm-app .pricing-features li.is-off { opacity: 1; color: #71685f; }
+
+@container (max-width: 6rem) {
+    .calm-app .ng-size-meta { flex-direction: column; }
 }

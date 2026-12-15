@@ -9,20 +9,26 @@
    JS (or with reduced motion) each one rests in a finished, readable state. */
 
 body.calm-app {
+    --color-ground: #faf9f6;
+    --color-text: #171718;
+    --color-text-secondary: #515154;
+    --color-border: #dbd9d1;
+    --accent: #905907;
+    --button-hover: #37342d;
+    --stage-tint: #f1eee6;
+    --radius-card: 1.2rem;
+    --qs-ticks: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
     --qs-ground: #0e0e0f;
     --qs-gold: #f5c33b;
-    --hero-wallpaper:
-        radial-gradient(110% 70% at 50% 0%, rgba(214, 150, 30, 0.55) 0%, rgba(120, 78, 14, 0.35) 40%, transparent 72%),
-        var(--qs-ground);
     --tile-dark-bg: #151516;
     --tile-dark-muted: #bdb9b0;
     --qs-card: #f2f2f4;
     --qs-line: rgba(0, 0, 0, 0.08);
-    --qs-slate: #5b6673;
-    --qs-green: #1f9254;
+    --qs-slate: #4c5560;
+    --qs-green: #126c3a;
     --qs-green-tint: #e4efe7;
     --qs-red: #c0392b;
-    --qs-blue: #0a7aff;
+    --qs-blue: #0961c6;
 }
 
 /* ---------- The window replica (hero) ---------- */
@@ -241,7 +247,7 @@ body.calm-app {
     display: block;
     height: 100%;
     border-radius: var(--radius-pill);
-    background: linear-gradient(90deg, #5b6673, #8a929c 55%, #6b7480);
+    background: linear-gradient(90deg, #4c5560, #8a929c 55%, #6b7480);
     transform-origin: left;
 }
 
@@ -408,7 +414,7 @@ body.calm-app {
 
 .calm-app .qs-stat dt {
     min-width: 0;
-    color: #7c8087;
+    color: #62656c;
 }
 
 .calm-app .qs-stat dd {
@@ -960,4 +966,64 @@ body.calm-app {
         padding: 0.25rem 0.55rem;
         font-size: 0.75rem;
     }
+}
+
+/* Captions and editing marks in the console's yellow and black. */
+.calm-app .app-hero {
+    padding-block: clamp(3rem, 5vw, 5rem);
+    background: linear-gradient(115deg, #ffe583, #faca3b 72%);
+    --color-text-secondary: #41341c;
+}
+
+.calm-app .app-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1.6rem;
+    opacity: .65;
+    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 60px),
+                var(--qs-ticks) left bottom / auto 50% no-repeat;
+}
+
+.calm-app .app-hero-split .app-hero-title {
+    font-size: min(4.55vw, 4rem);
+    font-weight: 850;
+    line-height: 1.1;
+}
+
+.calm-app .app-hero-title span {
+    display: inline-block;
+    margin-top: .06em;
+    padding: 0 .14em .08em;
+    background: #171718;
+    color: #ffe075;
+    border-radius: .1em;
+}
+
+.calm-app .app-hero-subtitle { font-weight: 500; }
+.calm-app .app-hero-note { margin-top: -.6rem; }
+.calm-app .btn-fill { background: var(--color-text); border-radius: .75rem; }
+.calm-app .app-hero-stage { overflow: visible; }
+.calm-app .qs-hero-shots img { filter: drop-shadow(0 1.3rem 1.3rem #6641004a); }
+.calm-app .qs-hero-shots img:last-child { margin-top: 4.5rem; }
+.calm-app .section-label { color: var(--color-text); padding: .15rem .5rem; background: #ffdc64; }
+.calm-app .section-header { text-align: left; max-width: 74rem; }
+.calm-app .section-subtitle { margin-left: 0; }
+.calm-app .section-title { font-weight: 820; }
+.calm-app .tile:not(.tile-dark), .calm-app .feature-card { border: 1px solid var(--color-border); }
+.calm-app .pricing-card-featured { border: 2px solid #e3ac13; }
+.calm-app #pricing .section-header { text-align: center; }
+.calm-app #pricing .section-subtitle { margin-inline: auto; }
+.calm-app .cta { background: #ffda60; --color-text-secondary: #41341c; }
+.calm-app .cta .download-buttons + p { margin-bottom: 0; font-size: .9rem; }
+
+@media (max-width: 900px) {
+    .calm-app .app-hero { padding-bottom: 4rem; }
+    .calm-app .app-hero-split .app-hero-title { font-size: min(10vw, 4.5rem); max-width: 15ch; }
+    .calm-app .qs-hero-shots { max-width: 32rem; }
+    .calm-app .qs-hero-shots img:last-child { margin-top: 2rem; }
+}
+
+@media (max-width: 410px) {
+    .calm-app .btn-fill { padding-inline: .75rem; font-size: .85rem; }
 }
