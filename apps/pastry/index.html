@@ -28,7 +28,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./pastry.css?v=f1f2a346">
+    <link rel="stylesheet" href="./pastry.css?v=9e99061e">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -89,24 +89,26 @@
                 <p class="app-hero-note"><span class="pz-chip">$29.99, yours for good</span><br>Try it free with your 5 most recent items. macOS 26 or later on Apple silicon.</p>
             </div>
 
-            <div class="app-hero-stage" role="img" aria-label="The Pastry panel. A one-time code at the top of the list is counting down and deletes itself when the timer runs out.">
-                <div class="pz-panel" aria-hidden="true">
-                    <div class="pz-search pz-glass">
+            <div class="app-hero-stage" role="img" aria-label="Pastry shows search, collections, clipboard history and keyboard shortcuts in one Mac window. A one-time code at the top of the list deletes itself when the timer runs out.">
+                <div class="pz-panel pz-glass" aria-hidden="true">
+                    <div class="pz-search">
                         <i class="ph ph-magnifying-glass"></i>
                         <span>Search your clipboard</span>
+                        <i class="ph ph-funnel-simple"></i>
                         <kbd class="pz-kbd">esc</kbd>
                     </div>
-                    <div class="pz-list pz-glass" data-hero-list>
-                        <div class="pz-tabs">
-                            <span class="pz-tab is-active">All</span>
-                            <span class="pz-tab">Snippets</span>
-                            <span class="pz-tab">Links</span>
-                        </div>
+                    <div class="pz-tabs">
+                        <span class="pz-tab is-active">All</span>
+                        <span class="pz-tab">Snippets</span>
+                        <span class="pz-tab">Links</span>
+                        <i class="ph ph-plus"></i>
+                    </div>
+                    <div class="pz-list" data-hero-list>
                         <div class="pz-row is-selected" data-secs="20">
                             <div class="pz-row-icon"><i class="ph ph-hash"></i></div>
                             <div class="pz-row-body">
                                 <div class="pz-row-title">&bull;&bull;&bull; &bull;&bull;&bull;</div>
-                                <div class="pz-row-meta"><span class="pz-app" style="--pz-app: #34c759"></span>Messages <i class="ph ph-timer"></i> deletes in <span data-countdown>0:20</span></div>
+                                <div class="pz-row-meta"><span class="pz-app" style="--pz-app: #34c759"></span>Messages <span class="pz-expiry"><i class="ph ph-timer"></i> deletes in <span data-countdown>0:20</span></span></div>
                             </div>
                             <span class="pz-row-key">&#8984;1</span>
                         </div>
@@ -150,12 +152,20 @@
                             </div>
                             <span class="pz-row-key">&#8984;6</span>
                         </div>
+                        <div class="pz-row">
+                            <div class="pz-row-icon"><i class="ph ph-file-pdf"></i></div>
+                            <div class="pz-row-body">
+                                <div class="pz-row-title">Birch Coffee receipt.pdf</div>
+                                <div class="pz-row-meta"><span class="pz-app" style="--pz-app: #69b6fb"></span>Finder &middot; 12 minutes ago</div>
+                            </div>
+                            <span class="pz-row-key">&#8984;7</span>
+                        </div>
                     </div>
-                    <div class="pz-footer pz-glass">
-                        <span><kbd class="pz-kbd">&crarr;</kbd> Paste</span>
+                    <div class="pz-footer">
+                        <span><kbd class="pz-kbd">&#8617;</kbd> Paste</span>
+                        <span><kbd class="pz-kbd">&#9251;</kbd> Preview</span>
                         <span><kbd class="pz-kbd">&#8984;K</kbd> Actions</span>
-                        <span><kbd class="pz-kbd">&#8984;P</kbd> Collect</span>
-                        <span data-hero-count>6 items</span>
+                        <span data-hero-count>7 items</span>
                     </div>
                 </div>
             </div>
@@ -456,11 +466,11 @@
                 <!-- Search inside screenshots -->
                 <article class="tile" style="--span: 7" data-demo="search">
                     <div class="tile-stage">
-                        <label class="pz-input">
-                            <i class="ph ph-magnifying-glass"></i>
-                            <input type="text" placeholder="Search your clipboard" aria-label="Search the example clipboard" data-search-input data-autotype="total" autocomplete="off" spellcheck="false">
-                        </label>
                         <div class="demo-card">
+                            <label class="pz-search">
+                                <i class="ph ph-magnifying-glass"></i>
+                                <input type="text" placeholder="Search your clipboard" aria-label="Search the example clipboard" data-search-input data-autotype="total" autocomplete="off" spellcheck="false">
+                            </label>
                             <div class="pz-row pz-row-tall" data-search="Invoice from Birch Coffee Invoice 1042 Total due $18.50">
                                 <div class="pz-row-icon pz-row-icon-shot"><i class="ph ph-image"></i></div>
                                 <div class="pz-row-body">
@@ -489,8 +499,8 @@
                                     <div class="pz-row-meta"><span class="pz-app" style="--pz-app: #3b9bf5"></span>Safari &middot; 9 minutes ago</div>
                                 </div>
                             </div>
+                            <p class="pz-empty" hidden>Nothing matches. Try "gate" or "olive".</p>
                         </div>
-                        <p class="pz-empty" hidden>Nothing matches. Try "gate" or "olive".</p>
                     </div>
                     <div class="tile-copy">
                         <h3>Search the words inside your screenshots.</h3>
@@ -620,6 +630,6 @@
     </footer>
 
     <script src="../../app.js?v=a4bbf3cd" defer></script>
-    <script src="./pastry.js?v=0ff016d8" defer></script>
+    <script src="./pastry.js?v=54eb9779" defer></script>
 </body>
 </html>
