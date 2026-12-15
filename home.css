@@ -165,13 +165,14 @@ body.calm {
 }
 
 .calm .dock {
-    --size: min(5.15vw, 3.55rem);
+    --size: min(6.45vw, 3.55rem);
     position: absolute;
     left: 50%;
     bottom: 0;
     transform: translate(-50%, 46%);
     display: grid;
-    grid-template-columns: repeat(14, var(--size));
+    grid-auto-flow: column;
+    grid-auto-columns: var(--size);
     gap: calc(var(--size) * .24);
     padding: calc(var(--size) * .25);
     border-radius: calc(var(--size) * .52);
@@ -341,9 +342,6 @@ body.calm {
 .calm .chapterpod { background: linear-gradient(140deg, #e0f7ff, #84c9fa); color: #102c46; }
 .calm .yearly-run-goals { background: linear-gradient(125deg, #c9f7db, #84d2af); color: #0b3629; }
 .calm .quick-subtitles { background: linear-gradient(150deg, #fff2c7, #ffc464); color: #432819; }
-.calm .quick-notes { background: linear-gradient(150deg, #ffe4ca, #ffac7b); color: #482619; }
-.calm .weave { background: linear-gradient(160deg, #e2edff, #88a8ed); color: #102c51; }
-.calm .best-o-masto { background: linear-gradient(150deg, #f3e4ff, #d29afa); color: #321150; }
 
 .calm .app-tile-body {
     display: grid;
@@ -428,7 +426,6 @@ body.calm {
     transform: translateX(-50%) rotate(-5deg);
 }
 
-.calm .weave .stage-phone img,
 .calm .nonogame .stage-phone img { transform: translateX(-50%) rotate(4deg); }
 
 .calm .stage-pair img { width: min(44%, 12rem); }
@@ -567,13 +564,17 @@ body.calm {
     .calm .hero-title { font-size: clamp(2.8rem, 13vw, 3.9rem); line-height: .98; max-width: 8em; margin-inline: auto; }
     .calm .hero-tagline { width: min(81%, 23rem); font-size: 1.05rem; margin-top: .9rem; }
     .calm .dock {
-        --size: min(10.25vw, 3.25rem);
-        grid-template-columns: repeat(7, var(--size));
-        gap: calc(var(--size) * .21);
+        --size: min(11.75vw, 3.25rem);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: calc(var(--size) * 7.6);
+        gap: calc(var(--size) * .2);
         transform: translate(-50%, 55%);
     }
-    .calm .dock > :nth-child(7n+1)::after { left: -.25rem; transform: none; }
-    .calm .dock > :nth-child(7n)::after { left: auto; right: -.25rem; transform: none; }
+    .calm .dock > * { width: var(--size); }
+    .calm .dock > :nth-child(6n+1)::after { left: -.25rem; transform: none; }
+    .calm .dock > :nth-child(6n)::after { left: auto; right: -.25rem; transform: none; }
     .calm .filters { width: 100%; max-width: 26rem; }
     .calm .filters button { flex: auto; padding-inline: .25rem; font-size: .88rem; }
     .calm .app-tile:not([hidden]),
