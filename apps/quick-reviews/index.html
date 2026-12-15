@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,11 +24,12 @@
     <link rel="icon" href="../../images/quick-reviews.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&family=Noto+Sans:wdth,wght@75,400;75,600;75,700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Sans:wdth,wght@75,400;75,600;75,700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="preload" href="../../fonts/MonoLisaText-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../app.css?v=297c1aa9">
-    <link rel="stylesheet" href="./quick-reviews.css?v=9bd15d66">
+    <link rel="stylesheet" href="../shared/quick-pages.css?v=0aab417d">
+    <link rel="stylesheet" href="./quick-reviews.css?v=0088f176">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
 
     <!-- Structured Data -->
@@ -52,22 +53,22 @@
     }
     </script>
 </head>
-<body class="calm-app" style="--app-accent: #e5484d;">
+<body class="calm-app">
     <!-- Navigation -->
     <nav class="app-nav">
         <div class="app-nav-container">
-            <a href="../../" class="app-nav-back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Birchtree Productions</span>
-            </a>
             <div class="app-nav-brand">
-                <img src="../../images/quick-reviews.png" alt="Quick Reviews" style="view-transition-name: quick-reviews-icon;">
+                <img src="../../images/home/icons/quick-reviews.webp" alt="" style="view-transition-name: quick-reviews-icon;">
                 <span>Quick Reviews</span>
             </div>
             <ul class="app-nav-links">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#pricing">Pricing</a></li>
             </ul>
+            <a href="../../" class="app-nav-back" aria-label="Birchtree Productions">
+                <img src="../../images/home/icons/birchtree-icon.webp" alt="">
+                <span>Birchtree Productions</span>
+            </a>
         </div>
     </nav>
 
@@ -75,8 +76,7 @@
         <!-- Hero -->
         <header class="app-hero app-hero-split">
             <div class="app-hero-copy">
-                <img src="../../images/quick-reviews.png" alt="Quick Reviews" class="app-hero-icon">
-                <h1 class="app-hero-title wipe">Review the things you love.</h1>
+                <h1 class="app-hero-title wipe">Review the <br>things you <span>love.</span></h1>
                 <p class="app-hero-subtitle wipe">
                     Write a quick review of a movie, show, game, book, or album and get an image worth sharing. Version 4 is out now, and it&rsquo;s the biggest update I&rsquo;ve ever made to any app.
                 </p>
@@ -634,7 +634,7 @@
     <footer class="app-footer">
         <div class="app-footer-container">
             <a href="../../" class="app-footer-brand">
-                <img src="../../images/quick-reviews.png" alt="Quick Reviews">
+                <img src="../../images/home/icons/quick-reviews.webp" alt="">
                 <span>Quick Reviews</span>
             </a>
             <div class="app-footer-links">

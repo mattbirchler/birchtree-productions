@@ -1,20 +1,115 @@
-/* Quick Reads - page-local styles for the live feature demos.
-   Loaded only by apps/quick-reads/index.html, on top of app.css. Every rule
-   is scoped under .calm-app and every class is prefixed qr- so nothing here
-   can collide with the shared calm components. The hero, tiles and stepped
-   demo runner come from app.css / app.js; this file styles the replicas
-   inside the stages.
-
-   The demos are small HTML replicas of the Quick Reads web app. Stepped ones
-   follow a data-step attribute that app.js advances on a timer; clickable
-   ones follow aria-pressed, set by quick-reads.js. With no JS the demos rest
-   in their "before" state. */
+/* Quick Reads. The queue and demos below use the web app's system type. */
+@font-face {
+    font-family: Newsreader;
+    src: url("../../fonts/newsreader-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: Newsreader;
+    src: url("../../fonts/newsreader-italic.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: swap;
+}
 
 body.calm-app {
+    --font-display: Newsreader, Georgia, serif;
+    --color-ground: #fffaf1;
+    --color-text: #271c38;
+    --color-text-secondary: #584e61;
+    --color-border: #ded6ce;
+    --accent: #6730b9;
+    --button-hover: #4e218e;
+    --stage-tint: #efe9f8;
+    --stage-muted: #635e72;
+    --tile-dark-bg: #382257;
     --qr-ink: #1f1b2e;
-    --qr-purple: #7c3aed;
+    --qr-purple: #6b2ada;
     --qr-wash: #efeafd;
     --qr-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+.calm-app .app-hero {
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    background:
+        url("hills.svg") center bottom / 100% 44% no-repeat,
+        radial-gradient(circle at 94% 48%, #fff8dd 0 min(6vw, 6rem), transparent calc(min(6vw, 6rem) + 1px)),
+        linear-gradient(120deg, #fffaf1 13%, transparent 78%),
+        linear-gradient(#fff5e3, #ffd39e 69%, #ffc5b4);
+    padding-bottom: clamp(8rem, 11vw, 11rem);
+}
+
+.calm-app .app-hero-split .app-hero-title {
+    font-size: min(5.75vw, 5rem);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -.04em;
+    text-wrap: initial;
+}
+
+.calm-app .app-hero-title em { color: var(--accent); letter-spacing: -.025em; }
+.calm-app .app-hero-subtitle { margin-top: -.45rem; }
+.calm-app .app-hero .btn-fill { box-shadow: 0 6px 18px #5816aa25; }
+
+.calm-app .app-hero-stage {
+    grid-template-columns: minmax(0, 1fr) 36%;
+    padding-top: 1rem;
+}
+
+.calm-app .qr-reader-phone {
+    width: 100%;
+    height: auto;
+    transform: translateY(9%) rotate(6deg);
+    filter: drop-shadow(0 1.3rem 1rem #31114838);
+}
+
+.calm-app .section-title {
+    font-size: clamp(2.3rem, 4.7vw, 4.3rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.05;
+}
+
+.calm-app .tile {
+    box-shadow: 0 6px 18px #46312407, inset 0 0 0 1px #5c395313;
+}
+
+.calm-app .tile-copy h3, .calm-app .tile-dark h3 {
+    font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+    font-weight: 550;
+    line-height: 1.1;
+}
+
+.calm-app .pricing-card-featured { box-shadow: 0 16px 40px #49128012; }
+.calm-app .pricing-toggle-btn { font-family: inherit; }
+.calm-app .pricing-features li.is-off { opacity: 1; color: #746b79; }
+.calm-app .cta { background: #f3eafd; }
+
+@media (max-width: 900px) {
+    .calm-app .app-hero {
+        grid-template-columns: minmax(0, 1fr);
+        background-size: 100% 30%, auto, auto, auto;
+        padding-bottom: 7rem;
+    }
+
+    .calm-app .app-hero-split .app-hero-title { font-size: min(11.8vw, 4.6rem); }
+    .calm-app .app-hero-stage { width: min(100%, 39rem); margin: auto; }
+}
+
+@media (max-width: 610px) {
+    .calm-app .app-hero {
+        background-size: 150% 14rem, 0 0, auto, auto;
+        padding-bottom: 6rem;
+    }
+    .calm-app .app-hero-stage { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+    .calm-app .qr-reader-phone { display: none; }
+}
+
+@media (max-width: 470px), (min-width: 611px) and (max-width: 690px), (min-width: 901px) and (max-width: 1170px) {
+    .calm-app .qr-window .qr-item { gap: .5rem; padding-inline: .4rem; }
+    .calm-app .qr-window .qr-min { padding-inline: .3rem; }
+    .calm-app .qr-window .qr-fav { width: 1.6rem; height: 1.6rem; }
 }
 
 /* ---------- The queue window (hero) ---------- */
@@ -256,7 +351,7 @@ body.calm-app {
     margin-top: 0.3rem;
     padding: 0.4rem 0.2rem;
     border-radius: 0.4rem;
-    background: #e0564a;
+    background: #c43f36;
     color: #fff;
     font-size: 0.68rem;
     font-weight: 700;
@@ -698,6 +793,7 @@ body.calm-app {
 }
 
 .calm-app .qr-plat .feature-card-badge {
+    color: #13733d;
     white-space: nowrap;
 }
 
