@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 620 544 404">
+    <!-- Sun layer from the Days Since app icon. -->
+    <defs>
+      <linearGradient id="a" x1="511.75" y1="670" x2="511.75" y2="1024" gradientUnits="userSpaceOnUse">
+         <stop offset="0" stop-color="#ffbf38"/>
+         <stop offset="1" stop-color="#ff8c40"/>
+      </linearGradient>
+    </defs>
+         <ellipse cx="511.75" cy="847" rx="187.75" ry="177" fill="url(#a)"/>
+         <ellipse cx="429" cy="784.5" rx="18" ry="26.5" fill="#40192b"/>
+         <ellipse cx="598" cy="784.5" rx="18" ry="26.5" fill="#40192b"/>
+         <ellipse cx="379.5" cy="829" rx="31.5" ry="18" fill="#ef6658"/>
+         <ellipse cx="642" cy="829" rx="31.5" ry="18" fill="#ef6658"/>
+         <path d="M 473.365 797 C 473.365 797 480.991 826.77 512 836.885 C 543.009 847 551.885 797 551.885 797 H 539.556 L 512 824.5 Z" fill="#40192b"/>
+         <ellipse cx="351.75" cy="657" rx="27.75" ry="13" transform="rotate(45 351.75 657)" fill="#ff9c38"/>
+         <ellipse cx="673.5" cy="657" rx="27.75" ry="13" transform="rotate(-45 673.5 657)" fill="#ff9c38"/>
+         <ellipse cx="746" cy="738" rx="27.75" ry="13" transform="rotate(-25 746 738)" fill="#ff9c38"/>
+         <ellipse cx="278" cy="738" rx="27.75" ry="13" transform="rotate(25 278 738)" fill="#ff9c38"/>
+</svg>
