@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 625 1024 399" preserveAspectRatio="none">
+    <!-- The three foreground layers from the Days Since app icon. -->
+         <path d="M 0 625 C 100 625 348 889 512 889 C 676 889 1024 1024 1024 1024 H 0 Z" fill="#8cd4b2"/>
+         <path d="M 1024 625 C 926 626 676 889 512 889 C 348 889 0 1024 0 1024 H 1024 Z" fill="#4ab8a3"/>
+         <path d="M 0 758 C 142 758 324.5 906 512 906 C 699.5 906 900 758 1024 758 C 1148 758 1024 1024 1024 1024 H 0 Z" fill="#127d78"/>
+</svg>

@@ -165,7 +165,7 @@ body.calm {
 }
 
 .calm .dock {
-    --size: min(6.45vw, 3.55rem);
+    --size: min(6vw, 3.55rem);
     position: absolute;
     left: 50%;
     bottom: 0;
@@ -322,10 +322,10 @@ body.calm {
     box-shadow: inset 0 0 0 1px rgb(18 28 47 / 4%);
 }
 
-/* In the full gallery, alternate groups of three and two. When filtering,
+/* Give the fourth and fifth apps a row together. When filtering,
    make pairs out of the last two or four results to avoid a lone tile. */
 @media (min-width: 1001px) {
-    .calm .gallery:not(:has([hidden])) :is(.birchfeed, .pastry, .yearly-run-goals, .quick-subtitles),
+    .calm .gallery:not(:has([hidden])) > :is(:nth-child(4), :nth-child(5)),
     .calm .gallery[data-remainder="2"] :nth-last-child(-n+2 of :not([hidden])),
     .calm .gallery[data-remainder="1"] :nth-last-child(-n+4 of :not([hidden])) {
         grid-column: span 3;
@@ -334,6 +334,7 @@ body.calm {
 
 .calm .quick-reviews { background: linear-gradient(155deg, #ffdfdc, #ffb9bb 65%, #fd859d); color: #421429; }
 .calm .quick-reads { background: linear-gradient(155deg, #efe7ff, #d1baff 70%, #ae8cf7); color: #28154e; }
+.calm .days-since { background: linear-gradient(155deg, #fff5e5, #abe3cd 65%, #4db4a7); color: #123e3b; }
 .calm .workbench { background: linear-gradient(155deg, #262d4c, #12152b 60%, #595584); color: #fff; }
 .calm .birchfeed { background: linear-gradient(115deg, #e6f3ff, #b1cfe4); color: #13263a; }
 .calm .pastry { background: linear-gradient(105deg, #ffe2c9, #ffcee4); color: #521b34; }
@@ -354,6 +355,8 @@ body.calm {
 }
 
 .calm .quick-reviews .app-tile-body { grid-template-rows: auto auto 1fr auto; }
+.calm .days-since .app-tile-body { grid-template-rows: auto 1fr auto auto; }
+.calm .app-availability { grid-column: 1 / -1; font-size: .88rem; font-weight: 700; }
 .calm .app-copy { align-self: start; }
 
 .calm .app-name,
