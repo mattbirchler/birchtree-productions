@@ -322,10 +322,10 @@ body.calm {
     box-shadow: inset 0 0 0 1px rgb(18 28 47 / 4%);
 }
 
-/* Give the two wide desktop previews a row together. When filtering,
+/* Give the fourth and fifth apps a row together. When filtering,
    make pairs out of the last two or four results to avoid a lone tile. */
 @media (min-width: 1001px) {
-    .calm .gallery:not(:has([hidden])) :is(.workbench, .birchfeed),
+    .calm .gallery:not(:has([hidden])) > :is(:nth-child(4), :nth-child(5)),
     .calm .gallery[data-remainder="2"] :nth-last-child(-n+2 of :not([hidden])),
     .calm .gallery[data-remainder="1"] :nth-last-child(-n+4 of :not([hidden])) {
         grid-column: span 3;
