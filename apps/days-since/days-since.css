@@ -155,15 +155,6 @@ body.calm-app {
 .calm-app .ds-card strong { font-size: 30cqi; letter-spacing: -.05em; font-weight: 900; }
 .calm-app .ds-card small { display: block; margin-top: .4em; font-size: max(.75rem, 7.5cqi); }
 .calm-app .ds-card .ds-today { font-size: 24cqi; line-height: 1.25; }
-.calm-app .ds-mac { background: #dfefe9; text-align: center; }
-.calm-app .ds-mac .ds-copy { max-width: 44rem; margin: 0 auto 2.5rem; }
-.calm-app .ds-mac img {
-    width: min(100%, 64rem);
-    height: auto;
-    margin: auto;
-    border-radius: 2.2% / 3.15%;
-    box-shadow: 0 1.2rem 2.75rem -.75rem #153c3840, 0 0 0 1px #21463a12;
-}
 
 .calm-app .ds-details img { grid-area: 1 / 1; transform: rotate(-4deg); }
 
