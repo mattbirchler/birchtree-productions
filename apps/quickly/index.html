@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
+    <title>Quickly</title>
+    <meta name="description" content="Quickly. Birchtree Productions.">
+    <link rel="canonical" href="https://birchtree.productions/apps/quickly/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Birchtree Productions">
+    <meta property="og:title" content="Quickly">
+    <meta property="og:image" content="https://birchtree.productions/apps/quickly/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A wide rounded bar in the dark, its edge catching a little light. It says Quickly.">
+    <meta property="og:url" content="https://birchtree.productions/apps/quickly/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="../../fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="quickly.css?v=2ab2e37d">
+    <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
+    <script defer src="quickly.js?v=3432043b"></script>
+</head>
+<body>
+    <main>
+        <div class="qk-stage">
+            <div class="qk-light" aria-hidden="true"></div>
+            <div class="qk-halo" aria-hidden="true"></div>
+            <div class="qk-bar">
+                <!-- The two paths from Quickly's app icon, with the menu bar mark's knockout around the pointer. -->
+                <svg class="qk-mark" viewBox="148 148 750 750" aria-hidden="true">
+                    <defs>
+                        <path id="qk-pointer" d="M417 476C395 421 421 395 476 417L850 567C902 588 899 634 846 648L752 674Q691 691 674 752L648 846C634 899 588 902 567 850Z"/>
+                        <mask id="qk-knockout" maskUnits="userSpaceOnUse" x="148" y="148" width="750" height="750">
+                            <path fill="#fff" d="M148 148H898V898H148Z"/>
+                            <use href="#qk-pointer" stroke="#000" stroke-width="94"/>
+                        </mask>
+                    </defs>
+                    <path mask="url(#qk-knockout)" fill-rule="evenodd" d="M159 474a315 315 0 1 0 630 0a315 315 0 1 0-630 0ZM305 474a169 169 0 1 1 338 0a169 169 0 1 1-338 0Z"/>
+                    <use href="#qk-pointer"/>
+                </svg>
+                <h1>Quickly</h1>
+            </div>
+            <div class="qk-rim" aria-hidden="true"></div>
+        </div>
+    </main>
+    <footer>
+        <a href="../../">Birchtree Productions</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="p" d="M417 476C395 421 421 395 476 417L850 567C902 588 899 634 846 648L752 674Q691 691 674 752L648 846C634 899 588 902 567 850Z"/>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <path fill="#fff" d="M0 0H1024V1024H0Z"/>
+      <use href="#p" stroke="#000" stroke-width="94"/>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" rx="225"/>
+  <g transform="translate(-10 -10)" fill="#e9ebf5">
+    <path mask="url(#m)" fill-rule="evenodd" d="M159 474a315 315 0 1 0 630 0a315 315 0 1 0-630 0ZM305 474a169 169 0 1 1 338 0a169 169 0 1 1-338 0Z"/>
+    <use href="#p"/>
+  </g>
+</svg>

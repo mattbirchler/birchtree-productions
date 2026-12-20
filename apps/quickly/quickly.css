@@ -1,0 +1,165 @@
+/* Quickly teaser. Standalone: loads neither styles.css nor app.css.
+   One light sits behind a black bar. --lx / --ly place it, as fractions of
+   the bar's own box, and quickly.js moves it. Without JS it just rests. */
+
+@font-face {
+    font-family: "Instrument Sans";
+    src: url("../../fonts/instrument-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: block;
+}
+
+:root {
+    --cyan: #7ce8f4;
+    --periwinkle: #96a0ff;
+    --pink: #ff9fd6;
+    --ink: #e9ebf5;
+
+    /* The launcher's real measurements. */
+    --w: 680px;
+    --h: 78px;
+    --r: 28px;
+    --inset: 24px;
+    --mark: 29px;
+    --type: 23px;
+    --reach: 330px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: #000; color-scheme: dark; }
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+    background: #000;
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+main { display: grid; place-items: center; }
+
+.qk-stage {
+    --lx: 0.7;
+    --ly: 0.06;
+    --x: calc(var(--lx) * var(--w));
+    --y: calc(var(--ly) * var(--h));
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+}
+
+.qk-light,
+.qk-halo,
+.qk-rim { position: absolute; pointer-events: none; }
+
+/* The light itself. The bar covers most of it. */
+.qk-light {
+    opacity: var(--glow, 1);
+    left: var(--x);
+    top: var(--y);
+    width: calc(var(--reach) * 2);
+    height: calc(var(--reach) * 0.9);
+    transform: translate(-50%, -50%);
+    background:
+        radial-gradient(closest-side, rgb(124 232 244 / 0.17), rgb(124 232 244 / 0.05) 50%, transparent) 0 50% / 62% 80% no-repeat,
+        radial-gradient(closest-side, rgb(150 160 255 / 0.24), rgb(150 160 255 / 0.07) 50%, transparent) 50% 50% / 76% 100% no-repeat,
+        radial-gradient(closest-side, rgb(255 159 214 / 0.16), rgb(255 159 214 / 0.05) 50%, transparent) 100% 50% / 62% 80% no-repeat;
+}
+
+.qk-bar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 var(--inset);
+    border-radius: var(--r);
+    background: #000;
+}
+
+.qk-mark {
+    width: var(--mark);
+    height: var(--mark);
+    flex: none;
+    fill: var(--ink);
+    opacity: 0.8;
+}
+
+h1 {
+    font-size: var(--type);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    opacity: 0.8;
+}
+
+/* The edge, lit only near the light: once sharp, once blurred behind the bar. */
+.qk-rim,
+.qk-halo {
+    inset: -40px;
+    -webkit-mask-image: radial-gradient(circle var(--reach) at calc(var(--x) + 40px) calc(var(--y) + 40px), #000, rgb(0 0 0 / 0.5) 35%, rgb(0 0 0 / 0.1) 75%, rgb(0 0 0 / 0.07));
+    mask-image: radial-gradient(circle var(--reach) at calc(var(--x) + 40px) calc(var(--y) + 40px), #000, rgb(0 0 0 / 0.5) 35%, rgb(0 0 0 / 0.1) 75%, rgb(0 0 0 / 0.07));
+}
+
+.qk-rim::before,
+.qk-halo::before {
+    content: "";
+    position: absolute;
+    inset: 40px;
+    padding: 1px;
+    border-radius: var(--r);
+    background: linear-gradient(90deg, var(--cyan), var(--periwinkle), var(--pink)) calc(var(--x) - var(--reach)) 0 / calc(var(--reach) * 2) 100% no-repeat, #8f95b8;
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.qk-halo::before {
+    inset: 38px;
+    padding: 4px;
+    border-radius: calc(var(--r) + 2px);
+}
+
+.qk-halo { filter: blur(7px); opacity: 0.75; }
+
+footer {
+    position: fixed;
+    inset: auto 0 max(20px, env(safe-area-inset-bottom));
+    text-align: center;
+}
+
+footer a {
+    display: inline-block;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #80849b;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer a:hover { color: var(--ink); }
+footer a:focus-visible { outline: 2px solid var(--periwinkle); color: var(--ink); }
+
+/* Too narrow for the real thing: shorten it, but keep it a bar you can read. */
+@media (max-width: 740px) {
+    :root {
+        --w: calc(100vw - 40px);
+        --h: 64px;
+        --r: 23px;
+        --inset: 20px;
+        --mark: 26px;
+        --type: 21px;
+        --reach: 210px;
+    }
+
+    .qk-bar { gap: 12px; }
+}
+
+@media (forced-colors: active) {
+    .qk-bar { border: 1px solid; }
+}
