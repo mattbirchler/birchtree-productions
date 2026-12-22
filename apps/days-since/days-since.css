@@ -12,6 +12,7 @@ body.calm-app {
     --color-text-secondary: #544d49;
     --color-border: #dedad2;
     --accent: #bc4329;
+    --button-hover: #9c3520;
 }
 
 .calm-app .app-hero {
@@ -54,12 +55,6 @@ body.calm-app {
 }
 .calm-app .app-hero-title span { color: var(--accent); }
 .calm-app .app-hero-subtitle { margin-top: -.6rem; }
-.calm-app .ds-availability {
-    color: #125b55;
-    font-weight: 800;
-    letter-spacing: -.025em;
-    font-size: clamp(1rem, 1.45vw, 1.18rem);
-}
 
 .calm-app .app-hero-stage img,
 .calm-app .ds-details img {
