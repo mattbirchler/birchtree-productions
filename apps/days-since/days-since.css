@@ -57,7 +57,8 @@ body.calm-app {
 .calm-app .app-hero-subtitle { margin-top: -.6rem; }
 
 .calm-app .app-hero-stage img,
-.calm-app .ds-details img {
+.calm-app .ds-details img,
+.calm-app .ds-ahead img {
     height: auto;
     width: min(25vw, 20rem);
     filter: drop-shadow(0 1.35rem 1.25rem #40231233);
@@ -65,7 +66,8 @@ body.calm-app {
 
 .calm-app .app-hero-stage img { transform: rotate(5deg); }
 .calm-app .ds-try,
-.calm-app .ds-details {
+.calm-app .ds-details,
+.calm-app .ds-ahead {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
@@ -152,6 +154,7 @@ body.calm-app {
 .calm-app .ds-card .ds-today { font-size: 24cqi; line-height: 1.25; }
 
 .calm-app .ds-details img { grid-area: 1 / 1; transform: rotate(-4deg); }
+.calm-app .ds-ahead img { transform: rotate(4deg); }
 
 @media (prefers-reduced-motion: no-preference) {
     .calm-app .app-hero::before { animation: ds-rise .9s var(--ease-out) both; }
@@ -174,8 +177,8 @@ body.calm-app {
     .calm-app .app-hero { --waves: 9rem; padding-block: 2rem 9rem; }
     .calm-app .app-hero-copy { padding: 0; }
     .calm-app .app-hero-split .app-hero-title { font-size: min(12vw, 4.8rem); }
-    .calm-app .app-hero-stage img, .calm-app .ds-details img { width: min(70vw, 18rem); transform: none; }
-    .calm-app .ds-try, .calm-app .ds-details { grid-template-columns: minmax(0, 1fr); }
+    .calm-app .app-hero-stage img, .calm-app .ds-details img, .calm-app .ds-ahead img { width: min(70vw, 18rem); transform: none; }
+    .calm-app .ds-try, .calm-app .ds-details, .calm-app .ds-ahead { grid-template-columns: minmax(0, 1fr); }
     .calm-app .ds-copy { text-align: center; }
     .calm-app .ds-details img { grid-area: auto; }
 }
