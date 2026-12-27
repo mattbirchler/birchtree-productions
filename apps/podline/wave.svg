@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
+    <defs>
+        <path id="line" d="M-20 366 C330 365 525 438 703 228 S917 16 1068 116 S1285 207 1460 81"/>
+    </defs>
+    <g stroke-width="33" fill="none">
+        <use href="#line" stroke="#ef3b21"/>
+        <use href="#line" stroke="#ff891d" y="32"/>
+        <use href="#line" stroke="#ffcb34" y="64"/>
+        <use href="#line" stroke="#00665f" y="96"/>
+    </g>
+</svg>
