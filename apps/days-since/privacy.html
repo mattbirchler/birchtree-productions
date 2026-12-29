@@ -190,12 +190,13 @@
             <h2>Anonymous Usage Data</h2>
             <p>Versions after 1.0 send a small set of events that show how the app gets used. Version 1.0 sends nothing.</p>
             <ul>
-                <li>When the app is opened, with how many things, entries and reminders you have, and whether iCloud sync and the daily check-in are on</li>
+                <li>When the app is opened, with how many things, entries and reminders you have, and whether iCloud sync, the daily check-in and Days Since Plus are on</li>
                 <li>When you create, log, edit, pin, archive or delete something, and details like whether you did it from a widget, set a reminder, picked an earlier day or added a note</li>
                 <li>Which screens and onboarding steps you see</li>
                 <li>When you use features like search, undo, notifications, export and import</li>
+                <li>When you buy Days Since Plus, without the price or any payment details</li>
             </ul>
-            <p>Each event also carries the time it happened, the app version, and basic device details like the model and system version.</p>
+            <p>Each event also carries the time it happened, the app version, whether the app came from the App Store, TestFlight or a direct download, and basic device details like the model and system version.</p>
             <p>What is never sent: the names, icons, notes or dates you enter, and what you search for.</p>
             <p>The events go to a service called <a href="https://posthog.com/privacy">PostHog</a>. We've set it up not to store your IP address or look up your location, and not to create a profile for you. Each copy of the app has a random ID so repeat visits can be counted together, and it isn't linked to who you are. We don't sell this data or use it for ads or tracking.</p>
             <p>To turn it off, open Settings in the app and switch off Share Anonymous Usage Data. Nothing is sent after that.</p>
@@ -215,7 +216,7 @@
 
         <section class="privacy-section">
             <h2>Purchases</h2>
-            <p>If you buy Days Since Plus, Apple handles the payment. We never see your name, email address or payment details. The app asks the App Store whether you own it, and that answer stays on your device.</p>
+            <p>If you buy Days Since Plus, Apple handles the payment. We never see your name, email address or payment details. The app asks the App Store whether you own it. If you share anonymous usage data, the counts include whether you have Plus and when you buy it, but nothing that says who you are.</p>
         </section>
 
         <section class="privacy-section">
@@ -233,7 +234,7 @@
             <p>Email <a href="mailto:matt@birchtree.me">matt@birchtree.me</a>.</p>
         </section>
 
-        <p class="last-updated">Last updated: December 23, 2026</p>
+        <p class="last-updated">Last updated: December 29, 2026</p>
     </main>
 </body>
 </html>
