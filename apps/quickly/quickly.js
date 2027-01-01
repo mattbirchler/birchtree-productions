@@ -1,67 +1,130 @@
-// Moves the light behind the bar: one pass on load, then it follows the pointer.
-(() => {
-    const stage = document.querySelector('.qk-stage');
-    if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+/* Quickly page: the launcher people can try, the look picker and the copy button. */
+(function () {
+    'use strict';
 
-    const rest = { x: 0.7, y: 0.06 };
-    const from = { x: -0.12, y: 0.5 };
-    const passLength = 3600;
-    const light = { ...from };
-    let target = { ...rest };
-    let passing = true;
-    let frame = 0;
-    let start = 0;
-    let last = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var all = function (root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
 
-    const place = () => {
-        stage.style.setProperty('--lx', light.x.toFixed(4));
-        stage.style.setProperty('--ly', light.y.toFixed(4));
+    function press(buttons, chosen) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === chosen)); });
+    }
+
+    // ---------- Launcher ----------
+    // Each query: rows of [icon, title, kind], then what it means.
+    var ANSWERS = {
+        'saf': [[['compass', 'Safari', 'App']],
+            'Apps, folders and System Settings open by name. Typos are fine too.'],
+        '5 km in mi': [[['equals', '3.10686 mi', 'Copy']],
+            'Math, units, time zones, dates and currency, answered as you type.'],
+        'left half': [[['square-half', 'Left Half', 'Window']],
+            'Moves the front window. Halves, thirds, quarters and the next display all work.'],
+        'windows invoice': [[['app-window', 'Invoice 1042.pdf', 'Preview'], ['app-window', 'Re: January invoice', 'Mail']],
+            'Finds any open window by its title, from any app.'],
+        'volume 30': [[['speaker-high', 'Set Volume to 30%', 'Mac']],
+            'Also Wi-Fi, dark mode, sleep, lock, screenshots, mute and more.'],
+        'export pdf': [[['file-pdf', 'Export as PDF…', 'File menu']],
+            "Runs a menu command in the app you're using, so you don't have to hunt for it."],
+        'next meeting': [[['calendar-blank', 'Design review', 'In 5 minutes']],
+            "Shows what's next. Return joins the call when it's about to start."],
+        '/invoice': [[['file', 'Invoice 1042.pdf', 'Documents'], ['file', 'Invoice template.pages', 'Documents'], ['folder', 'Invoices 2026', 'Documents']],
+            'Start with a slash to search your files by name.']
     };
 
-    const tick = (now) => {
-        if (!start) start = last = now;
-        if (passing) {
-            const t = Math.min((now - start) / passLength, 1);
-            const eased = 1 - Math.pow(1 - t, 3);
-            light.x = from.x + (rest.x - from.x) * eased;
-            light.y = from.y + (rest.y - from.y) * eased;
-            stage.style.setProperty('--glow', Math.min(t * 4, 1).toFixed(3));
-            if (t === 1) passing = false;
-        } else {
-            const pull = 1 - Math.exp(-(now - last) / 220);
-            light.x += (target.x - light.x) * pull;
-            light.y += (target.y - light.y) * pull;
+    function initLauncher() {
+        var demo = document.querySelector('[data-demo="launcher"]');
+        if (!demo) { return; }
+        var buttons = all(demo, '[data-query]');
+        var typed = demo.querySelector('.qk-typed');
+        var rows = demo.querySelector('.qk-rows');
+        var caption = demo.querySelector('.qk-caption');
+        var timer = 0;
+
+        function fill(query) {
+            rows.textContent = '';
+            ANSWERS[query][0].forEach(function (row, i) {
+                var li = document.createElement('li');
+                var icon = document.createElement('i');
+                icon.className = 'ph ph-' + row[0];
+                var title = document.createElement('b');
+                title.textContent = row[1];
+                var kind = document.createElement('small');
+                kind.textContent = row[2];
+                li.append(icon, title, kind);
+                if (i === 0) {
+                    var key = document.createElement('kbd');
+                    key.textContent = '\u21A9';
+                    li.append(key);
+                }
+                rows.append(li);
+            });
         }
-        last = now;
-        place();
-        const settled = Math.abs(target.x - light.x) + Math.abs(target.y - light.y) < 0.002;
-        frame = passing || !settled ? requestAnimationFrame(tick) : 0;
-    };
 
-    const wake = () => {
-        if (frame) return;
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-    };
+        function run(query) {
+            window.clearInterval(timer);
+            caption.textContent = ANSWERS[query][1];
+            if (still.matches) {
+                typed.textContent = query;
+                fill(query);
+                return;
+            }
+            var n = 0;
+            rows.textContent = '';
+            typed.textContent = '';
+            timer = window.setInterval(function () {
+                n += 1;
+                typed.textContent = query.slice(0, n);
+                if (n >= query.length) {
+                    window.clearInterval(timer);
+                    fill(query);
+                }
+            }, 45);
+        }
 
-    const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                press(buttons, b);
+                run(b.getAttribute('data-query'));
+            });
+        });
+    }
 
-    addEventListener('pointermove', (event) => {
-        const box = stage.getBoundingClientRect();
-        // Stays close to the bar, so there is always an edge to catch it.
-        target = {
-            x: clamp((event.clientX - box.left) / box.width, 0, 1),
-            y: clamp((event.clientY - box.top) / box.height, -0.2, 1.2),
-        };
-        wake();
-    }, { passive: true });
+    // ---------- Looks ----------
+    function initLooks() {
+        var demo = document.querySelector('[data-demo="looks"]');
+        if (!demo) { return; }
+        var buttons = all(demo, '[data-look]');
+        var panes = all(demo, '[data-look-pane]');
 
-    document.documentElement.addEventListener('pointerleave', () => {
-        target = { ...rest };
-        wake();
-    });
+        function show(name) {
+            panes.forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-look-pane') === name); });
+        }
 
-    stage.style.setProperty('--glow', '0');
-    place();
-    wake();
-})();
+        show('minimal');
+        demo.classList.add('is-live');
+        demo.querySelector('.qk-picks').hidden = false;
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                press(buttons, b);
+                show(b.getAttribute('data-look'));
+            });
+        });
+    }
+
+    // ---------- Copy ----------
+    function initCopy() {
+        if (!navigator.clipboard) { return; }
+        all(document, '[data-copy]').forEach(function (b) {
+            b.hidden = false;
+            b.addEventListener('click', function () {
+                navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+                    b.textContent = 'Copied';
+                    window.setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+                });
+            });
+        });
+    }
+
+    initLauncher();
+    initLooks();
+    initCopy();
+}());

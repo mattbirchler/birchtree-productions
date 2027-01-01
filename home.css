@@ -322,10 +322,9 @@ body.calm {
     box-shadow: inset 0 0 0 1px rgb(18 28 47 / 4%);
 }
 
-/* Give the fourth and fifth apps a row together. When filtering,
-   make pairs out of the last two or four results to avoid a lone tile. */
+/* All 12 apps fill rows of three. When filtering, make pairs out of the
+   last two or four results to avoid a lone tile. */
 @media (min-width: 1001px) {
-    .calm .gallery:not(:has([hidden])) > :is(:nth-child(4), :nth-child(5)),
     .calm .gallery[data-remainder="2"] :nth-last-child(-n+2 of :not([hidden])),
     .calm .gallery[data-remainder="1"] :nth-last-child(-n+4 of :not([hidden])) {
         grid-column: span 3;
@@ -340,6 +339,7 @@ body.calm {
 .calm .pastry { background: linear-gradient(105deg, #ffe2c9, #ffcee4); color: #521b34; }
 .calm .nonogame { background: #ffedd8; color: #4e2110; }
 .calm .dict { background: #211427; color: #fff6ed; }
+.calm .quickly { background: #1a1417; color: #fff2e6; }
 .calm .chapterpod { background: linear-gradient(140deg, #e0f7ff, #84c9fa); color: #102c46; }
 .calm .yearly-run-goals { background: linear-gradient(125deg, #c9f7db, #84d2af); color: #0b3629; }
 .calm .quick-subtitles { background: linear-gradient(150deg, #fff2c7, #ffc464); color: #432819; }
@@ -447,7 +447,8 @@ body.calm {
 
 .calm .stage-mac-phone .shot-front { width: 37%; right: 6%; }
 .calm .stage-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.calm .dict .stage-cover img { object-position: center; }
+.calm .dict .stage-cover img,
+.calm .quickly .stage-cover img { object-position: center; }
 .calm .stage-cover { mask-image: linear-gradient(transparent, #000 10%); }
 
 /* Creative projects, profile and contact */
@@ -567,17 +568,17 @@ body.calm {
     .calm .hero-title { font-size: clamp(2.8rem, 13vw, 3.9rem); line-height: .98; max-width: 8em; margin-inline: auto; }
     .calm .hero-tagline { width: min(81%, 23rem); font-size: 1.05rem; margin-top: .9rem; }
     .calm .dock {
-        --size: min(11.75vw, 3.25rem);
+        --size: min(10.25vw, 3.25rem);
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        width: calc(var(--size) * 7.6);
+        width: calc(var(--size) * 8.8);
         gap: calc(var(--size) * .2);
         transform: translate(-50%, 55%);
     }
     .calm .dock > * { width: var(--size); }
-    .calm .dock > :nth-child(6n+1)::after { left: -.25rem; transform: none; }
-    .calm .dock > :nth-child(6n)::after { left: auto; right: -.25rem; transform: none; }
+    .calm .dock > :nth-child(7n+1)::after { left: -.25rem; transform: none; }
+    .calm .dock > :nth-child(7n)::after { left: auto; right: -.25rem; transform: none; }
     .calm .filters { width: 100%; max-width: 26rem; }
     .calm .filters button { flex: auto; padding-inline: .25rem; font-size: .88rem; }
     .calm .app-tile:not([hidden]),
