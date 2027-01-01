@@ -1,165 +1,293 @@
-/* Quickly teaser. Standalone: loads neither styles.css nor app.css.
-   One light sits behind a black bar. --lx / --ly place it, as fractions of
-   the bar's own box, and quickly.js moves it. Without JS it just rests. */
+/* Quickly page, in the app's own Ember theme.
+   Every rule is scoped under .calm-app and prefixed qk-. */
 
 @font-face {
     font-family: "Instrument Sans";
     src: url("../../fonts/instrument-sans.woff2") format("woff2");
     font-weight: 400 700;
-    font-display: block;
+    font-display: swap;
 }
 
-:root {
-    --cyan: #7ce8f4;
-    --periwinkle: #96a0ff;
-    --pink: #ff9fd6;
-    --ink: #e9ebf5;
-
-    /* The launcher's real measurements. */
-    --w: 680px;
-    --h: 78px;
-    --r: 28px;
-    --inset: 24px;
-    --mark: 29px;
-    --type: 23px;
-    --reach: 330px;
+body.calm-app {
+    --font-sans: "Instrument Sans", system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --color-ground: #130f11;
+    --color-text: #fff2e6;
+    --color-text-secondary: #c9bbb3;
+    --color-card: #1f191c;
+    --color-border: #43373a;
+    --accent: #ffb066;
+    --button-hover: #ffc48c;
+    --accent-ink: var(--accent);
+    --tile-dark-bg: #ffb066;
+    --tile-dark-ink: #22120a;
+    --tile-dark-muted: #4d2c17;
+    --qk-wallpaper: url("../../images/quickly/wallpaper.webp") center / cover;
 }
 
-* { box-sizing: border-box; margin: 0; }
+.calm-app .btn-fill { color: #22120a; }
+.calm-app .btn-fill:hover { color: #22120a; }
+.calm-app .btn-dot { background: transparent; }
+.calm-app .download-buttons i { font-size: 1.2rem; }
 
-html { background: #000; color-scheme: dark; }
+.calm-app kbd,
+.calm-app .qk-setup code {
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--color-text);
+}
 
-body {
-    min-height: 100vh;
-    min-height: 100svh;
+.calm-app .qk-setup code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
+
+/* ---------- Hero ---------- */
+.calm-app .qk-hero {
+    background: none;
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: 0;
+}
+
+.calm-app .qk-hero .app-hero-inner { max-width: 56rem; }
+.calm-app .qk-hero .app-hero-icon { filter: drop-shadow(0 18px 40px rgb(255 138 61 / .28)); }
+
+.calm-app .qk-hero .app-hero-title {
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    letter-spacing: -.05em;
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+.calm-app .qk-hero .app-hero-title span { color: var(--accent); }
+.calm-app .qk-hero .app-hero-subtitle { max-width: 36rem; text-wrap: balance; }
+.calm-app .qk-hero .download-buttons { margin-top: .5rem; }
+
+.calm-app .qk-shot {
+    width: 100%;
+    height: auto;
+    max-width: 74rem;
+    margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+    border-radius: clamp(1rem, 2vw, 1.75rem);
+}
+
+/* ---------- Pickers ---------- */
+.calm-app .qk-picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.calm-app .qk-picks[hidden] { display: none; }
+
+.calm-app .qk-picks button,
+.calm-app .qk-code button {
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: .85rem;
+    background: transparent;
+    color: var(--color-text);
+    font: 600 .95rem/1.2 var(--font-sans);
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.calm-app .qk-picks button:hover { border-color: var(--accent); }
+
+.calm-app .qk-picks button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #22120a;
+}
+
+/* ---------- Live launcher ---------- */
+.calm-app .qk-try,
+.calm-app .qk-looks { max-width: 74rem; margin: 0 auto; }
+
+.calm-app .qk-desk {
     display: grid;
-    grid-template-rows: 1fr;
+    align-items: start;
+    justify-items: center;
+    min-height: 25rem;
+    margin-top: 1.25rem;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(.9rem, 4vw, 3rem);
+    border-radius: var(--radius-card);
+    background: var(--qk-wallpaper);
+}
+
+.calm-app .qk-panel {
+    width: min(100%, 42rem);
     overflow: hidden;
-    background: #000;
-    color: var(--ink);
-    font-family: "Instrument Sans", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    border: 1px solid #5b4237;
+    border-radius: 1.6rem;
+    background: linear-gradient(160deg, #2c2122, #171214 45%, #110e10);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6);
 }
 
-main { display: grid; place-items: center; }
-
-.qk-stage {
-    --lx: 0.7;
-    --ly: 0.06;
-    --x: calc(var(--lx) * var(--w));
-    --y: calc(var(--ly) * var(--h));
-    position: relative;
-    width: var(--w);
-    height: var(--h);
-}
-
-.qk-light,
-.qk-halo,
-.qk-rim { position: absolute; pointer-events: none; }
-
-/* The light itself. The bar covers most of it. */
-.qk-light {
-    opacity: var(--glow, 1);
-    left: var(--x);
-    top: var(--y);
-    width: calc(var(--reach) * 2);
-    height: calc(var(--reach) * 0.9);
-    transform: translate(-50%, -50%);
-    background:
-        radial-gradient(closest-side, rgb(124 232 244 / 0.17), rgb(124 232 244 / 0.05) 50%, transparent) 0 50% / 62% 80% no-repeat,
-        radial-gradient(closest-side, rgb(150 160 255 / 0.24), rgb(150 160 255 / 0.07) 50%, transparent) 50% 50% / 76% 100% no-repeat,
-        radial-gradient(closest-side, rgb(255 159 214 / 0.16), rgb(255 159 214 / 0.05) 50%, transparent) 100% 50% / 62% 80% no-repeat;
-}
-
-.qk-bar {
-    position: absolute;
-    inset: 0;
+.calm-app .qk-field {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 0 var(--inset);
-    border-radius: var(--r);
-    background: #000;
+    padding: 1.15rem 1.35rem;
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    line-height: 1.3;
+    border-bottom: 1px solid #372c2e;
 }
 
-.qk-mark {
-    width: var(--mark);
-    height: var(--mark);
-    flex: none;
-    fill: var(--ink);
-    opacity: 0.8;
+.calm-app .qk-field img { width: 1.9rem; margin-right: .9rem; border-radius: 22%; }
+.calm-app .qk-typed { white-space: pre; }
+
+.calm-app .qk-caret {
+    width: 2px;
+    height: 1.25em;
+    margin-left: 2px;
+    background: var(--accent);
 }
 
-h1 {
-    font-size: var(--type);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    opacity: 0.8;
+@media (prefers-reduced-motion: no-preference) {
+    .calm-app .qk-caret { animation: qk-blink 1.1s steps(2, jump-none) infinite; }
+    @keyframes qk-blink { to { opacity: 0; } }
 }
 
-/* The edge, lit only near the light: once sharp, once blurred behind the bar. */
-.qk-rim,
-.qk-halo {
-    inset: -40px;
-    -webkit-mask-image: radial-gradient(circle var(--reach) at calc(var(--x) + 40px) calc(var(--y) + 40px), #000, rgb(0 0 0 / 0.5) 35%, rgb(0 0 0 / 0.1) 75%, rgb(0 0 0 / 0.07));
-    mask-image: radial-gradient(circle var(--reach) at calc(var(--x) + 40px) calc(var(--y) + 40px), #000, rgb(0 0 0 / 0.5) 35%, rgb(0 0 0 / 0.1) 75%, rgb(0 0 0 / 0.07));
+.calm-app .qk-rows { list-style: none; padding: .55rem; }
+
+.calm-app .qk-rows li {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .7rem .85rem;
+    border-radius: .85rem;
+    font-size: clamp(.92rem, 1.7vw, 1.02rem);
 }
 
-.qk-rim::before,
-.qk-halo::before {
-    content: "";
-    position: absolute;
-    inset: 40px;
-    padding: 1px;
-    border-radius: var(--r);
-    background: linear-gradient(90deg, var(--cyan), var(--periwinkle), var(--pink)) calc(var(--x) - var(--reach)) 0 / calc(var(--reach) * 2) 100% no-repeat, #8f95b8;
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
+.calm-app .qk-rows li:first-child { background: #47312a; }
+.calm-app .qk-rows i { font-size: 1.3rem; color: var(--color-text-secondary); flex: none; }
+.calm-app .qk-rows li:first-child i { color: var(--accent); }
+.calm-app .qk-rows b { font-weight: 600; min-width: 0; }
+.calm-app .qk-rows small { margin-left: auto; font-size: .85rem; color: var(--color-text-secondary); white-space: nowrap; }
+.calm-app .qk-rows kbd { padding: .05rem .45rem; border-radius: .4rem; background: #694637; color: var(--accent); font-size: .85rem; }
 
-.qk-halo::before {
-    inset: 38px;
-    padding: 4px;
-    border-radius: calc(var(--r) + 2px);
-}
-
-.qk-halo { filter: blur(7px); opacity: 0.75; }
-
-footer {
-    position: fixed;
-    inset: auto 0 max(20px, env(safe-area-inset-bottom));
+.calm-app .qk-caption {
+    min-height: 3.2em;
+    margin: 1rem auto 0;
+    max-width: 40rem;
     text-align: center;
+    text-wrap: balance;
+    color: var(--color-text-secondary);
 }
 
-footer a {
-    display: inline-block;
-    padding: 12px 16px;
-    border-radius: 12px;
-    color: #80849b;
-    font-size: 13px;
-    text-decoration: none;
-    transition: color 0.2s;
+/* ---------- Text tiles ---------- */
+.calm-app .qk-more { margin-top: clamp(1rem, 2vw, 1.75rem); }
+
+.calm-app .qk-mini,
+.calm-app .qk-value,
+.calm-app .qk-ideas { padding: clamp(1.4rem, 2.4vw, 1.9rem); }
+
+.calm-app .qk-mini > i { font-size: 1.7rem; color: var(--accent); margin-bottom: 1rem; }
+
+.calm-app .qk-mini h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.calm-app .qk-mini p,
+.calm-app .qk-value p { margin-top: .5rem; color: var(--color-text-secondary); text-wrap: pretty; }
+
+.calm-app .qk-value h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: var(--accent); }
+.calm-app .qk-value a { color: var(--color-text); text-decoration: underline; text-underline-offset: .15em; }
+
+/* ---------- Claude Code ---------- */
+.calm-app .qk-story {
+    list-style: none;
+    max-width: 74rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 2.5rem) clamp(.9rem, 1.8vw, 1.5rem);
 }
 
-footer a:hover { color: var(--ink); }
-footer a:focus-visible { outline: 2px solid var(--periwinkle); color: var(--ink); }
+.calm-app .qk-story img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.calm-app .qk-story h3 { margin-top: 1rem; font-size: 1.4rem; font-weight: 700; letter-spacing: -.03em; }
+.calm-app .qk-story p { max-width: 32rem; color: var(--color-text-secondary); text-wrap: pretty; }
 
-/* Too narrow for the real thing: shorten it, but keep it a bar you can read. */
-@media (max-width: 740px) {
-    :root {
-        --w: calc(100vw - 40px);
-        --h: 64px;
-        --r: 23px;
-        --inset: 20px;
-        --mark: 26px;
-        --type: 21px;
-        --reach: 210px;
-    }
-
-    .qk-bar { gap: 12px; }
+.calm-app .qk-setup {
+    max-width: 74rem;
+    margin: clamp(2.5rem, 5vw, 4rem) auto clamp(.75rem, 1.5vw, 1.25rem);
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(1.75rem, 4vw, 4rem);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-card);
+    scroll-margin-top: 6rem;
 }
 
-@media (forced-colors: active) {
-    .qk-bar { border: 1px solid; }
+.calm-app .qk-setup-intro h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.calm-app .qk-setup-intro p { margin-top: .9rem; color: var(--color-text-secondary); text-wrap: pretty; }
+
+.calm-app .qk-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.calm-app .qk-steps li { position: relative; padding-left: 3.25rem; counter-increment: step; }
+
+.calm-app .qk-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -.1rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: .7rem;
+    background: var(--accent);
+    color: #22120a;
+    font-weight: 700;
+}
+
+.calm-app .qk-steps h4 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+.calm-app .qk-steps p { margin-top: .25rem; color: var(--color-text-secondary); }
+
+.calm-app .qk-code {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: .85rem;
+    padding: .5rem .5rem .5rem 1rem;
+    border-radius: 1rem;
+    background: #0b090a;
+}
+
+.calm-app .qk-code code { flex: 1; min-width: 0; padding: .5rem 0; overflow-x: auto; white-space: nowrap; }
+.calm-app .qk-code button { flex: none; }
+.calm-app .qk-code button:hover { border-color: var(--accent); }
+
+.calm-app .qk-ideas h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.15; }
+.calm-app .qk-ideas ul { list-style: none; margin-top: 1rem; }
+.calm-app .qk-ideas li { padding: .7rem 0; border-top: 1px solid var(--color-border); font-size: 1.05rem; }
+.calm-app .qk-ideas li:first-child { border-top: 0; }
+
+/* ---------- Looks ---------- */
+.calm-app .qk-look-stage { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.calm-app .qk-look-stage img { width: 100%; height: auto; border-radius: var(--radius-card); }
+
+/* With JS they stack and the picker crossfades. Without it, all four show. */
+.calm-app .qk-looks.is-live img { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.calm-app .qk-looks.is-live img.is-on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+
+/* ---------- Download ---------- */
+.calm-app .cta { background: none; }
+.calm-app .qk-cta-icon { margin: 0 auto 1.5rem; border-radius: 22%; }
+.calm-app .cta .app-hero-note { margin: 1.25rem auto 0; }
+
+@media (max-width: 900px) {
+    .calm-app .qk-setup { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .calm-app .qk-story { grid-template-columns: minmax(0, 1fr); }
+    .calm-app .qk-desk { min-height: 21rem; }
+    .calm-app .qk-steps li { padding-left: 2.85rem; }
+    .calm-app .qk-rows small { display: none; }
+    .calm-app .qk-rows kbd { margin-left: auto; }
+
+    /* Zoom in on the launcher, which is unreadable at phone width otherwise. */
+    .calm-app .qk-shot,
+    .calm-app .qk-look-stage img { aspect-ratio: 1.22; object-fit: cover; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calm-app .qk-looks.is-live img { transition: none; }
 }

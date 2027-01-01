@@ -2,52 +2,314 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
-    <title>Quickly</title>
-    <meta name="description" content="Quickly. Birchtree Productions.">
-    <link rel="canonical" href="https://birchtree.productions/apps/quickly/">
+    <title>Quickly - A Fast, Free Launcher for the Mac</title>
+    <meta name="description" content="Quickly is a fast, free launcher for the Mac. Type what you want and press Return. And when it can't do something yet, Claude Code can teach it.">
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Birchtree Productions">
-    <meta property="og:title" content="Quickly">
-    <meta property="og:image" content="https://birchtree.productions/apps/quickly/share.png">
+    <meta property="og:title" content="Quickly - A Fast, Free Launcher for the Mac">
+    <meta property="og:description" content="Type what you want and press Return. And when it can't do something yet, Claude Code can teach it.">
+    <meta property="og:image" content="https://birchtree.productions/images/quickly-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A wide rounded bar in the dark, its edge catching a little light. It says Quickly.">
+    <meta property="og:image:alt" content="Quickly open on a Mac, showing widgets, apps, events and files under its search field.">
     <meta property="og:url" content="https://birchtree.productions/apps/quickly/">
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+    <link rel="canonical" href="https://birchtree.productions/apps/quickly/">
+    <link rel="icon" href="../../images/home/icons/quickly.webp" type="image/webp">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="preload" href="../../fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="quickly.css?v=2ab2e37d">
+    <link rel="stylesheet" href="../../app.css?v=297c1aa9">
+    <link rel="stylesheet" href="../shared/product.css?v=ac66eb99">
+    <link rel="stylesheet" href="./quickly.css?v=2284bcc1">
     <script defer data-domain="quickstuff.app" src="https://plausible.io/js/script.js"></script>
-    <script defer src="quickly.js?v=3432043b"></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Quickly",
+        "description": "A fast, free and open source launcher for the Mac.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 26 or later",
+        "downloadUrl": "https://github.com/mattbirchler/Quickly/releases/latest/download/Quickly.dmg",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Birchtree Productions, LLC"
+        }
+    }
+    </script>
 </head>
-<body>
-    <main>
-        <div class="qk-stage">
-            <div class="qk-light" aria-hidden="true"></div>
-            <div class="qk-halo" aria-hidden="true"></div>
-            <div class="qk-bar">
-                <!-- The two paths from Quickly's app icon, with the menu bar mark's knockout around the pointer. -->
-                <svg class="qk-mark" viewBox="148 148 750 750" aria-hidden="true">
-                    <defs>
-                        <path id="qk-pointer" d="M417 476C395 421 421 395 476 417L850 567C902 588 899 634 846 648L752 674Q691 691 674 752L648 846C634 899 588 902 567 850Z"/>
-                        <mask id="qk-knockout" maskUnits="userSpaceOnUse" x="148" y="148" width="750" height="750">
-                            <path fill="#fff" d="M148 148H898V898H148Z"/>
-                            <use href="#qk-pointer" stroke="#000" stroke-width="94"/>
-                        </mask>
-                    </defs>
-                    <path mask="url(#qk-knockout)" fill-rule="evenodd" d="M159 474a315 315 0 1 0 630 0a315 315 0 1 0-630 0ZM305 474a169 169 0 1 1 338 0a169 169 0 1 1-338 0Z"/>
-                    <use href="#qk-pointer"/>
-                </svg>
-                <h1>Quickly</h1>
+<body class="calm-app">
+    <!-- Navigation -->
+    <nav class="app-nav">
+        <div class="app-nav-container">
+            <div class="app-nav-brand">
+                <img src="../../images/home/icons/quickly.webp" alt="">
+                <span>Quickly</span>
             </div>
-            <div class="qk-rim" aria-hidden="true"></div>
+            <ul class="app-nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#claude">Claude Code</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+            <a href="../../" class="app-nav-back" aria-label="Birchtree Productions">
+                <img src="../../images/home/icons/birchtree-icon.webp" alt="">
+                <span>Birchtree Productions</span>
+            </a>
         </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <header class="app-hero qk-hero">
+            <div class="app-hero-inner">
+                <img src="../../images/home/icons/quickly.webp" alt="Quickly's icon: an amber ring and a cream pointer" class="app-hero-icon" width="148" height="148" style="view-transition-name: quickly-icon;">
+                <h1 class="app-hero-title wipe">Type what you want. <span>Your Mac does it.</span></h1>
+                <p class="app-hero-subtitle wipe">Quickly is a fast, free launcher for the Mac. And when it can't do something yet, Claude Code can teach it.</p>
+                <div class="download-buttons">
+                    <a href="https://github.com/mattbirchler/Quickly/releases/latest/download/Quickly.dmg" class="btn-fill"><i class="ph ph-download-simple" aria-hidden="true"></i> Download for Mac</a>
+                    <a href="https://github.com/mattbirchler/Quickly" class="btn-dot"><i class="ph ph-github-logo" aria-hidden="true"></i> View on GitHub</a>
+                </div>
+                <p class="app-hero-note">Free and open source. Needs macOS 26 or later.</p>
+            </div>
+            <img class="qk-shot" src="../../images/quickly/hero.webp" width="2200" height="1330" alt="Quickly open over a desktop, showing two stat widgets, five pinned apps, upcoming events and recent files under its search field" fetchpriority="high">
+        </header>
+
+        <!-- Try it -->
+        <section id="features" class="section">
+            <div class="section-header scroll-reveal">
+                <p class="section-label wipe">What it can do</p>
+                <h2 class="section-title wipe">A few letters, then Return.</h2>
+                <p class="section-subtitle wipe">Press Option-Space in any app and start typing. Pick one of these to see what you'd get.</p>
+            </div>
+
+            <div class="qk-try" data-demo="launcher">
+                <div class="qk-picks" role="group" aria-label="Things to type">
+                    <button type="button" data-query="saf" aria-pressed="true">saf</button>
+                    <button type="button" data-query="5 km in mi" aria-pressed="false">5 km in mi</button>
+                    <button type="button" data-query="left half" aria-pressed="false">left half</button>
+                    <button type="button" data-query="windows invoice" aria-pressed="false">windows invoice</button>
+                    <button type="button" data-query="volume 30" aria-pressed="false">volume 30</button>
+                    <button type="button" data-query="export pdf" aria-pressed="false">export pdf</button>
+                    <button type="button" data-query="next meeting" aria-pressed="false">next meeting</button>
+                    <button type="button" data-query="/invoice" aria-pressed="false">/invoice</button>
+                </div>
+                <div class="qk-desk">
+                    <div class="qk-panel" aria-hidden="true">
+                        <div class="qk-field">
+                            <img src="../../images/home/icons/quickly.webp" alt="">
+                            <span class="qk-typed">saf</span><i class="qk-caret"></i>
+                        </div>
+                        <ul class="qk-rows">
+                            <li><i class="ph ph-compass"></i><b>Safari</b><small>App</small><kbd>&#8617;</kbd></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="qk-caption" aria-live="polite">Apps, folders and System Settings open by name. Typos are fine too.</p>
+            </div>
+
+            <div class="bento qk-more">
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-clipboard-text" aria-hidden="true"></i>
+                    <h3>Everything you copied.</h3>
+                    <p>Press <kbd>&#8963;&#8679;V</kbd> to find and paste text, links, images and files from earlier. Anything a password manager marks as private is skipped.</p>
+                </article>
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-smiley" aria-hidden="true"></i>
+                    <h3>The emoji you mean.</h3>
+                    <p>Press <kbd>&#8963;&#8984;Space</kbd> and search in your own words. &ldquo;ship it&rdquo; finds 🚀.</p>
+                </article>
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-microphone" aria-hidden="true"></i>
+                    <h3>Talk instead.</h3>
+                    <p>Press <kbd>&#8984;D</kbd> in Quickly and say it. It's transcribed on your Mac.</p>
+                </article>
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-cursor-text" aria-hidden="true"></i>
+                    <h3>Fix the text you selected.</h3>
+                    <p>Select text in any app, open Quickly and type &ldquo;make this shorter&rdquo;. It runs on Apple Intelligence, and you see the result before it replaces anything.</p>
+                </article>
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-quotes" aria-hidden="true"></i>
+                    <h3>Snippets and quicklinks.</h3>
+                    <p>Save text you type a lot and pages you open a lot, then get to them by name.</p>
+                </article>
+                <article class="tile qk-mini" style="--span: 4">
+                    <i class="ph ph-keyboard" aria-hidden="true"></i>
+                    <h3>A shortcut for anything.</h3>
+                    <p>Press <kbd>&#8984;K</kbd> on a result to give it a keyboard shortcut or a short name. Apple Shortcuts show up here too.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Claude Code -->
+        <section id="claude" class="section qk-claude">
+            <div class="section-header scroll-reveal">
+                <p class="section-label wipe">Claude Code</p>
+                <h2 class="section-title wipe">If it can't do it yet, ask.</h2>
+                <p class="section-subtitle wipe">Describe what you want in plain words. Claude Code writes a small tool that does it, called a skill, and Quickly saves it so you can use it again.</p>
+            </div>
+
+            <ol class="qk-story">
+                <li>
+                    <img src="../../images/quickly/claude-ask.webp" width="1300" height="895" loading="lazy" alt="A request for a world clock typed into Quickly, with Ask Claude selected">
+                    <h3>Ask for it</h3>
+                    <p>Type what you want and choose Ask Claude. Then get on with your day.</p>
+                </li>
+                <li>
+                    <img src="../../images/quickly/claude-review.webp" width="1300" height="895" loading="lazy" alt="The review card for the finished world clock, showing its settings, a low risk label and a preview">
+                    <h3>Check it</h3>
+                    <p>You see what it does, what it can touch, and the code if you're curious. Not quite right? Say what to change.</p>
+                </li>
+                <li>
+                    <img src="../../images/quickly/claude-result.webp" width="1300" height="895" loading="lazy" alt="The finished world clock floating on the desktop, with the time in Chicago, London and Tokyo">
+                    <h3>Run it</h3>
+                    <p>This one took Claude 52 seconds to make.</p>
+                </li>
+                <li>
+                    <img src="../../images/quickly/claude-reuse.webp" width="1300" height="895" loading="lazy" alt="The same request typed again, now finding the saved Floating world clock skill first">
+                    <h3>Keep it</h3>
+                    <p>Next time it's the first result, with no waiting.</p>
+                </li>
+            </ol>
+
+            <div class="qk-setup" id="setup">
+                <div class="qk-setup-intro">
+                    <h3>Set it up once.</h3>
+                    <p>You'll need a paid Claude plan (Pro or higher), since the free plan doesn't include Claude Code. No API key needed.</p>
+                    <p>Already have Claude Code? Skip to step 3.</p>
+                </div>
+                <ol class="qk-steps">
+                    <li>
+                        <h4>Install Claude Code</h4>
+                        <p>Open the Terminal app, paste this in and press Return.</p>
+                        <div class="qk-code">
+                            <code>curl -fsSL https://claude.ai/install.sh | bash</code>
+                            <button type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash" hidden>Copy</button>
+                        </div>
+                    </li>
+                    <li>
+                        <h4>Sign in</h4>
+                        <p>In the same window, type <code>claude</code>, press Return, and follow the steps in your browser. If it can't find <code>claude</code>, open a new Terminal window and try again.</p>
+                    </li>
+                    <li>
+                        <h4>Check it</h4>
+                        <p>Open Quickly and type <code>doctor</code>. Claude Code should be on the list and ready to go. Quickly finds it by itself.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="bento">
+                <article class="tile qk-ideas" style="--span: 6">
+                    <h3>Some things to ask for.</h3>
+                    <ul>
+                        <li>turn off my computer in 10 minutes</li>
+                        <li>a 4 minute tea timer with big green numbers</li>
+                        <li>resize the images I pick to 1200 pixels wide</li>
+                        <li>how long has my Mac been awake</li>
+                        <li>make a calendar event from this</li>
+                        <li>theme warm paper with serif type</li>
+                    </ul>
+                </article>
+                <article class="tile tile-dark qk-safe" style="--span: 6">
+                    <i class="ph ph-hand-palm" aria-hidden="true"></i>
+                    <div>
+                        <h3>You get the final say.</h3>
+                        <p>Nothing Claude writes runs for real until you've seen it and pressed Run. If a skill only looks things up, Quickly may test it once first, in a sandbox with no network and nowhere to save anything.</p>
+                        <p>Claude can't delete your files or control your apps while it's building, and Quickly never sees your Claude sign-in. If a skill changes later, you check it again.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Looks -->
+        <section class="section">
+            <div class="section-header scroll-reveal">
+                <p class="section-label wipe">Make it yours</p>
+                <h2 class="section-title wipe">As simple or as busy as you want.</h2>
+                <p class="section-subtitle wipe">These are all the same app. Pick what shows up before you type, choose a theme, or describe one and have Claude design it.</p>
+            </div>
+            <div class="qk-looks" data-demo="looks">
+                <div class="qk-picks" role="group" aria-label="Layouts" hidden>
+                    <button type="button" data-look="minimal" aria-pressed="true">Just the field</button>
+                    <button type="button" data-look="paper" aria-pressed="false">Paper</button>
+                    <button type="button" data-look="workbench" aria-pressed="false">Workday</button>
+                    <button type="button" data-look="everything" aria-pressed="false">Everything</button>
+                </div>
+                <div class="qk-look-stage">
+                    <img data-look-pane="minimal" src="../../images/quickly/look-minimal.webp" width="1700" height="1071" loading="lazy" alt="Quickly as only a search field, in the dark Ember theme">
+                    <img data-look-pane="paper" src="../../images/quickly/look-paper.webp" width="1700" height="1071" loading="lazy" alt="Quickly in a light paper theme with a serif font, showing pinned apps and recent websites">
+                    <img data-look-pane="workbench" src="../../images/quickly/look-workbench.webp" width="1700" height="1071" loading="lazy" alt="Quickly in a dark blue theme with square corners, showing large app tiles, events and files">
+                    <img data-look-pane="everything" src="../../images/quickly/look-everything.webp" width="1700" height="1071" loading="lazy" alt="Quickly in a purple theme, filled with widgets, apps, events, files and websites">
+                </div>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <section class="section">
+            <div class="bento">
+                <article class="tile qk-value" style="--span: 4">
+                    <h3>Fast.</h3>
+                    <p>The goal is to be on screen within 50 milliseconds and answer every keystroke within 16. I have a test that fails if it gets slower.</p>
+                </article>
+                <article class="tile qk-value" style="--span: 4">
+                    <h3>Private.</h3>
+                    <p>No account and no analytics in the app. Your clipboard, history and usage counts stay on your Mac. What you ask Claude goes to Claude.</p>
+                </article>
+                <article class="tile qk-value" style="--span: 4">
+                    <h3>Open.</h3>
+                    <p>It's free, and all of the code is <a href="https://github.com/mattbirchler/Quickly">on GitHub</a> under the MIT License.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Download -->
+        <section id="download" class="section">
+            <div class="cta">
+                <img src="../../images/home/icons/quickly.webp" alt="" class="qk-cta-icon" width="96" height="96" loading="lazy">
+                <h2 class="section-title">Get going in a minute.</h2>
+                <p class="cta-copy">Download it, drag Quickly to Applications, open it and press Option-Space. It keeps itself up to date from there.</p>
+                <div class="download-buttons">
+                    <a href="https://github.com/mattbirchler/Quickly/releases/latest/download/Quickly.dmg" class="btn-fill"><i class="ph ph-download-simple" aria-hidden="true"></i> Download for Mac</a>
+                    <a href="https://github.com/mattbirchler/Quickly/blob/main/docs/guide.md" class="btn-dot">Read the guide</a>
+                </div>
+                <p class="app-hero-note">Free. Needs macOS 26 or later. Claude Code is optional.</p>
+            </div>
+        </section>
     </main>
-    <footer>
-        <a href="../../">Birchtree Productions</a>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="app-footer-container">
+            <a href="../../" class="app-footer-brand">
+                <img src="../../images/home/icons/quickly.webp" alt="">
+                <span>Quickly</span>
+            </a>
+            <div class="app-footer-links">
+                <a href="https://github.com/mattbirchler/Quickly">GitHub</a>
+                <span class="app-footer-sep">|</span>
+                <a href="https://github.com/mattbirchler/Quickly/issues">Report a problem</a>
+                <span class="app-footer-sep">|</span>
+                <span>&copy; <span id="current-year"></span> Birchtree Productions, LLC</span>
+            </div>
+        </div>
     </footer>
+
+    <script src="../../app.js?v=a4bbf3cd" defer></script>
+    <script src="./quickly.js?v=cb7170d3" defer></script>
 </body>
 </html>
